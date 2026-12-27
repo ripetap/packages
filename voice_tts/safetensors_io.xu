@@ -110,13 +110,7 @@ pub fn close_st_ref(r $&StReader) {
 }
 
 pub fn mat_to_f32(m &metal.F32Matrix) []f32 {
-    bs := m.bits() >>>
-    $out := []f32{}
-    out.reserve(bs.len)
-    for i in 0:bs.len {
-        out.push(f32(math.float32_from_bits(bs[i])))
-    }
-    << out
+    << m.to_f32() >>>
 }
 
 pub fn (r &StReader) has(name string) bool {

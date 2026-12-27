@@ -10,10 +10,12 @@
 #include <atomic>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <functional>
 #include <limits>
+#include <string>
 #include <vector>
 
 #ifdef _WIN32
@@ -69,10 +71,12 @@ enum {
 };
 
 static constexpr uint64_t MAX_WORDS = 0xFFFFFF00ULL;
-static constexpr xu_int MATRIX_MAX_DIM = 262144;
+static constexpr xu_int MATRIX_MAX_DIM = 52920000;
 static constexpr uint64_t MATRIX_MAX_CELLS = 536870912ULL;
 static constexpr unsigned SLOT_BITS = 14;
 static constexpr unsigned SLOT_COUNT = 1u << SLOT_BITS; // 16384 handles
+
+#include "cuda_backend.inc"
 
 // ===========================================================================
 // Lightweight OS-native Mutex / CondVar / Worker ThreadPool (zero winpthread)
@@ -317,21 +321,34 @@ static inline uint16_t f32_to_f16_scalar(float f) {
     uint32_t x;
     std::memcpy(&x, &f, 4);
     uint32_t sign = (x >> 16) & 0x8000u;
-    int32_t exp = (int32_t)((x >> 23) & 0xFFu) - 127 + 15;
+    uint32_t exp8 = (x >> 23) & 0xFFu;
     uint32_t mant = x & 0x007FFFFFu;
+    if (exp8 == 0xFFu) {
+        if (mant != 0) return (uint16_t)(sign | 0x7E00u | (mant >> 13));
+        return (uint16_t)(sign | 0x7C00u);
+    }
+    int32_t exp = (int32_t)exp8 - 127 + 15;
     if (exp <= 0) {
         if (exp < -10) return (uint16_t)sign;
         mant |= 0x00800000u;
         uint32_t shift = (uint32_t)(14 - exp);
-        uint32_t half_m = (mant + (1u << (shift - 1))) >> shift;
+        uint32_t half_m = mant >> shift;
+        uint32_t rem = mant & ((1u << shift) - 1u);
+        uint32_t mid = 1u << (shift - 1u);
+        if (rem > mid || (rem == mid && (half_m & 1u))) half_m++;
         return (uint16_t)(sign | half_m);
-    } else if (exp >= 31) {
-        if (((x >> 23) & 0xFFu) == 0xFFu && mant != 0) return (uint16_t)(sign | 0x7E00u);
-        return (uint16_t)(sign | 0x7C00u);
     }
-    uint32_t round_bit = (mant & 0x1000u) >> 12;
-    uint32_t hm = (mant >> 13) + round_bit;
-    if (hm >= 0x0400u) { hm = 0; exp++; if (exp >= 31) return (uint16_t)(sign | 0x7C00u); }
+    if (exp >= 31) return (uint16_t)(sign | 0x7C00u);
+    uint32_t hm = mant >> 13;
+    uint32_t rem = mant & 0x1FFFu;
+    if (rem > 0x1000u || (rem == 0x1000u && (hm & 1u))) {
+        hm++;
+        if (hm >= 0x0400u) {
+            hm = 0;
+            exp++;
+            if (exp >= 31) return (uint16_t)(sign | 0x7C00u);
+        }
+    }
     return (uint16_t)(sign | ((uint32_t)exp << 10) | hm);
 #endif
 }
@@ -342,7 +359,7 @@ static inline float bits_to_f32(uint32_t b) {
     return f;
 }
 
-static inline uint32_t f32_to_bits(float f) {
+[[maybe_unused]] static inline uint32_t f32_to_bits(float f) {
     uint32_t b;
     std::memcpy(&b, &f, 4);
     return b;
@@ -393,6 +410,11 @@ struct DeviceObj : ObjBase {
 struct BufferObj : ObjBase {
     DeviceObj *owner = nullptr;
     uint8_t *data = nullptr;
+    uint64_t gpu_ptr = 0;
+    size_t gpu_cap = 0;
+    bool cpu_valid = false;
+    bool gpu_valid = false;
+    bool is_zero = true;
     size_t byte_len = 0;
     uint64_t words = 0;
     xu_int rows = 0;
@@ -403,18 +425,25 @@ struct BufferObj : ObjBase {
     BufferObj(int k, DeviceObj *d, size_t bytes, uint64_t w, xu_int r = 0, xu_int c = 0, size_t rb = 0)
         : ObjBase(k), owner(d), byte_len(bytes), words(w), rows(r), cols(c), row_bytes(rb) {
         if (owner) owner->retain();
-        size_t alloc_sz = std::max<size_t>(bytes, 64);
-        // Align to 32 bytes for AVX2 loads/stores
-        alloc_sz = (alloc_sz + 31u) & ~size_t(31u);
-#ifdef _WIN32
-        data = static_cast<uint8_t *>(_aligned_malloc(alloc_sz, 32));
-#else
-        void *ptr = nullptr;
-        if (posix_memalign(&ptr, 32, alloc_sz) == 0) data = static_cast<uint8_t *>(ptr);
-#endif
-        if (data) std::memset(data, 0, alloc_sz);
+        if (!cuda_active()) {
+            ensure_host_alloc(true);
+            cpu_valid = (data != nullptr);
+            is_zero = false;
+        }
     }
     ~BufferObj() override {
+        if (gpu_ptr) {
+            cuda_free_pooled(gpu_ptr, gpu_cap);
+            gpu_ptr = 0;
+            gpu_cap = 0;
+        }
+        free_host();
+        if (owner) owner->release();
+    }
+    bool valid_storage() const {
+        return cuda_active() || data != nullptr;
+    }
+    void free_host() {
         if (data) {
 #ifdef _WIN32
             _aligned_free(data);
@@ -423,7 +452,101 @@ struct BufferObj : ObjBase {
 #endif
             data = nullptr;
         }
-        if (owner) owner->release();
+    }
+    bool ensure_host_alloc(bool zero_init) {
+        if (data) return true;
+        size_t alloc_sz = std::max<size_t>(byte_len, 64);
+        alloc_sz = (alloc_sz + 31u) & ~size_t(31u);
+#ifdef _WIN32
+        data = static_cast<uint8_t *>(_aligned_malloc(alloc_sz, 32));
+#else
+        void *ptr = nullptr;
+        if (posix_memalign(&ptr, 32, alloc_sz) == 0) data = static_cast<uint8_t *>(ptr);
+#endif
+        if (!data) return false;
+        if (zero_init) std::memset(data, 0, alloc_sz);
+        return true;
+    }
+    bool ensure_cpu_read() {
+        if (cpu_valid && data) return true;
+        if (!ensure_host_alloc(false)) return false;
+        if (gpu_valid && gpu_ptr) {
+            if (byte_len > 0 && !cuda_dtoh(data, gpu_ptr, byte_len)) return false;
+        } else {
+            size_t alloc_sz = (std::max<size_t>(byte_len, 64) + 31u) & ~size_t(31u);
+            std::memset(data, 0, alloc_sz);
+        }
+        cpu_valid = true;
+        is_zero = false;
+        return true;
+    }
+    bool ensure_cpu_write(bool overwrite_all) {
+        if (!overwrite_all) {
+            if (!ensure_cpu_read()) return false;
+        } else {
+            if (!ensure_host_alloc(byte_len == 0)) return false;
+        }
+        cpu_valid = true;
+        gpu_valid = false;
+        is_zero = false;
+        return true;
+    }
+    bool ensure_gpu_read() {
+        if (!cuda_active()) return false;
+        if (!gpu_ptr) {
+            gpu_ptr = cuda_alloc_pooled(byte_len, &gpu_cap);
+            if (!gpu_ptr) return false;
+        }
+        if (gpu_valid) return true;
+        if (cpu_valid && data) {
+            if (byte_len > 0 && !cuda_htod(gpu_ptr, data, byte_len)) return false;
+        } else {
+            if (byte_len > 0 && !cuda_memset_zero(gpu_ptr, byte_len)) return false;
+        }
+        gpu_valid = true;
+        is_zero = false;
+        return true;
+    }
+    bool ensure_gpu_write(bool overwrite_all) {
+        if (!cuda_active()) return false;
+        if (!gpu_ptr) {
+            gpu_ptr = cuda_alloc_pooled(byte_len, &gpu_cap);
+            if (!gpu_ptr) return false;
+        }
+        if (!overwrite_all && !gpu_valid) {
+            if (cpu_valid && data) {
+                if (byte_len > 0 && !cuda_htod(gpu_ptr, data, byte_len)) return false;
+            } else {
+                if (byte_len > 0 && !cuda_memset_zero(gpu_ptr, byte_len)) return false;
+            }
+        }
+        gpu_valid = true;
+        cpu_valid = false;
+        is_zero = false;
+        return true;
+    }
+    bool upload_bytes_direct(const void *src, size_t len) {
+        if (cuda_active()) {
+            if (!gpu_ptr) gpu_ptr = cuda_alloc_pooled(byte_len, &gpu_cap);
+            if (gpu_ptr) {
+                if (len == 0 || cuda_htod(gpu_ptr, src, len)) {
+                    gpu_valid = true;
+                    cpu_valid = false;
+                    is_zero = false;
+                    free_host();
+                    return true;
+                }
+                cuda_free_pooled(gpu_ptr, gpu_cap);
+                gpu_ptr = 0;
+                gpu_cap = 0;
+            }
+        }
+        if (!ensure_host_alloc(len == 0)) return false;
+        if (len > 0 && src) std::memcpy(data, src, len);
+        cpu_valid = true;
+        gpu_valid = false;
+        is_zero = false;
+        return true;
     }
     float *f32() { return reinterpret_cast<float *>(data); }
     const float *f32() const { return reinterpret_cast<const float *>(data); }
@@ -1042,6 +1165,7 @@ XM_CPU_EXPORT xu_int xu_metal_native_device_new(void) {
     if (!d) return XM_ALLOC;
     pool().ensure_started();
     LockGuard g(g_gate);
+    cuda_ensure_init_locked();
     xu_int h = insert_locked(d, KIND_DEVICE);
     if (h < 0) delete d;
     return h;
@@ -1068,7 +1192,7 @@ XM_CPU_EXPORT xu_int xu_metal_native_device_info(xu_int h, xu_int key) {
     LockGuard g(g_gate);
     auto *d = static_cast<DeviceObj *>(lookup_locked(h, KIND_DEVICE));
     if (!d) return XM_HANDLE;
-    if (key == 1) return 1; // unified host memory
+    if (key == 1) return cuda_active() ? 0 : 1; // 0 = discrete VRAM, 1 = unified host memory
     if (key == 2) return d->dispatches;
     if (key == 3) return 1;
     if (key == 4) return (xu_int)MAX_WORDS;
@@ -1079,10 +1203,16 @@ XM_CPU_EXPORT xu_int xu_metal_native_device_info(xu_int h, xu_int key) {
 }
 
 XM_CPU_EXPORT xu_int xu_metal_native_device_name(xu_int h) {
+    std::string cuda_nm;
+    bool use_cuda = false;
     {
         LockGuard g(g_gate);
         if (!lookup_locked(h, KIND_DEVICE)) return XM_HANDLE;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+        if (cuda_active()) { cuda_nm = g_cuda.device_name; use_cuda = true; }
+#endif
     }
+    if (use_cuda) return make_snapshot(cuda_nm.data(), cuda_nm.size());
 #if XM_HAS_AVX2_F16C
     const char *nm = "Xu CPU Compute (AVX2+FMA+F16C)";
 #elif XM_HAS_NEON
@@ -1104,7 +1234,7 @@ XM_CPU_EXPORT xu_int xu_metal_native_buffer_new(xu_int h, xu_int words, xu_int d
         d->children++;
     }
     auto *b = new (std::nothrow) BufferObj(KIND_BUFFER, d, (size_t)words * 8, (uint64_t)words);
-    if (!b || !b->data) {
+    if (!b || !b->valid_storage()) {
         delete b;
         LockGuard g(g_gate);
         d->children--;
@@ -1121,6 +1251,7 @@ XM_CPU_EXPORT xu_int xu_metal_native_buffer_put(xu_int h, xu_int index, xu_int v
     auto *b = static_cast<BufferObj *>(lookup_locked(h, KIND_BUFFER));
     if (!b) return XM_HANDLE;
     if (index < 0 || (xu_uint)index >= b->words) return XM_BOUNDS;
+    if (!b->ensure_cpu_write(false)) return XM_ALLOC;
     uint64_t bits = (xu_uint)value;
     std::memcpy(b->data + (size_t)index * 8, &bits, 8);
     return 0;
@@ -1132,6 +1263,7 @@ XM_CPU_EXPORT xu_int xu_metal_native_buffer_write(xu_int h, xu_int offset, const
     auto *b = static_cast<BufferObj *>(lookup_locked(h, KIND_BUFFER));
     if (!b) return XM_HANDLE;
     if (offset < 0 || (xu_uint)offset > b->words || (xu_uint)count > b->words - (xu_uint)offset) return XM_BOUNDS;
+    if (!b->ensure_cpu_write(offset == 0 && (uint64_t)count == b->words)) return XM_ALLOC;
     if (count) std::memmove(b->data + (size_t)offset * 8, src->data + first, (size_t)count * 8);
     return 0;
 }
@@ -1142,6 +1274,7 @@ XM_CPU_EXPORT xu_int xu_metal_native_buffer_snapshot(xu_int h) {
         LockGuard g(g_gate);
         auto *b = static_cast<BufferObj *>(lookup_locked(h, KIND_BUFFER));
         if (!b) return XM_HANDLE;
+        if (!b->ensure_cpu_read()) return XM_ALLOC;
         size_t n = (size_t)b->words * 8;
         if (n > 0) { copy.resize(n); std::memcpy(copy.data(), b->data, n); }
     }
@@ -1201,6 +1334,7 @@ XM_CPU_EXPORT xu_int xu_metal_native_madd_i64(xu_int dst, xu_int ah, xu_int bh, 
     if (a->owner != c->owner || b->owner != c->owner) return XM_DEVICE;
     if ((xu_uint)words > c->words || (xu_uint)words > a->words || (xu_uint)words > b->words) return XM_BOUNDS;
     if (c == a || c == b) return XM_ALIAS;
+    if (!a->ensure_cpu_read() || !b->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     const uint64_t *pa = reinterpret_cast<const uint64_t *>(a->data);
     const uint64_t *pb = reinterpret_cast<const uint64_t *>(b->data);
     uint64_t *pc = reinterpret_cast<uint64_t *>(c->data);
@@ -1212,7 +1346,9 @@ XM_CPU_EXPORT xu_int xu_metal_native_madd_i64(xu_int dst, xu_int ah, xu_int bh, 
 XM_CPU_EXPORT xu_int xu_metal_native_fence_wait(xu_int h) {
     LockGuard g(g_gate);
     auto *f = static_cast<FenceObj *>(lookup_locked(h, KIND_FENCE));
-    return f ? f->status : XM_HANDLE;
+    if (!f) return XM_HANDLE;
+    if (!cuda_sync_stream() && f->status == 0) f->status = XM_COMMAND;
+    return f->status;
 }
 XM_CPU_EXPORT xu_int xu_metal_native_fence_close(xu_int h) {
     LockGuard g(g_gate);
@@ -1226,6 +1362,7 @@ XM_CPU_EXPORT xu_int xu_metal_native_fence_dispose(xu_int h) {
     LockGuard g(g_gate);
     auto *f = static_cast<FenceObj *>(lookup_locked(h, KIND_FENCE));
     if (!f) return XM_HANDLE;
+    if (!cuda_sync_stream() && f->status == 0) f->status = XM_COMMAND;
     xu_int st = f->status;
     f->owner->children--;
     remove_locked(h);
@@ -1280,7 +1417,7 @@ static xu_int matrix_typed_new(xu_int dh, xu_int rows, xu_int cols, int kind, si
         d->children++;
     }
     auto *m = new (std::nothrow) BufferObj(kind, d, bytes, cells, rows, cols, rb);
-    if (!m || !m->data) {
+    if (!m || !m->valid_storage()) {
         delete m;
         LockGuard g(g_gate);
         d->children--;
@@ -1316,8 +1453,9 @@ XM_CPU_EXPORT xu_int xu_metal_native_matrix_f32_write(xu_int h, const xu_i64_spa
         if (src->data[i] < 0 || (xu_uint)src->data[i] > UINT32_MAX) return XM_BOUNDS;
         if (!f32_is_finite_u32((uint32_t)src->data[i])) ok = false;
     }
-    uint32_t *dst = reinterpret_cast<uint32_t *>(m->data);
-    for (xu_int i = 0; i < src->len; ++i) dst[i] = (uint32_t)src->data[i];
+    std::vector<uint32_t> tmp((size_t)src->len);
+    for (xu_int i = 0; i < src->len; ++i) tmp[(size_t)i] = (uint32_t)src->data[i];
+    if (!m->upload_bytes_direct(tmp.data(), tmp.size() * 4u)) return XM_ALLOC;
     m->normal_ok = ok;
     m->normal_known = true;
     return 0;
@@ -1328,7 +1466,7 @@ XM_CPU_EXPORT xu_int xu_metal_native_matrix_f32_write_bytes(xu_int h, const xu_u
     auto *m = static_cast<BufferObj *>(lookup_locked(h, KIND_MATRIX_F32));
     if (!m) return XM_HANDLE;
     if ((uint64_t)bytes->len != m->words * 4ULL) return XM_BOUNDS;
-    if (bytes->len > 0) std::memcpy(m->data, bytes->data, (size_t)bytes->len);
+    if (!m->upload_bytes_direct(bytes->data, (size_t)bytes->len)) return XM_ALLOC;
     m->normal_known = false;
     return 0;
 }
@@ -1339,7 +1477,15 @@ XM_CPU_EXPORT xu_int xu_metal_native_matrix_f32_snapshot(xu_int h) {
         auto *m = static_cast<BufferObj *>(lookup_locked(h, KIND_MATRIX_F32));
         if (!m) return XM_HANDLE;
         size_t n = (size_t)m->words * 4;
-        if (n > 0) { copy.resize(n); std::memcpy(copy.data(), m->data, n); }
+        if (n > 0) {
+            copy.resize(n);
+            if (m->gpu_valid && !m->cpu_valid && m->gpu_ptr) {
+                if (!cuda_dtoh(copy.data(), m->gpu_ptr, n)) return XM_COMMAND;
+            } else {
+                if (!m->ensure_cpu_read()) return XM_ALLOC;
+                std::memcpy(copy.data(), m->data, n);
+            }
+        }
     }
     return make_snapshot(copy.data(), copy.size());
 }
@@ -1349,8 +1495,17 @@ XM_CPU_EXPORT xu_int xu_metal_native_matrix_f32_copy(xu_int h, const xu_i64_span
     auto *m = static_cast<BufferObj *>(lookup_locked(h, KIND_MATRIX_F32));
     if (!m) return XM_HANDLE;
     if ((uint64_t)dst->len < m->words) return XM_BOUNDS;
-    const uint32_t *src = reinterpret_cast<const uint32_t *>(m->data);
-    for (uint64_t i = 0; i < m->words; ++i) dst->data[i] = (xu_int)src[i];
+    if (m->words > 0) {
+        if (m->gpu_valid && !m->cpu_valid && m->gpu_ptr) {
+            std::vector<uint32_t> tmp((size_t)m->words);
+            if (!cuda_dtoh(tmp.data(), m->gpu_ptr, tmp.size() * 4u)) return XM_COMMAND;
+            for (uint64_t i = 0; i < m->words; ++i) dst->data[i] = (xu_int)tmp[(size_t)i];
+        } else {
+            if (!m->ensure_cpu_read()) return XM_ALLOC;
+            const uint32_t *src = reinterpret_cast<const uint32_t *>(m->data);
+            for (uint64_t i = 0; i < m->words; ++i) dst->data[i] = (xu_int)src[i];
+        }
+    }
     return 0;
 }
 XM_CPU_EXPORT xu_int xu_metal_native_snapshot_f32_copy(xu_int h, const xu_i64_span_mut *dst) {
@@ -1383,8 +1538,9 @@ XM_CPU_EXPORT xu_int xu_metal_native_matrix_f16_write(xu_int h, const xu_i64_spa
         if (src->data[i] < 0 || (xu_uint)src->data[i] > UINT16_MAX) return XM_BOUNDS;
         if (!f16_is_finite_u16((uint16_t)src->data[i])) ok = false;
     }
-    uint16_t *dst = m->f16();
-    for (xu_int i = 0; i < src->len; ++i) dst[i] = (uint16_t)src->data[i];
+    std::vector<uint16_t> tmp((size_t)src->len);
+    for (xu_int i = 0; i < src->len; ++i) tmp[(size_t)i] = (uint16_t)src->data[i];
+    if (!m->upload_bytes_direct(tmp.data(), tmp.size() * 2u)) return XM_ALLOC;
     m->normal_ok = ok;
     m->normal_known = true;
     return 0;
@@ -1395,7 +1551,7 @@ XM_CPU_EXPORT xu_int xu_metal_native_matrix_f16_write_bytes(xu_int h, const xu_u
     auto *m = static_cast<BufferObj *>(lookup_locked(h, KIND_MATRIX_F16));
     if (!m) return XM_HANDLE;
     if ((uint64_t)bytes->len != m->words * 2ULL) return XM_BOUNDS;
-    if (bytes->len > 0) std::memcpy(m->data, bytes->data, (size_t)bytes->len);
+    if (!m->upload_bytes_direct(bytes->data, (size_t)bytes->len)) return XM_ALLOC;
     m->normal_known = false;
     return 0;
 }
@@ -1405,8 +1561,17 @@ XM_CPU_EXPORT xu_int xu_metal_native_matrix_f16_copy(xu_int h, const xu_i64_span
     auto *m = static_cast<BufferObj *>(lookup_locked(h, KIND_MATRIX_F16));
     if (!m) return XM_HANDLE;
     if ((uint64_t)dst->len < m->words) return XM_BOUNDS;
-    const uint16_t *src = m->f16();
-    for (uint64_t i = 0; i < m->words; ++i) dst->data[i] = (xu_int)src[i];
+    if (m->words > 0) {
+        if (m->gpu_valid && !m->cpu_valid && m->gpu_ptr) {
+            std::vector<uint16_t> tmp((size_t)m->words);
+            if (!cuda_dtoh(tmp.data(), m->gpu_ptr, tmp.size() * 2u)) return XM_COMMAND;
+            for (uint64_t i = 0; i < m->words; ++i) dst->data[i] = (xu_int)tmp[(size_t)i];
+        } else {
+            if (!m->ensure_cpu_read()) return XM_ALLOC;
+            const uint16_t *src = m->f16();
+            for (uint64_t i = 0; i < m->words; ++i) dst->data[i] = (xu_int)src[i];
+        }
+    }
     return 0;
 }
 XM_CPU_EXPORT xu_int xu_metal_native_matrix_f16_close(xu_int h) { return release_buf_kind(h, KIND_MATRIX_F16, false); }
@@ -1427,7 +1592,7 @@ static xu_int qmat_new(xu_int dh, xu_int rows, xu_int cols, xu_int block_elems, 
         d->children++;
     }
     auto *m = new (std::nothrow) BufferObj(kind, d, bytes, (uint64_t)rows * (uint64_t)cols, rows, cols, rb);
-    if (!m || !m->data) {
+    if (!m || !m->valid_storage()) {
         delete m;
         LockGuard g(g_gate);
         d->children--;
@@ -1455,7 +1620,7 @@ static xu_int qmat_write(xu_int h, const xu_u8_span *bytes, int kind) {
     auto *m = static_cast<BufferObj *>(lookup_locked(h, kind));
     if (!m) return XM_HANDLE;
     if ((size_t)bytes->len != m->byte_len) return XM_BOUNDS;
-    if (bytes->len > 0) std::memcpy(m->data, bytes->data, (size_t)bytes->len);
+    if (!m->upload_bytes_direct(bytes->data, (size_t)bytes->len)) return XM_ALLOC;
     return 0;
 }
 
@@ -1489,12 +1654,33 @@ static xu_int gemm_f32_impl(xu_int bh, xu_int dst, xu_int ah, xu_int bh2, int mo
     if (c == a || c == b) return XM_ALIAS;
     if (mode == 0) { // NN
         if (a->rows != c->rows || b->cols != c->cols || a->cols != b->rows) return XM_SHAPE;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+        if (cuda_active() && a->ensure_gpu_read() && b->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+            cu_gemm_f32(c->gpu_ptr, a->gpu_ptr, b->gpu_ptr, (uint32_t)c->rows, (uint32_t)c->cols, (uint32_t)a->cols, 0)) {
+            return finish_op_locked(bat, c->owner, 0);
+        }
+#endif
+        if (!a->ensure_cpu_read() || !b->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
         gemm_f32_nn_run(a->f32(), b->f32(), c->f32(), (size_t)c->rows, (size_t)c->cols, (size_t)a->cols);
     } else if (mode == 1) { // NT
         if (a->rows != c->rows || b->rows != c->cols || a->cols != b->cols) return XM_SHAPE;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+        if (cuda_active() && a->ensure_gpu_read() && b->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+            cu_gemm_f32(c->gpu_ptr, a->gpu_ptr, b->gpu_ptr, (uint32_t)c->rows, (uint32_t)c->cols, (uint32_t)a->cols, 1)) {
+            return finish_op_locked(bat, c->owner, 0);
+        }
+#endif
+        if (!a->ensure_cpu_read() || !b->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
         gemm_f32_nt_run(a->f32(), b->f32(), c->f32(), (size_t)c->rows, (size_t)c->cols, (size_t)a->cols);
     } else { // TN
         if (a->cols != c->rows || b->cols != c->cols || a->rows != b->rows) return XM_SHAPE;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+        if (cuda_active() && a->ensure_gpu_read() && b->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+            cu_gemm_f32(c->gpu_ptr, a->gpu_ptr, b->gpu_ptr, (uint32_t)c->rows, (uint32_t)c->cols, (uint32_t)a->rows, 2)) {
+            return finish_op_locked(bat, c->owner, 0);
+        }
+#endif
+        if (!a->ensure_cpu_read() || !b->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
         gemm_f32_tn_run(a->f32(), b->f32(), c->f32(), (size_t)c->rows, (size_t)c->cols, (size_t)a->rows);
     }
     return finish_op_locked(bat, c->owner, 0);
@@ -1524,6 +1710,13 @@ static xu_int gemm_f16_impl(xu_int bh, xu_int dst, xu_int ah, xu_int bh2, bool t
         if (a->rows != c->rows || b->rows != c->cols || a->cols != b->cols) return XM_SHAPE;
     }
     if (M > 0 && N > 0) {
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+        if (cuda_active() && a->ensure_gpu_read() && b->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+            cu_gemm_f16(c->gpu_ptr, a->gpu_ptr, b->gpu_ptr, (uint32_t)M, (uint32_t)N, (uint32_t)K, tr_b)) {
+            return finish_op_locked(bat, c->owner, 0);
+        }
+#endif
+        if (!a->ensure_cpu_read() || !b->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
         std::vector<float> tmp(M * N);
         if (tr_b) gemm_f16_nt_run(a->f16(), b->f16(), tmp.data(), M, N, K);
         else gemm_f16_nn_run(a->f16(), b->f16(), tmp.data(), M, N, K);
@@ -1548,6 +1741,13 @@ static xu_int f16_to_f32_impl(xu_int bh, xu_int dst, xu_int src) {
     if (x->owner != c->owner) return XM_DEVICE;
     if (c->rows != x->rows || c->cols != x->cols) return XM_SHAPE;
     size_t n = (size_t)c->words;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+        cu_f16_to_f32(x->gpu_ptr, c->gpu_ptr, (uint32_t)n)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     const uint16_t *sp = x->f16();
     float *dp = c->f32();
 #if XM_HAS_AVX2_F16C
@@ -1571,6 +1771,13 @@ static xu_int f32_to_f16_impl(xu_int bh, xu_int dst, xu_int src) {
     if (x->owner != c->owner) return XM_DEVICE;
     if (c->rows != x->rows || c->cols != x->cols) return XM_SHAPE;
     size_t n = (size_t)c->words;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+        cu_f32_to_f16(x->gpu_ptr, c->gpu_ptr, (uint32_t)n)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     const float *sp = x->f32();
     uint16_t *dp = c->f16();
 #if XM_HAS_AVX2_F16C
@@ -1607,6 +1814,13 @@ static xu_int rmsnorm_impl(xu_int bh, xu_int dst, xu_int xh, xu_int wh, xu_int e
     if (c->rows != x->rows || c->cols != x->cols || x->cols == 0 || w->rows != 1 || w->cols != x->cols) return XM_SHAPE;
     if (c == x || c == w) return XM_ALIAS;
     size_t rows = (size_t)x->rows, cols = (size_t)x->cols;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && w->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+        cu_rmsnorm_f32(x->gpu_ptr, w->gpu_ptr, c->gpu_ptr, (uint32_t)rows, (uint32_t)cols, eps)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !w->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     const float *xp = x->f32(), *wp = w->f32(); float *dp = c->f32();
     for (size_t r = 0; r < rows; ++r) {
         const float *xr = xp + r * cols; float *dr = dp + r * cols;
@@ -1635,6 +1849,16 @@ static xu_int add_rmsnorm_impl(xu_int bh, xu_int dnh, xu_int dsh, xu_int ah, xu_
     if (a->cols == 0 || dn->rows != a->rows || dn->cols != a->cols || ds->rows != a->rows || ds->cols != a->cols ||
         b->rows != a->rows || b->cols != a->cols || w->rows != 1 || w->cols != a->cols) return XM_SHAPE;
     size_t rows = (size_t)a->rows, cols = (size_t)a->cols;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && a->ensure_gpu_read() && b->ensure_gpu_read() && w->ensure_gpu_read() &&
+        dn->ensure_gpu_write(true) && ds->ensure_gpu_write(true) &&
+        cu_add_rmsnorm_f32(a->gpu_ptr, b->gpu_ptr, w->gpu_ptr, dn->gpu_ptr, ds->gpu_ptr,
+                           (uint32_t)rows, (uint32_t)cols, eps)) {
+        return finish_op_locked(bat, dn->owner, 0);
+    }
+#endif
+    if (!a->ensure_cpu_read() || !b->ensure_cpu_read() || !w->ensure_cpu_read() ||
+        !dn->ensure_cpu_write(true) || !ds->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t r = 0; r < rows; ++r) {
         const float *ar = a->f32() + r * cols, *br = b->f32() + r * cols;
         float *sr = ds->f32() + r * cols, *nr = dn->f32() + r * cols;
@@ -1664,6 +1888,14 @@ static xu_int layernorm_impl(xu_int bh, xu_int dst, xu_int xh, xu_int wh, xu_int
     if (x->cols == 0 || c->rows != x->rows || c->cols != x->cols || w->rows != 1 || w->cols != x->cols ||
         bi->rows != 1 || bi->cols != x->cols) return XM_SHAPE;
     size_t rows = (size_t)x->rows, cols = (size_t)x->cols;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && w->ensure_gpu_read() && bi->ensure_gpu_read() &&
+        c->ensure_gpu_write(true) &&
+        cu_layernorm_f32(x->gpu_ptr, w->gpu_ptr, bi->gpu_ptr, c->gpu_ptr, (uint32_t)rows, (uint32_t)cols, eps)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !w->ensure_cpu_read() || !bi->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t r = 0; r < rows; ++r) {
         const float *xr = x->f32() + r * cols; float *dr = c->f32() + r * cols;
         float sum = 0.0f; for (size_t j = 0; j < cols; ++j) sum += xr[j];
@@ -1689,6 +1921,13 @@ static xu_int softmax_impl(xu_int bh, xu_int dst, xu_int xh, bool is_log) {
     if (c->rows != x->rows || c->cols != x->cols) return XM_SHAPE;
     size_t rows = (size_t)x->rows, cols = (size_t)x->cols;
     if (cols > 0) {
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+        if (cuda_active() && x->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+            cu_softmax_f32(x->gpu_ptr, c->gpu_ptr, (uint32_t)rows, (uint32_t)cols, is_log ? 1u : 0u)) {
+            return finish_op_locked(bat, c->owner, 0);
+        }
+#endif
+        if (!x->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
         for (size_t r = 0; r < rows; ++r) {
             const float *xr = x->f32() + r * cols; float *dr = c->f32() + r * cols;
             float mx = xr[0]; for (size_t j = 1; j < cols; ++j) if (xr[j] > mx) mx = xr[j];
@@ -1722,6 +1961,17 @@ static xu_int bin_ew_impl(xu_int bh, xu_int dst, xu_int ah, xu_int bh2, int op) 
     bool b_row_bcast = (op == 0 && b->rows == 1 && b->cols == a->cols && a->rows > 1);
     if (c->rows != a->rows || c->cols != a->cols || (!b_row_bcast && (b->rows != a->rows || b->cols != a->cols))) return XM_SHAPE;
     size_t n = (size_t)c->words;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && a->ensure_gpu_read() && b->ensure_gpu_read() && c->ensure_gpu_write(true)) {
+        bool ok = false;
+        if (op == 0) ok = cu_add_f32(a->gpu_ptr, b->gpu_ptr, c->gpu_ptr, (uint32_t)n, (uint32_t)a->cols, b_row_bcast ? 1u : 0u);
+        else if (op == 1) ok = cu_bin_ew_f32(g_cuda.k.mul_f32, a->gpu_ptr, b->gpu_ptr, c->gpu_ptr, (uint32_t)n);
+        else if (op == 2) ok = cu_bin_ew_f32(g_cuda.k.swiglu_f32, a->gpu_ptr, b->gpu_ptr, c->gpu_ptr, (uint32_t)n);
+        else ok = cu_bin_ew_f32(g_cuda.k.geglu_f32, a->gpu_ptr, b->gpu_ptr, c->gpu_ptr, (uint32_t)n);
+        if (ok) return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!a->ensure_cpu_read() || !b->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     const float *ap = a->f32(), *bp = b->f32(); float *dp = c->f32();
     if (op == 0) { // add
         if (b_row_bcast) {
@@ -1762,6 +2012,18 @@ static xu_int un_ew_impl(xu_int bh, xu_int dst, xu_int xh, int op, float scalar 
     if (x->owner != c->owner) return XM_DEVICE;
     if (c->rows != x->rows || c->cols != x->cols) return XM_SHAPE;
     size_t n = (size_t)c->words;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && c->ensure_gpu_write(true)) {
+        bool ok = false;
+        if (op == 0) ok = cu_un_ew_f32(g_cuda.k.gelu_f32, x->gpu_ptr, c->gpu_ptr, (uint32_t)n);
+        else if (op == 1) ok = cu_un_ew_f32(g_cuda.k.silu_f32, x->gpu_ptr, c->gpu_ptr, (uint32_t)n);
+        else if (op == 2) ok = cu_un_ew_scalar_f32(g_cuda.k.scale_f32, x->gpu_ptr, c->gpu_ptr, scalar, (uint32_t)n);
+        else if (op == 3) ok = cu_un_ew_scalar_f32(g_cuda.k.leaky_relu_f32, x->gpu_ptr, c->gpu_ptr, scalar, (uint32_t)n);
+        else ok = cu_un_ew_f32(g_cuda.k.tanh_f32, x->gpu_ptr, c->gpu_ptr, (uint32_t)n);
+        if (ok) return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     const float *xp = x->f32(); float *dp = c->f32();
     if (op == 0) { // gelu
         for (size_t i = 0; i < n; ++i) dp[i] = gelu_scalar(xp[i]);
@@ -1816,6 +2078,14 @@ static xu_int rope_impl(xu_int bh, xu_int dst, xu_int xh, xu_int pos_off, xu_int
     if (c == x) return XM_ALIAS;
     float log_theta = std::log(theta);
     size_t seq = (size_t)c->rows, cols = (size_t)c->cols, nh = cols / (size_t)hd, half = (size_t)(hd >> 1);
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+        cu_rope_f32(x->gpu_ptr, c->gpu_ptr, (uint32_t)seq, (uint32_t)cols, (uint32_t)nh, (uint32_t)hd,
+                    (uint32_t)pos_off, log_theta, interleaved ? 1u : 0u)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t r = 0; r < seq; ++r) {
         for (size_t h = 0; h < nh; ++h) {
             const float *xp = x->f32() + r * cols + h * (size_t)hd;
@@ -1874,6 +2144,15 @@ static xu_int rope_yarn_impl(xu_int bh, xu_int dst, xu_int xh, const xu_i64_span
     if (c->rows != x->rows || c->cols != x->cols || (x->cols % hd) != 0) return XM_SHAPE;
     if (c == x) return XM_ALIAS;
     size_t seq = (size_t)c->rows, cols = (size_t)c->cols, nh = cols / (size_t)hd;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+        cu_rope_yarn_f32(x->gpu_ptr, c->gpu_ptr, (uint32_t)seq, (uint32_t)cols, (uint32_t)nh,
+                         (uint32_t)hd, (uint32_t)rdim, (uint32_t)pos_off, il ? 1u : 0u,
+                         log_theta, eff_scale, use_ntk ? 1u : 0u, low, high, mscale)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t r = 0; r < seq; ++r) {
         for (size_t h = 0; h < nh; ++h) {
             const float *xp = x->f32() + r * cols + h * (size_t)hd;
@@ -1921,6 +2200,14 @@ static xu_int rope_freqs_impl(xu_int bh, xu_int dst, xu_int xh, xu_int fh, xu_in
     if (c->rows != x->rows || c->cols != x->cols || (x->cols % hd) != 0 || fr->rows != 1 || (size_t)fr->cols != half) return XM_SHAPE;
     if (c == x || c == fr) return XM_ALIAS;
     size_t seq = (size_t)c->rows, cols = (size_t)c->cols, nh = cols / (size_t)hd;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && fr->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+        cu_rope_freqs_f32(x->gpu_ptr, fr->gpu_ptr, c->gpu_ptr, (uint32_t)seq, (uint32_t)cols,
+                          (uint32_t)nh, (uint32_t)hd, (uint32_t)pos_off, scale)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !fr->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     const float *fp = fr->f32();
     for (size_t r = 0; r < seq; ++r) {
         for (size_t h = 0; h < nh; ++h) {
@@ -1958,6 +2245,13 @@ static xu_int qk_norm_impl(xu_int bh, xu_int dst, xu_int xh, xu_int wh, xu_int n
     size_t hd = (size_t)(x->cols / nh);
     if (w->rows != 1 || (size_t)w->cols != hd) return XM_SHAPE;
     size_t rows = (size_t)x->rows, cols = (size_t)x->cols;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && w->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+        cu_qk_norm_f32(x->gpu_ptr, w->gpu_ptr, c->gpu_ptr, (uint32_t)rows, (uint32_t)cols, (uint32_t)nh, (uint32_t)hd, eps)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !w->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t r = 0; r < rows; ++r) {
         for (size_t h = 0; h < (size_t)nh; ++h) {
             const float *xr = x->f32() + r * cols + h * hd;
@@ -1983,10 +2277,17 @@ static xu_int kv_append_impl(xu_int bh, xu_int ch, xu_int sh, xu_int pos_off, bo
     if (src->owner != cache->owner) return XM_DEVICE;
     if (src->cols != cache->cols || (xu_uint)pos_off > (xu_uint)cache->rows || (xu_uint)src->rows > (xu_uint)(cache->rows - pos_off)) return XM_SHAPE;
     size_t rows = (size_t)src->rows, cols = (size_t)src->cols;
+    size_t n = rows * cols;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && src->ensure_gpu_read() && cache->ensure_gpu_write(n == (size_t)cache->words && pos_off == 0) &&
+        cu_kv_append(src->gpu_ptr, cache->gpu_ptr, (uint32_t)n, (uint32_t)((size_t)pos_off * cols), cache_f16)) {
+        return finish_op_locked(bat, cache->owner, 0);
+    }
+#endif
+    if (!src->ensure_cpu_read() || !cache->ensure_cpu_write(n == (size_t)cache->words && pos_off == 0)) return XM_ALLOC;
     if (cache_f16) {
         const float *sp = src->f32();
         uint16_t *dp = cache->f16() + (size_t)pos_off * cols;
-        size_t n = rows * cols;
         for (size_t i = 0; i < n; ++i) dp[i] = f32_to_f16_scalar(sp[i]);
     } else {
         std::memcpy(cache->f32() + (size_t)pos_off * cols, src->f32(), rows * cols * sizeof(float));
@@ -2074,6 +2375,16 @@ static xu_int attn_impl(xu_int bh, xu_int dst, xu_int qh, xu_int kh, xu_int vh,
     if (!bidir && !decode_only && kv_len < q->rows) return XM_SHAPE;
     if (c == q) return XM_ALIAS;
     if (c->words > 0) {
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+        if (hd <= 256u && cuda_active() && q->ensure_gpu_read() && k->ensure_gpu_read() && v->ensure_gpu_read() &&
+            c->ensure_gpu_write(true) &&
+            cu_attention(q->gpu_ptr, k->gpu_ptr, v->gpu_ptr, c->gpu_ptr,
+                         (uint32_t)q->rows, (uint32_t)kv_len, (uint32_t)n_heads, (uint32_t)n_kv_heads,
+                         (uint32_t)hd, scale, bidir ? 1u : 0u, kv_f16)) {
+            return finish_op_locked(bat, c->owner, 0);
+        }
+#endif
+        if (!q->ensure_cpu_read() || !k->ensure_cpu_read() || !v->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
         if (kv_f16) {
             if (bidir) attn_run<true, false, true>(q->f32(), k->data, v->data, c->f32(), (size_t)q->rows, (size_t)kv_len, (size_t)n_heads, (size_t)n_kv_heads, hd, scale);
             else attn_run<true, true, false>(q->f32(), k->data, v->data, c->f32(), (size_t)q->rows, (size_t)kv_len, (size_t)n_heads, (size_t)n_kv_heads, hd, scale);
@@ -2108,6 +2419,7 @@ static xu_int paged_kv_append_f16_impl(xu_int bh, xu_int pagesh, xu_int srch, xu
     if (src->owner != pages->owner || bt->owner != pages->owner) return XM_DEVICE;
     if (bt->rows == 0 || pages->rows == 0 || (pages->rows % bsz) != 0 || src->cols != pages->cols || (src->rows > 0 && (src->rows % bt->rows) != 0)) return XM_SHAPE;
     size_t n_seqs = (size_t)bt->rows, seq_len = (size_t)src->rows / n_seqs, cols = (size_t)pages->cols;
+    if (!src->ensure_cpu_read() || !bt->ensure_cpu_read() || !pages->ensure_cpu_write(false)) return XM_ALLOC;
     for (size_t sq = 0; sq < n_seqs; ++sq) {
         for (size_t t = 0; t < seq_len; ++t) {
             size_t lp = (size_t)pos_off + t;
@@ -2142,6 +2454,7 @@ static xu_int paged_attn_decode_f16_impl(xu_int bh, xu_int dst, xu_int qh, xu_in
     if (!lookup_batch_locked(bh, c->owner, &bat, &berr)) return berr;
     size_t hd = (size_t)(q->cols / n_heads), kv_mul = (size_t)(n_heads / n_kv);
     size_t n_seqs = (size_t)q->rows, kv_stride = (size_t)k->cols, q_stride = (size_t)q->cols;
+    if (!q->ensure_cpu_read() || !k->ensure_cpu_read() || !v->ensure_cpu_read() || !bt->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     std::vector<float> acc(hd);
     for (size_t sq = 0; sq < n_seqs; ++sq) {
         for (size_t h = 0; h < (size_t)n_heads; ++h) {
@@ -2192,6 +2505,19 @@ static xu_int embedding_impl(xu_int bh, xu_int dst, xu_int th, const xu_i64_span
     for (xu_int r = 0; r < ids->len; ++r) {
         xu_int idx = ids->data[r];
         if (idx < 0 || idx >= t->rows) return XM_BOUNDS;
+    }
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && t->ensure_gpu_read() && c->ensure_gpu_write(true)) {
+        std::vector<int32_t> ids32((size_t)ids->len);
+        for (xu_int r = 0; r < ids->len; ++r) ids32[(size_t)r] = (int32_t)ids->data[r];
+        if (cu_embedding_f32(t->gpu_ptr, ids32.data(), c->gpu_ptr, (uint32_t)c->rows, (uint32_t)cols)) {
+            return finish_op_locked(bat, c->owner, 0);
+        }
+    }
+#endif
+    if (!t->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
+    for (xu_int r = 0; r < ids->len; ++r) {
+        xu_int idx = ids->data[r];
         std::memcpy(c->f32() + (size_t)r * cols, t->f32() + (size_t)idx * cols, cols * sizeof(float));
     }
     return finish_op_locked(bat, c->owner, 0);
@@ -2208,6 +2534,13 @@ static xu_int argmax_impl(xu_int bh, xu_int dst, xu_int xh) {
     if (!lookup_batch_locked(bh, c->owner, &bat, &berr)) return berr;
     if (c->rows != x->rows || c->cols != 1 || x->cols == 0) return XM_SHAPE;
     size_t rows = (size_t)x->rows, cols = (size_t)x->cols;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+        cu_argmax_f32(x->gpu_ptr, c->gpu_ptr, (uint32_t)rows, (uint32_t)cols)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t r = 0; r < rows; ++r) {
         const float *xr = x->f32() + r * cols;
         size_t best_i = 0; float best_v = xr[0];
@@ -2230,6 +2563,15 @@ static xu_int gemv_quant_impl(xu_int bh, xu_int dst, xu_int xh, xu_int wh, int q
     if (x->owner != c->owner || w->owner != c->owner) return XM_DEVICE;
     if (c->rows != x->rows || c->cols != w->rows || x->cols != w->cols) return XM_SHAPE;
     size_t M = (size_t)x->rows, N = (size_t)w->rows, K = (size_t)w->cols, w_rb = w->row_bytes;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() &&
+        (qkind == KIND_MATRIX_Q4_0 || qkind == KIND_MATRIX_Q8_0 || qkind == KIND_MATRIX_Q4_K || qkind == KIND_MATRIX_Q6_K) &&
+        x->ensure_gpu_read() && w->ensure_gpu_read() && c->ensure_gpu_write(true) &&
+        cu_gemv_quant_f32(qkind, x->gpu_ptr, w->gpu_ptr, c->gpu_ptr, (uint32_t)M, (uint32_t)N, (uint32_t)K, (uint32_t)w_rb)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !w->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t m = 0; m < M; ++m) {
         const float *xp = x->f32() + m * K;
         float *cp = c->f32() + m * N;
@@ -2266,6 +2608,7 @@ static xu_int moe_gemv_quant_impl(xu_int bh, xu_int dst, xu_int xh, xu_int wh, x
     if (w->rows % n_exp != 0) return XM_SHAPE;
     size_t M = (size_t)x->rows, out_dim = (size_t)(w->rows / n_exp), K = (size_t)w->cols;
     size_t top_k = (size_t)eids->cols, w_rb = w->row_bytes;
+    if (!x->ensure_cpu_read() || !w->ensure_cpu_read() || !eids->ensure_cpu_read() || !ewts->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t m = 0; m < M; ++m) {
         const float *xp = x->f32() + m * K;
         float *cp = c->f32() + m * out_dim;
@@ -2305,6 +2648,7 @@ static xu_int moe_topk_impl(xu_int bh, xu_int oih, xu_int owh, xu_int lh, xu_int
     BatchObj *bat = nullptr; xu_int berr = 0;
     if (!lookup_batch_locked(bh, oi->owner, &bat, &berr)) return berr;
     size_t rows = (size_t)lg->rows, ne = (size_t)lg->cols, k = (size_t)k_in;
+    if (!lg->ensure_cpu_read() || !oi->ensure_cpu_write(true) || !ow->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t r = 0; r < rows; ++r) {
         const float *lr = lg->f32() + r * ne;
         float rmax = lr[0]; for (size_t e = 1; e < ne; ++e) if (lr[e] > rmax) rmax = lr[e];
@@ -2341,6 +2685,7 @@ static xu_int moe_wadd_impl(xu_int bh, xu_int dst, xu_int eh, xu_int wh) {
     BatchObj *bat = nullptr; xu_int berr = 0;
     if (!lookup_batch_locked(bh, c->owner, &bat, &berr)) return berr;
     size_t rows = (size_t)c->rows, cols = (size_t)c->cols, k = (size_t)wt->cols;
+    if (!eo->ensure_cpu_read() || !wt->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t r = 0; r < rows; ++r) {
         for (size_t col = 0; col < cols; ++col) {
             float acc = 0.0f;
@@ -2367,6 +2712,7 @@ static xu_int lora_add_impl(xu_int bh, xu_int dst, xu_int xh, xu_int ah, xu_int 
     BatchObj *bat = nullptr; xu_int berr = 0;
     if (!lookup_batch_locked(bh, c->owner, &bat, &berr)) return berr;
     size_t M = (size_t)x->rows, in_d = (size_t)x->cols, out_d = (size_t)c->cols, rk = (size_t)a->rows;
+    if (!x->ensure_cpu_read() || !a->ensure_cpu_read() || !b->ensure_cpu_read() || !c->ensure_cpu_write(false)) return XM_ALLOC;
     std::vector<float> h(rk);
     for (size_t m = 0; m < M; ++m) {
         const float *xp = x->f32() + m * in_d;
@@ -2399,6 +2745,7 @@ static xu_int adamw_impl(xu_int bh, xu_int ph, xu_int gh, xu_int mh, xu_int vh, 
     BatchObj *bat = nullptr; xu_int berr = 0;
     if (!lookup_batch_locked(bh, p->owner, &bat, &berr)) return berr;
     size_t n = (size_t)p->words;
+    if (!gr->ensure_cpu_read() || !m->ensure_cpu_write(false) || !v->ensure_cpu_write(false) || !p->ensure_cpu_write(false)) return XM_ALLOC;
     for (size_t i = 0; i < n; ++i) {
         float gv = gr->f32()[i];
         float mi = b1 * m->f32()[i] + (1.0f - b1) * gv;
@@ -2421,6 +2768,7 @@ static xu_int ce_grad_impl(xu_int bh, xu_int dlh, xu_int lsh, xu_int lh, xu_int 
     BatchObj *bat = nullptr; xu_int berr = 0;
     if (!lookup_batch_locked(bh, dl->owner, &bat, &berr)) return berr;
     size_t rows = (size_t)lg->rows, cols = (size_t)lg->cols;
+    if (!lg->ensure_cpu_read() || !tg->ensure_cpu_read() || !dl->ensure_cpu_write(true) || !ls->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t r = 0; r < rows; ++r) {
         const float *lr = lg->f32() + r * cols; float *dr = dl->f32() + r * cols;
         float mx = lr[0]; for (size_t j = 1; j < cols; ++j) if (lr[j] > mx) mx = lr[j];
@@ -2456,6 +2804,7 @@ static xu_int rmsnorm_bwd_impl(xu_int bh, xu_int dxh, xu_int dwh, xu_int dyh, xu
     BatchObj *bat = nullptr; xu_int berr = 0;
     if (!lookup_batch_locked(bh, dx->owner, &bat, &berr)) return berr;
     size_t rows = (size_t)x->rows, cols = (size_t)x->cols;
+    if (!dy->ensure_cpu_read() || !x->ensure_cpu_read() || !w->ensure_cpu_read() || !dx->ensure_cpu_write(true) || !dw->ensure_cpu_write(true)) return XM_ALLOC;
     std::memset(dw->f32(), 0, cols * sizeof(float));
     for (size_t r = 0; r < rows; ++r) {
         const float *xr = x->f32() + r * cols, *dyr = dy->f32() + r * cols;
@@ -2490,6 +2839,7 @@ static xu_int swiglu_bwd_impl(xu_int bh, xu_int dgh, xu_int duh, xu_int dyh, xu_
     BatchObj *bat = nullptr; xu_int berr = 0;
     if (!lookup_batch_locked(bh, dg->owner, &bat, &berr)) return berr;
     size_t n = (size_t)dy->words;
+    if (!dy->ensure_cpu_read() || !ga->ensure_cpu_read() || !up->ensure_cpu_read() || !dg->ensure_cpu_write(true) || !du->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t i = 0; i < n; ++i) {
         float gv = ga->f32()[i], uv = up->f32()[i], dyv = dy->f32()[i];
         float sig = gv < -88.0f ? 0.0f : (1.0f / (1.0f + std::exp(-gv)));
@@ -2532,6 +2882,24 @@ static xu_int conv1d_impl(xu_int bh, xu_int dst, xu_int xh, xu_int wh, xu_int bi
     if ((size_t)c->cols != l_out || (size_t)w->rows != c_out || (size_t)w->cols != ic_pg * ks) return XM_SHAPE;
     if (b && (b->rows != 1 || (size_t)b->cols != c_out)) return XM_SHAPE;
     if (c == x || c == w || (b && c == b)) return XM_ALIAS;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && w->ensure_gpu_read() && (!b || b->ensure_gpu_read()) &&
+        c->ensure_gpu_write(true)) {
+        if (ks == 1 && st == 1 && pad == 0 && pad_right == 0 && groups == 1) {
+            bool ok = cu_gemm_f32(c->gpu_ptr, w->gpu_ptr, x->gpu_ptr, (uint32_t)c_out, (uint32_t)l_out, (uint32_t)c_in, 0);
+            if (ok && b) ok = cu_add_row_bias_f32(c->gpu_ptr, b->gpu_ptr, (uint32_t)c_out, (uint32_t)l_out);
+            if (ok) return finish_op_locked(bat, c->owner, 0);
+        } else {
+            if (cu_conv1d_f32(x->gpu_ptr, w->gpu_ptr, b ? b->gpu_ptr : 0ULL, c->gpu_ptr,
+                              (uint32_t)c_in, (uint32_t)l_in, (uint32_t)c_out, (uint32_t)l_out,
+                              (uint32_t)ks, (uint32_t)st, (int32_t)pad, (uint32_t)dl,
+                              (uint32_t)groups, b ? 1u : 0u)) {
+                return finish_op_locked(bat, c->owner, 0);
+            }
+        }
+    }
+#endif
+    if (!x->ensure_cpu_read() || !w->ensure_cpu_read() || (b && !b->ensure_cpu_read()) || !c->ensure_cpu_write(true)) return XM_ALLOC;
     const float *xp = x->f32(), *wp = w->f32(), *bp = b ? b->f32() : nullptr;
     float *dp = c->f32();
     if (ks == 1 && st == 1 && pad == 0 && pad_right == 0 && groups == 1) {
@@ -2600,6 +2968,16 @@ static xu_int conv_transpose1d_impl(xu_int bh, xu_int dst, xu_int xh, xu_int wh,
     if ((size_t)c->cols != l_out || (size_t)w->rows != c_in || (size_t)w->cols != oc_pg * ks) return XM_SHAPE;
     if (b && (b->rows != 1 || (size_t)b->cols != c_out)) return XM_SHAPE;
     if (c == x || c == w || (b && c == b)) return XM_ALIAS;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && w->ensure_gpu_read() && (!b || b->ensure_gpu_read()) &&
+        c->ensure_gpu_write(true) &&
+        cu_conv_transpose1d_f32(x->gpu_ptr, w->gpu_ptr, b ? b->gpu_ptr : 0ULL, c->gpu_ptr,
+                                (uint32_t)c_in, (uint32_t)l_in, (uint32_t)c_out, (uint32_t)l_out,
+                                (uint32_t)ks, (uint32_t)st, (int32_t)pad, (uint32_t)groups, b ? 1u : 0u)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !w->ensure_cpu_read() || (b && !b->ensure_cpu_read()) || !c->ensure_cpu_write(true)) return XM_ALLOC;
     const float *xp = x->f32(), *wp = w->f32(), *bp = b ? b->f32() : nullptr;
     float *dp = c->f32();
     size_t w_stride = oc_pg * ks;
@@ -2661,6 +3039,15 @@ static xu_int snake_impl(xu_int bh, xu_int dst, xu_int xh, xu_int ah, xu_int bth
     if (c->rows != x->rows || c->cols != x->cols || a->rows != 1 || a->cols != c->rows ||
         (bt && (bt->rows != 1 || bt->cols != c->rows))) return XM_SHAPE;
     size_t rows = (size_t)c->rows, cols = (size_t)c->cols;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && a->ensure_gpu_read() && (!bt || bt->ensure_gpu_read()) &&
+        c->ensure_gpu_write(true) &&
+        cu_snake_f32(x->gpu_ptr, a->gpu_ptr, bt ? bt->gpu_ptr : a->gpu_ptr, c->gpu_ptr,
+                     (uint32_t)rows, (uint32_t)cols)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !a->ensure_cpu_read() || (bt && !bt->ensure_cpu_read()) || !c->ensure_cpu_write(true)) return XM_ALLOC;
     const float *xp = x->f32(), *ap = a->f32(), *bp = bt ? bt->f32() : ap;
     float *dp = c->f32();
     parallel_for(rows, 16, [&](size_t s, size_t e) {
@@ -2694,6 +3081,15 @@ static xu_int adaln_impl(xu_int bh, xu_int dst, xu_int xh, xu_int sch, xu_int sh
         (sc->rows != 1 && sc->rows != x->rows) || sc->cols != x->cols ||
         (sh->rows != 1 && sh->rows != x->rows) || sh->cols != x->cols) return XM_SHAPE;
     size_t rows = (size_t)x->rows, cols = (size_t)x->cols;
+#if defined(XM_ENABLE_CUDA) && defined(_WIN32)
+    if (cuda_active() && x->ensure_gpu_read() && sc->ensure_gpu_read() && sh->ensure_gpu_read() &&
+        c->ensure_gpu_write(true) &&
+        cu_adaln_f32(x->gpu_ptr, sc->gpu_ptr, sh->gpu_ptr, c->gpu_ptr,
+                     (uint32_t)rows, (uint32_t)cols, sc->rows == 1 ? 1u : 0u, sh->rows == 1 ? 1u : 0u, eps)) {
+        return finish_op_locked(bat, c->owner, 0);
+    }
+#endif
+    if (!x->ensure_cpu_read() || !sc->ensure_cpu_read() || !sh->ensure_cpu_read() || !c->ensure_cpu_write(true)) return XM_ALLOC;
     for (size_t r = 0; r < rows; ++r) {
         const float *xr = x->f32() + r * cols; float *dr = c->f32() + r * cols;
         const float *scr = sc->f32() + (sc->rows == 1 ? 0 : r * cols);

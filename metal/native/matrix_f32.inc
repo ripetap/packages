@@ -1,6 +1,6 @@
 // Private implementation included after the common registry/fence machinery.
 // Logical matrices are row-major binary32; MPS padding never crosses the ABI.
-enum { MATRIX_MAX_DIM = 262144, MATRIX_MAX_CELLS = 536870912, MATRIX_CACHE_LIMIT = 64 };
+enum { MATRIX_MAX_DIM = 52920000, MATRIX_MAX_CELLS = 536870912, MATRIX_CACHE_LIMIT = 64 };
 enum { MATRIX_CLASS_UNKNOWN, MATRIX_CLASS_NORMAL, MATRIX_CLASS_UNSUPPORTED };
 
 @interface XMMatrix : XMBuffer

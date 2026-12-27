@@ -413,7 +413,7 @@ static xu_int conv_transpose1d_f32_impl(xu_int bh, xu_int dst, xu_int xh, xu_int
     if (!command) RETURN(XM_COMMAND);
     id opKeep = d.convTranspose1dPipeline;
     NSUInteger uRows = c_out * (NSUInteger)ksize;
-    BOOL useMps = (groups == 1 && uRows > 0 && uRows <= MATRIX_MAX_DIM && l_in <= MATRIX_MAX_DIM);
+    BOOL useMps = (groups == 1 && uRows > 0 && uRows <= 262144 && l_in <= 262144);
     if (useMps) {
         NSUInteger uRowBytes = [MPSMatrixDescriptor rowBytesFromColumns:MAX((NSUInteger)1, l_in)
             dataType:MPSDataTypeFloat32];

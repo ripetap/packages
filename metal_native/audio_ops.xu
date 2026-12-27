@@ -27,17 +27,155 @@ fn audio_sym_name(i int) string {
     << ""
 }
 
-fn exe_metal_dir_path() string {
-    args := os.args()
-    if args.len <= 0 { << "" }
-    p := args[0] + ""
+extern "C" fn xm_win_get_module_file_name_a(fn_ptr c_ptr, h_mod c_ptr, buf c_ptr, n_size u32) u32 = dynamic
+extern "C" fn xm_win_get_module_file_name_w(fn_ptr c_ptr, h_mod c_ptr, buf c_ptr, n_size u32) u32 = dynamic
+extern "C" fn xm_win_load_library_w(fn_ptr c_ptr, path c_ptr) c_ptr = dynamic
+
+unsafe fn win_dlopen_utf8(path &string) c_ptr {
+    if path.len == 0 { << ffi.null() }
+    if xu_target_os() == 2 {
+        k32 := "kernel32.dll"
+        h := ffi.dlopen_local(&k32)
+        if !ffi.is_null(h) {
+            sym := "LoadLibraryW"
+            fp := ffi.dlsym(h, &sym)
+            if !ffi.is_null(fp) {
+                $w := ffi.utf8_to_utf16le_words(path)
+                w.push(u16(0))
+                mod := xm_win_load_library_w(fp, ffi.u16_ptr(&w))
+                _ := ffi.dlclose(h)
+                if !ffi.is_null(mod) { << mod }
+            } else {
+                _ := ffi.dlclose(h)
+            }
+        }
+    }
+    << ffi.dlopen_local(path)
+}
+
+unsafe fn open_win_metal_library() c_ptr {
+    win_cands := ["xu_metal.dll", "libxu_metal.dll", "metal\\native\\xu_metal.dll", "metal/native/xu_metal.dll"]
+    for wi in 0:win_cands.len {
+        wn := win_cands[wi]
+        wh := win_dlopen_utf8(&wn)
+        if !ffi.is_null(wh) { << wh }
+    }
+    exe_dir := exe_metal_dir_path()
+    if exe_dir.len > 0 {
+        ec1 := exe_dir + "\\xu_metal.dll"
+        h1 := win_dlopen_utf8(&ec1)
+        if !ffi.is_null(h1) { << h1 }
+        ec2 := exe_dir + "\\native\\xu_metal.dll"
+        h2 := win_dlopen_utf8(&ec2)
+        if !ffi.is_null(h2) { << h2 }
+        ec3 := exe_dir + "\\libxu_metal.dll"
+        h3 := win_dlopen_utf8(&ec3)
+        if !ffi.is_null(h3) { << h3 }
+    }
+    xupath_w := os.getenv("XUPATH")
+    if xupath_w.len > 0 {
+        $start_w := 0
+        $iw := 0
+        while iw <= xupath_w.len {
+            if iw == xupath_w.len || xupath_w[iw] == 59 {
+                if iw > start_w {
+                    root_w := xupath_w[start_w:iw]
+                    cand_w := root_w + "\\metal\\native\\xu_metal.dll"
+                    hw := win_dlopen_utf8(&cand_w)
+                    if !ffi.is_null(hw) { << hw }
+                }
+                start_w = iw + 1
+            }
+            iw += 1
+        }
+    }
+    << ffi.null()
+}
+
+fn exe_metal_strip_file(p string) string {
     $last_slash := -1
     for i in 0:p.len {
         c := p[i] & 255
         if c == 47 || c == 92 { last_slash = i }
     }
-    if last_slash <= 0 { << "" }
+    if last_slash < 0 { << "" }
+    if last_slash == 0 {
+        if p.len > 0 && (p[0] & 255) == 47 { << "/" }
+        << ""
+    }
+    if last_slash == 2 && p.len >= 3 && (p[1] & 255) == 58 {
+        << p[0:3] + ""
+    }
     << p[0:last_slash] + ""
+}
+
+fn exe_metal_dir_path() string {
+    if xu_target_os() == 2 {
+        unsafe {
+            k32 := "kernel32.dll"
+            h := ffi.dlopen_local(&k32)
+            if !ffi.is_null(h) {
+                sym_w := "GetModuleFileNameW"
+                fpw := ffi.dlsym(h, &sym_w)
+                if !ffi.is_null(fpw) {
+                    $wbuf := []u16{}
+                    wbuf.reserve(4096)
+                    for _ in 0:4096 { wbuf.push(u16(0)) }
+                    n := int(xm_win_get_module_file_name_w(fpw, ffi.null(), ffi.u16_mut_ptr($&wbuf), u32(4096)))
+                    if n > 0 && n < 4096 {
+                        sub := wbuf[0:n]
+                        full := ffi.utf16le_words_to_utf8(&sub)
+                        _ := ffi.dlclose(h)
+                        d := exe_metal_strip_file(full)
+                        if d.len > 0 { << d }
+                    } else {
+                        _ := ffi.dlclose(h)
+                    }
+                } else {
+                    sym := "GetModuleFileNameA"
+                    fp := ffi.dlsym(h, &sym)
+                    if !ffi.is_null(fp) {
+                        buf := ffi.calloc(4096)
+                        if !ffi.is_null(buf) {
+                            n := int(xm_win_get_module_file_name_a(fp, ffi.null(), buf, u32(4096)))
+                            if n > 0 && n < 4096 {
+                                full := ffi.string_n(buf, n)
+                                ffi.free(buf)
+                                _ := ffi.dlclose(h)
+                                d := exe_metal_strip_file(full)
+                                if d.len > 0 { << d }
+                            } else {
+                                ffi.free(buf)
+                            }
+                        }
+                    }
+                    _ := ffi.dlclose(h)
+                }
+            }
+        }
+    }
+    env_d := os.getenv("ZB_EXE_DIR")
+    if env_d.len > 0 { << env_d }
+    args := os.args()
+    if args.len > 0 {
+        $p := args[0] + ""
+        d := exe_metal_strip_file(p + "")
+        if d.len > 0 {
+            if xu_target_os() == 2 {
+                is_abs := (d.len >= 3 && (d[1] & 255) == 58 && ((d[2] & 255) == 92 || (d[2] & 255) == 47)) ||
+                          (d.len >= 2 && (d[0] & 255) == 92 && (d[1] & 255) == 92)
+                if !is_abs {
+                    cwd := os.getwd()
+                    if cwd.len > 0 { << cwd + "\\" + d }
+                }
+            } else if (d[0] & 255) != 47 {
+                cwd := os.getwd()
+                if cwd.len > 0 { << cwd + "/" + d }
+            }
+            << d
+        }
+    }
+    << os.getwd()
 }
 
 fn exe_metal_lib_path() string {
