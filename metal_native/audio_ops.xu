@@ -27,16 +27,26 @@ fn audio_sym_name(i int) string {
     << ""
 }
 
-fn exe_metal_lib_path() string {
+fn exe_metal_dir_path() string {
     args := os.args()
     if args.len <= 0 { << "" }
     p := args[0] + ""
     $last_slash := -1
     for i in 0:p.len {
-        if p[i] == 47 { last_slash = i }
+        c := p[i] & 255
+        if c == 47 || c == 92 { last_slash = i }
     }
     if last_slash <= 0 { << "" }
-    << p[0:last_slash] + "/libxu_metal.dylib"
+    << p[0:last_slash] + ""
+}
+
+fn exe_metal_lib_path() string {
+    d := exe_metal_dir_path()
+    if d.len == 0 { << "" }
+    if xu_target_os() == 2 {
+        << d + "\\xu_metal.dll"
+    }
+    << d + "/libxu_metal.dylib"
 }
 
 extern "C" fn xm_conv1d_f32(fn_ptr c_ptr, dst int, x int, weight int, bias int, params c_ptr) int = dynamic

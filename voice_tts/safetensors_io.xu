@@ -2,6 +2,7 @@
 
 #encoding/json
 #errors
+#ffi
 #math
 mmap #os/mmap
 metal #"github.com/xulang-org/packages/metal"
@@ -282,6 +283,30 @@ pub fn (r &StReader) upload_opt_bias(dev &metal.Device, name string, cols int, o
     << dev.matrix_f32(1, 1) >>>
 }
 
+fn bf16_u16_to_f16_u16(bf int) int {
+    sign := (bf >> 15) & 1
+    exp8 := (bf >> 7) & 255
+    mant7 := bf & 127
+    h_exp := exp8 - 112
+    if h_exp >= 31 {
+        << (sign << 15) | 0x7C00
+    }
+    if h_exp > 0 {
+        << (sign << 15) | (h_exp << 10) | (mant7 << 3)
+    }
+    if exp8 == 0 || h_exp < -10 {
+        << sign << 15
+    }
+    full_m := 128 | mant7
+    if exp8 >= 110 {
+        m10 := full_m << (exp8 - 110)
+        << (sign << 15) | m10
+    }
+    sh := 110 - exp8
+    m10 := (full_m + (1 << (sh - 1))) >> sh
+    << (sign << 15) | m10
+}
+
 pub fn (r &StReader) upload_f16(dev &metal.Device, name string, rows int, cols int) metal.F16Matrix {
     if rows <= 0 || cols <= 0 || rows > MAX_ST_TENSOR_ELEMS / cols {
         >> errors.new("voice_tts.safetensors: invalid f16 matrix shape for " + name)
@@ -295,6 +320,39 @@ pub fn (r &StReader) upload_f16(dev &metal.Device, name string, rows int, cols i
         raw := r.mp.string_at(r.base + ti.start, n * 2) >>>
         $dst := dev.matrix_f16(rows, cols) >>>
         _ := dst.write_bytes(&raw) >>> (err) {
+            qclose_f16($&dst)
+            >> err
+        }
+        << dst
+    }
+    if ti.dtype == "BF16" {
+        if ti.end - ti.start != n * 2 {
+            >> errors.new("voice_tts.safetensors: bf16 size mismatch for " + name)
+        }
+        $f16_buf := make_string(n * 2)
+        if n > 0 {
+            $non_finite := false
+            unsafe {
+                base_ptr := r.mp.raw_ptr()
+                off0 := r.base + ti.start
+                for i in 0:n {
+                    b0 := int(ffi.read_u8(base_ptr, off0 + i * 2)) & 255
+                    b1 := int(ffi.read_u8(base_ptr, off0 + i * 2 + 1)) & 255
+                    if (b1 & 0x7F) == 0x7F && (b0 & 0x80) == 0x80 {
+                        non_finite = true
+                        <-
+                    }
+                    h := bf16_u16_to_f16_u16(b0 | (b1 << 8))
+                    f16_buf[i * 2] = h & 255
+                    f16_buf[i * 2 + 1] = (h >> 8) & 255
+                }
+            }
+            if non_finite {
+                >> errors.new("voice_tts: corrupted non-finite weight in " + name)
+            }
+        }
+        $dst := dev.matrix_f16(rows, cols) >>>
+        _ := dst.write_bytes(&f16_buf) >>> (err) {
             qclose_f16($&dst)
             >> err
         }

@@ -438,6 +438,45 @@ fn open_library() c_ptr {
         if override.len > 0 {
             << ffi.dlopen_local(&override)
         }
+        is_win := xu_target_os() == 2
+        if is_win {
+            win_cands := ["xu_metal.dll", "libxu_metal.dll", "metal\\native\\xu_metal.dll", "metal/native/xu_metal.dll"]
+            for wi in 0:win_cands.len {
+                wn := win_cands[wi]
+                wh := ffi.dlopen_local(&wn)
+                if !ffi.is_null(wh) { << wh }
+            }
+            exe_dir := exe_metal_dir_path()
+            if exe_dir.len > 0 {
+                ec1 := exe_dir + "\\xu_metal.dll"
+                h1 := ffi.dlopen_local(&ec1)
+                if !ffi.is_null(h1) { << h1 }
+                ec2 := exe_dir + "\\native\\xu_metal.dll"
+                h2 := ffi.dlopen_local(&ec2)
+                if !ffi.is_null(h2) { << h2 }
+                ec3 := exe_dir + "\\libxu_metal.dll"
+                h3 := ffi.dlopen_local(&ec3)
+                if !ffi.is_null(h3) { << h3 }
+            }
+            xupath_w := os.getenv("XUPATH")
+            if xupath_w.len > 0 {
+                $start_w := 0
+                $iw := 0
+                while iw <= xupath_w.len {
+                    if iw == xupath_w.len || xupath_w[iw] == 59 { // ';'
+                        if iw > start_w {
+                            root_w := xupath_w[start_w:iw]
+                            cand_w := root_w + "\\metal\\native\\xu_metal.dll"
+                            hw := ffi.dlopen_local(&cand_w)
+                            if !ffi.is_null(hw) { << hw }
+                        }
+                        start_w = iw + 1
+                    }
+                    iw += 1
+                }
+            }
+            << ffi.null()
+        }
         // Relative names first (cwd / dyld path), then executable dir, then each XUPATH root's metal/native.
         for i in 0:2 {
             n := METAL_LIB_NAMES[i]

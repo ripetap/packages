@@ -23,8 +23,21 @@ def main():
     parser.add_argument('--sdk',type=Path,help='matching macOS SDK for Metal slices')
     parser.add_argument('--xu-root',type=Path,default=Path(os.environ.get('XU_ROOT',HERE.parents[2]/'xu')))
     parser.add_argument('-o','--output',type=Path,default=HERE/'metal.xulib')
+    parser.add_argument('--windows-dll',type=Path,help='build standalone Windows x64 CPU compute xu_metal.dll using mingw-w64')
     args = parser.parse_args()
     root = args.xu_root.expanduser().resolve()
+    if args.windows_dll is not None:
+        win_cxx = shutil.which('x86_64-w64-mingw32-g++')
+        if not win_cxx: raise SystemExit('x86_64-w64-mingw32-g++ is required for --windows-dll')
+        out_dll = args.windows_dll.expanduser().resolve()
+        out_dll.parent.mkdir(parents=True, exist_ok=True)
+        cmd = [win_cxx, '-O3', '-std=c++17', '-mavx2', '-mfma', '-mf16c', '-shared',
+               '-static', '-static-libgcc', '-static-libstdc++',
+               '-I' + str(root / 'include'), '-I' + str(HERE),
+               str(HERE / 'cpu_backend.cpp'), '-o', str(out_dll)]
+        subprocess.run(cmd, check=True)
+        print(f'Built {out_dll}')
+        return
     cc = args.cc
     if not cc:
         cc = subprocess.check_output(['xcrun','--find','clang'],text=True).strip() if sys.platform=='darwin' else shutil.which('clang')
