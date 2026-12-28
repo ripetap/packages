@@ -12,18 +12,18 @@ from pathlib import Path
 
 from tests.test_v116_batch1_hardening import ROOT, REPO, XU, build_xu_no_codesign, xu_env
 
-_xllm_env = os.environ.get("XU_XLLM_ROOT")
+_xullm_env = (os.environ.get("XU_XULLM_ROOT") or os.environ.get("XU_XLLM_ROOT"))
 for _cand in (
-    Path(_xllm_env).expanduser().resolve() / "scripts" if _xllm_env else None,
-    ROOT.parent / "xllm/scripts",
-    REPO.parent / "xllm/scripts",
+    Path(_xullm_env).expanduser().resolve() / "scripts" if _xullm_env else None,
+    ROOT.parent / "xullm/scripts",
+    REPO.parent / "xullm/scripts",
     REPO / "scripts",
     ROOT.parent / "xu/scripts",
 ):
     if _cand is not None and _cand.is_dir() and str(_cand) not in sys.path:
         sys.path.insert(0, str(_cand))
 try:
-    from test_xllm import (  # noqa: E402
+    from test_xullm import (  # noqa: E402
         CFG,
         REQUESTS,
         bits_to_f32,
@@ -490,10 +490,10 @@ fn main() int {
                 XU_TENSOR_FAST_MATH="1",
                 XU_TASK_POLL="0",
             )
-            xllm_env = os.environ.get("XU_XLLM_ROOT")
-            cpu_src = Path(xllm_env).expanduser().resolve() / "main.xu" if xllm_env else ROOT.parent / "xllm" / "main.xu"
+            xullm_env = (os.environ.get("XU_XULLM_ROOT") or os.environ.get("XU_XLLM_ROOT"))
+            cpu_src = Path(xullm_env).expanduser().resolve() / "main.xu" if xullm_env else ROOT.parent / "xullm" / "main.xu"
             if not cpu_src.is_file():
-                cpu_src = REPO.parent / "xllm" / "main.xu"
+                cpu_src = REPO.parent / "xullm" / "main.xu"
             if not cpu_src.is_file():
                 cpu_src = ROOT.parent / "examples" / "llm_engine" / "main.xu"
             bres = subprocess.run(

@@ -140,18 +140,18 @@ class MockV114Handler(http.server.BaseHTTPRequestHandler):
 
 class TestV114Ecosystem(unittest.TestCase):
     def test_v114_synth_swarm_a2a_stream_gateway_rag_eval_and_live_sft(self):
-        xllm_env = os.environ.get("XU_XLLM_ROOT")
+        xullm_env = (os.environ.get("XU_XULLM_ROOT") or os.environ.get("XU_XLLM_ROOT"))
         for cand in (
-            Path(xllm_env).expanduser().resolve() / "scripts" if xllm_env else None,
-            ROOT.parent / "xllm/scripts",
-            REPO.parent / "xllm/scripts",
+            Path(xullm_env).expanduser().resolve() / "scripts" if xullm_env else None,
+            ROOT.parent / "xullm/scripts",
+            REPO.parent / "xullm/scripts",
             REPO / "scripts",
             ROOT.parent / "xu/scripts",
         ):
             if cand is not None and cand.is_dir() and str(cand) not in sys.path:
                 sys.path.insert(0, str(cand))
         try:
-            import test_xllm as tle
+            import test_xullm as tle
         except ModuleNotFoundError:
             import test_llm_engine as tle
 
@@ -404,10 +404,10 @@ fn main() int {
                 sft_jsonl_path = work / "synth_sft.jsonl"
                 self.assertTrue(sft_jsonl_path.is_file())
                 llm_exe = work / "llm_v114"
-                xllm_env = os.environ.get("XU_XLLM_ROOT")
-                llm_src = Path(xllm_env).expanduser().resolve() / "main.xu" if xllm_env else ROOT.parent / "xllm/main.xu"
+                xullm_env = (os.environ.get("XU_XULLM_ROOT") or os.environ.get("XU_XLLM_ROOT"))
+                llm_src = Path(xullm_env).expanduser().resolve() / "main.xu" if xullm_env else ROOT.parent / "xullm/main.xu"
                 if not llm_src.is_file():
-                    llm_src = REPO.parent / "xllm/main.xu"
+                    llm_src = REPO.parent / "xullm/main.xu"
                 if not llm_src.is_file():
                     llm_src = ROOT.parent / "examples/llm_engine/main.xu"
                 b_res = subprocess.run(
