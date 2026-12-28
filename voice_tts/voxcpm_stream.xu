@@ -198,8 +198,16 @@ pub fn (e &VoxCpmEngine) begin_synth(target_text string, prompt &VoxCpmPromptCac
         prefix_cond.resize_zero(p_elems)
     }
 
-    $base_kv := e.base_lm.alloc_kv_cache(&e.dev, e.kv_max_seq) >>>
-    $res_kv := e.residual_lm.alloc_kv_cache(&e.dev, e.kv_max_seq) >>> (err) {
+    tgt_toks := e.tok.encode(target_text)
+    $max_l := tgt_toks.len * 6 + 10
+    if max_l < 12 { max_l = 12 }
+    if max_l > 400 { max_l = 400 }
+    if total_t + max_l > e.kv_max_seq { max_l = e.kv_max_seq - total_t }
+    $kv_cap := total_t + max_l + 4
+    if kv_cap > e.kv_max_seq { kv_cap = e.kv_max_seq }
+
+    $base_kv := e.base_lm.alloc_kv_cache(&e.dev, kv_cap) >>>
+    $res_kv := e.residual_lm.alloc_kv_cache(&e.dev, kv_cap) >>> (err) {
         close_minicpm_kv($&base_kv)
         >> err
     }
@@ -238,11 +246,6 @@ pub fn (e &VoxCpmEngine) begin_synth(target_text string, prompt &VoxCpmPromptCac
     lm_h := enc_vals[last_row_off:(last_row_off + e.hidden)]
     res_h := res_vals[last_row_off:(last_row_off + e.hidden)]
 
-    tgt_toks := e.tok.encode(target_text)
-    $max_l := tgt_toks.len * 6 + 10
-    if max_l < 12 { max_l = 12 }
-    if max_l > 400 { max_l = 400 }
-    if total_t + max_l > e.kv_max_seq { max_l = e.kv_max_seq - total_t }
     $cfg := cfg_value
     if !is_finite_f64(cfg) || cfg <= 0.0 { cfg = e.default_cfg }
     $steps := n_timesteps
@@ -430,6 +433,48 @@ pub fn (s $&VoxCpmStream) next_latent(e $&VoxCpmEngine) []f32 {
 }
 
 pub fn (s &VoxCpmStream) is_closed() bool { << s.closed }
+
+pub fn (s &VoxCpmStream) diag_nonfin() string {
+    $lm_nf := 0
+    $lm_mx := 0.0
+    for i in 0:s.lm_hidden.len {
+        v := f64(s.lm_hidden[i])
+        if !is_finite_f64(v) {
+            lm_nf += 1
+        } else {
+            $av := v
+            if av < 0.0 { av = -av }
+            if av > lm_mx { lm_mx = av }
+        }
+    }
+    $res_nf := 0
+    $res_mx := 0.0
+    for i in 0:s.res_hidden.len {
+        v := f64(s.res_hidden[i])
+        if !is_finite_f64(v) {
+            res_nf += 1
+        } else {
+            $av := v
+            if av < 0.0 { av = -av }
+            if av > res_mx { res_mx = av }
+        }
+    }
+    $cond_nf := 0
+    $cond_mx := 0.0
+    for i in 0:s.prefix_feat_cond.len {
+        v := f64(s.prefix_feat_cond[i])
+        if !is_finite_f64(v) {
+            cond_nf += 1
+        } else {
+            $av := v
+            if av < 0.0 { av = -av }
+            if av > cond_mx { cond_mx = av }
+        }
+    }
+    << "lm_nf=" + str(lm_nf) + " lm_max_m=" + str(int(lm_mx * 1000.0)) +
+       " res_nf=" + str(res_nf) + " res_max_m=" + str(int(res_mx * 1000.0)) +
+       " cond_nf=" + str(cond_nf) + " cond_max_m=" + str(int(cond_mx * 1000.0))
+}
 
 pub fn (s $&VoxCpmStream) close() {
     if s.closed { << }

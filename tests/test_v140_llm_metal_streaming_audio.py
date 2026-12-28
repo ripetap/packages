@@ -10,8 +10,22 @@ from pathlib import Path
 from tests.test_v116_batch1_hardening import REPO, build_xu_no_codesign
 from tests.test_v117_llm_metal import metal_env, run_metal_bin
 
-sys.path.insert(0, str(REPO / "scripts"))
-from test_llm_engine import f32, gen_weights, pack_gguf_str  # noqa: E402
+import os
+_xullm_env = (os.environ.get("XU_XULLM_ROOT") or os.environ.get("XU_XLLM_ROOT"))
+_pkg_root = Path(__file__).resolve().parents[1]
+for _cand in (
+    Path(_xullm_env).expanduser().resolve() / "scripts" if _xullm_env else None,
+    _pkg_root.parent / "xullm/scripts",
+    REPO.parent / "xullm/scripts",
+    REPO / "scripts",
+    _pkg_root.parent / "xu/scripts",
+):
+    if _cand is not None and _cand.is_dir() and str(_cand) not in sys.path:
+        sys.path.insert(0, str(_cand))
+try:
+    from test_xullm import f32, gen_weights, pack_gguf_str  # noqa: E402
+except ModuleNotFoundError:
+    from test_llm_engine import f32, gen_weights, pack_gguf_str  # noqa: E402
 
 
 def gpt2_byte_to_unicode() -> dict[int, str]:

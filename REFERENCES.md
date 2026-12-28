@@ -22,4 +22,20 @@ The official Xu ecosystem packages (`github.com/xulang-org/packages`) build on f
 
 - **Core Internet Protocols**: IETF [*RFC 9113 (HTTP/2)*](https://www.rfc-editor.org/rfc/rfc9113) (`grpc/`), [*RFC 6455 (WebSocket)*](https://www.rfc-editor.org/rfc/rfc6455) (`websocket/`), [*RFC 1035 (DNS)*](https://www.rfc-editor.org/rfc/rfc1035) (`dns/`), and [*RFC 5321 (SMTP)*](https://www.rfc-editor.org/rfc/rfc5321) (`smtp/`).
 - **Pub/Sub & Telemetry Standards**: OASIS [*MQTT v5.0*](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html), AMQP 0-9-1 (`rabbitmq/`), OpenTelemetry / OTLP, Prometheus Exposition Format, Model Context Protocol (`mcp/`), and Agent2Agent (`a2a/`).
-- **GPU Compute Specifications**: Khronos Vulkan & SPIR-V (`vulkan_native/`), Apple Metal (`metal/`, `llm_metal/`), and NVIDIA CUDA (`cuda_native/`).
+- **GPU Compute Specifications**: Khronos Vulkan & SPIR-V (`vulkan_native/`), Apple Metal (`metal/`, `llm_metal/`), and NVIDIA CUDA Driver API & PTX ISA (`cuda_native/`, `metal/native/`).
+
+## Parametric Avatar Driving & Real-Time Signal Filtering
+
+- **Generative aNthropometric Model (Architectural Inspiration)**: Google Research (July 2026), [*GNM Head: A Generative aNthropometric Model of the human head*](https://arxiv.org/abs/2607.23687) — architectural design inspiration for decoupled facial parameter spaces and identity-locked temporal stabilization; independently implemented in pure Xu with zero external weights or runtime dependencies in `avatar_drive/`.
+- **OpenXR Facial Tracking (`XR_ANDROID_face_tracking`)**: Khronos Group OpenXR Specification ([`XrFaceParameterIndicesANDROID`, 68 facial & tongue parameters](https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrFaceParameterIndicesANDROID.html)) — `avatar_drive/mod.xu`.
+- **One-Euro Adaptive Low-Pass Filter**: Géry Casiez, Nicolas Roussel, Daniel Vogel (ACM CHI 2012), [*1€ Filter: A Simple Speed-based Low-pass Filter for Noisy Input in Interactive Systems*](https://doi.org/10.1145/2207676.2208639) — `avatar_drive/temporal_filter.xu`.
+
+## Databases & Embedded Storage
+
+- **SQLite Security Hardening & Prepared Statements**: SQLite Consortium, [*Defense Against the Dark Arts*](https://www.sqlite.org/security.html) (`PRAGMA trusted_schema=OFF` and `sqlite3_enable_load_extension(db, 0)` safe defaults) and [*SQLite C/C++ Interface — Prepared Statement Reuse*](https://www.sqlite.org/c3ref/stmt.html) (`sqlite3_reset` / `sqlite3_clear_bindings`) — implemented in `sqlite/` and `sqlite_native/`.
+
+## Neural Speech Synthesis, Audio Codecs & Streaming GPU Attention
+
+- **Online Softmax Attention**: Maxim Milakov & Natalia Gimelshein (2018), [*Online normalizer calculation for softmax*](https://arxiv.org/abs/1805.02867) — single-pass warp-parallel streaming softmax attention in `metal/native/cuda_kernels.cu` and `metal/native/cpu_backend.cpp`.
+- **RoPE & YaRN Context Extension**: Jianlin Su et al. (2021), [*RoFormer: Enhanced Transformer with Rotary Position Embedding*](https://arxiv.org/abs/2104.09864); Bowen Peng, Jeffrey Quesnelle, Honglu Fan, Enrico Shippole (ICLR 2024), [*YaRN: Efficient Context Window Extension of Large Language Models*](https://arxiv.org/abs/2309.00071) — `metal/native/cuda_kernels.cu`, `metal/native/cpu_backend.cpp`, and `voice_tts/`.
+- **Snake Periodic Activation & RVQGAN AudioVAE**: Liu Ziyin, Tilman Hartwig, Masahito Ueda (NeurIPS 2020), [*Neural Networks Fail to Learn Periodic Functions and How to Fix It*](https://arxiv.org/abs/2006.08195); Rithesh Kumar et al. (NeurIPS 2023), [*High-Fidelity Audio Compression with Improved RVQGAN*](https://arxiv.org/abs/2306.06546) — Snake periodic activation and causal 1D/transposed-1D convolution vocoder stages in `metal/native/cuda_kernels.cu`, `metal/native/audio_ops.inc`, and `voice_tts/voxcpm_vae.xu`.

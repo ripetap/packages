@@ -434,9 +434,14 @@ pub fn is_loaded() bool {
 
 fn open_library() c_ptr {
     unsafe {
+        is_win := xu_target_os() == 2
         override := os.getenv("XU_METAL_LIBRARY")
         if override.len > 0 {
+            if is_win { << win_dlopen_utf8(&override) }
             << ffi.dlopen_local(&override)
+        }
+        if is_win {
+            << open_win_metal_library()
         }
         // Relative names first (cwd / dyld path), then executable dir, then each XUPATH root's metal/native.
         for i in 0:2 {

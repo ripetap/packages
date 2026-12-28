@@ -327,13 +327,24 @@ fn main() int {
             server.server_close()
 
     def test_v110_live_llm_engine_ollama_and_metrics(self):
-        sys.path.insert(0, str(REPO / "scripts"))
-        import test_llm_engine as tle
+        xullm_env = (os.environ.get("XU_XULLM_ROOT") or os.environ.get("XU_XLLM_ROOT"))
+        for cand in (
+            Path(xullm_env).expanduser().resolve() / "scripts" if xullm_env else None,
+            ROOT.parent / "xullm/scripts",
+            REPO.parent / "xullm/scripts",
+            REPO / "scripts",
+            ROOT.parent / "xu/scripts",
+        ):
+            if cand is not None and cand.is_dir() and str(cand) not in sys.path:
+                sys.path.insert(0, str(cand))
+        try:
+            import test_xullm as tle
+        except ModuleNotFoundError:
+            import test_llm_engine as tle
 
-        xllm_env = os.environ.get("XU_XLLM_ROOT")
-        llm_src = Path(xllm_env).expanduser().resolve() / "main.xu" if xllm_env else ROOT.parent / "xllm/main.xu"
+        llm_src = Path(xullm_env).expanduser().resolve() / "main.xu" if xullm_env else ROOT.parent / "xullm/main.xu"
         if not llm_src.is_file():
-            llm_src = REPO.parent / "xllm/main.xu"
+            llm_src = REPO.parent / "xullm/main.xu"
         if not llm_src.is_file():
             llm_src = ROOT.parent / "examples/llm_engine/main.xu"
         with tempfile.TemporaryDirectory() as td:
