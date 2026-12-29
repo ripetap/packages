@@ -9,12 +9,12 @@
 #os
 #strings
 #time
-ch #"github.com/xulang-org/packages/clickhouse"
-etcd #"github.com/xulang-org/packages/etcd"
-gateway #"github.com/xulang-org/packages/gateway"
-memcached #"github.com/xulang-org/packages/memcached"
-transport #"github.com/xulang-org/packages/transport"
-ws #"github.com/xulang-org/packages/websocket"
+ch #"github.com/xu-language/packages/clickhouse"
+etcd #"github.com/xu-language/packages/etcd"
+gateway #"github.com/xu-language/packages/gateway"
+memcached #"github.com/xu-language/packages/memcached"
+transport #"github.com/xu-language/packages/transport"
+ws #"github.com/xu-language/packages/websocket"
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 fn err_has(msg string, needle string) bool { << strings.contains(&msg, needle) }
 fn assert_ok(cond bool, msg string) int {

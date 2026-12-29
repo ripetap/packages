@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/memcached"
+@"github.com/xu-language/packages/memcached"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 struct MemcachedTlsPoolMeta {
     closed bool

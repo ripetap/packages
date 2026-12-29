@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/mysql"
+@"github.com/xu-language/packages/mysql"
 
 #database/sql
 #database/sql/driver
 #errors
 #net
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 // MySQL connection pool helpers (database/sql.DB + lock-free WirePool).
 

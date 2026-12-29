@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/llm_metal"
+@"github.com/xu-language/packages/llm_metal"
 
 #errors
 #math
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 
 pub const MAX_GENERATE_TOKENS = 65536
 

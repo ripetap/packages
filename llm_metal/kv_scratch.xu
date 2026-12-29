@@ -1,7 +1,7 @@
-@"github.com/xulang-org/packages/llm_metal"
+@"github.com/xu-language/packages/llm_metal"
 
 #errors
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 
 fn kv_close_2(a $&metal.F32Matrix, b $&metal.F32Matrix) {
     mqclose_f32(a)

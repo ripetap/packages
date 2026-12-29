@@ -164,8 +164,8 @@ class V140LlmMetalStreamingAudioTests(unittest.TestCase):
             src = f"""@main
 
 #math
-metal #"github.com/xulang-org/packages/metal"
-llm #"github.com/xulang-org/packages/llm_metal"
+metal #"github.com/xu-language/packages/metal"
+llm #"github.com/xu-language/packages/llm_metal"
 
 fn max_abs_diff(a &[]f32, b &[]f32) f64 {{
     if a.len != b.len {{ << 999.0 }}

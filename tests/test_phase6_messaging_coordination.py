@@ -170,10 +170,10 @@ class Phase6MessagingCoordinationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="xu-phase6-") as path:
             work = Path(path)
             for name in packages:
-                source = source.replace(f"#{name}\n", f'{name} #"github.com/xulang-org/packages/{name}"\n')
+                source = source.replace(f"#{name}\n", f'{name} #"github.com/xu-language/packages/{name}"\n')
             (work / "main.xu").write_text(source)
             (work / "xu.xun").write_text(
-                f'module: phase6_test\nversion: !ver 0.1.0\nrequire:\n  "github.com/xulang-org/packages": file:{PACKAGES}\n'
+                f'module: phase6_test\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n'
             )
             exe = work / "probe"
             built = subprocess.run(

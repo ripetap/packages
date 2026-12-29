@@ -3,12 +3,12 @@
 #errors
 #math
 #strings
-openai #"github.com/xulang-org/packages/openai"
-anthropic #"github.com/xulang-org/packages/anthropic"
-gemini #"github.com/xulang-org/packages/gemini"
-cohere #"github.com/xulang-org/packages/cohere"
-gateway #"github.com/xulang-org/packages/gateway"
-agent #"github.com/xulang-org/packages/agent"
+openai #"github.com/xu-language/packages/openai"
+anthropic #"github.com/xu-language/packages/anthropic"
+gemini #"github.com/xu-language/packages/gemini"
+cohere #"github.com/xu-language/packages/cohere"
+gateway #"github.com/xu-language/packages/gateway"
+agent #"github.com/xu-language/packages/agent"
 
 fn assert_ok(cond bool, msg string) int {
     if !cond { >> errors.new("v145_a: " + msg) }

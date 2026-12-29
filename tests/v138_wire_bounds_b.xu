@@ -7,9 +7,9 @@
 #os
 #strings
 #time
-mongodb #"github.com/xulang-org/packages/mongodb"
-redis #"github.com/xulang-org/packages/redis"
-transport #"github.com/xulang-org/packages/transport"
+mongodb #"github.com/xu-language/packages/mongodb"
+redis #"github.com/xu-language/packages/redis"
+transport #"github.com/xu-language/packages/transport"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 extern "C" fn c_fcntl_int(fn_ptr c_ptr, fd c_int, cmd c_int, arg c_int) c_int = dynamic

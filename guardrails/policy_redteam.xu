@@ -1,6 +1,6 @@
-@"github.com/xulang-org/packages/guardrails"
+@"github.com/xu-language/packages/guardrails"
 
-openai #github.com/xulang-org/packages/openai
+openai #github.com/xu-language/packages/openai
 #encoding/json
 #errors
 

@@ -112,7 +112,7 @@ class V141VoiceSrvBoundsAuditTests(unittest.TestCase):
         work = Path(tempfile.mkdtemp(prefix="xu_v141_all55_"))
         try:
             imports = "\n".join(
-                f'p{i} #"github.com/xulang-org/packages/{p.name}"'
+                f'p{i} #"github.com/xu-language/packages/{p.name}"'
                 for i, p in enumerate(packages)
             )
             _build_xu(work, "v141_all55_zero_warn", f"@main\n{imports}\n\nfn main() int {{\n    << 0\n}}\n")

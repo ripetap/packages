@@ -1,7 +1,7 @@
-@"github.com/xulang-org/packages/postgres"
+@"github.com/xu-language/packages/postgres"
 
 #crypto/tls
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn read_exact_tls(tc $&transport.Conn, n int) ReadResult {
     if tc.closed { << ReadResult{data: "", err: "postgres: connection closed"} }

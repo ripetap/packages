@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/synth"
+@"github.com/xu-language/packages/synth"
 
 #errors
 #strings
-openai #github.com/xulang-org/packages/openai
-anthropic #github.com/xulang-org/packages/anthropic
-gemini #github.com/xulang-org/packages/gemini
-transport #github.com/xulang-org/packages/transport
+openai #github.com/xu-language/packages/openai
+anthropic #github.com/xu-language/packages/anthropic
+gemini #github.com/xu-language/packages/gemini
+transport #github.com/xu-language/packages/transport
 
 fn noop_synth_local_fn(sys &string, usr &string) string {
     _ := sys

@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/meilisearch"
+@"github.com/xu-language/packages/meilisearch"
 
 #errors
 #encoding/json
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn validate_meili_docs_json(raw &string) string {
     trimmed := strings.trim_space(raw)

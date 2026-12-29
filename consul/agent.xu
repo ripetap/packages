@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/consul"
+@"github.com/xu-language/packages/consul"
 
 #errors
 #encoding/json
 #net/url
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct ServiceInstance {
     pub id string

@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/guardrails"
+@"github.com/xu-language/packages/guardrails"
 
 pub const MAX_GUARDRAIL_TEXT_BYTES = 4194304
 pub const MAX_REDTEAM_CASES = 16384

@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/gateway"
+@"github.com/xu-language/packages/gateway"
 
 fn gw_cache_entry_bytes(ce &SemanticCacheEntry) int {
     << ce.key_text.len + ce.scope_key.len + ce.response_content.len + ce.model.len + ce.embedding.len * 4

@@ -32,7 +32,7 @@ def build_xu(work: Path, name: str, source: str) -> Path:
         "version: !ver 0.1.0\n"
         "xu: !ver 0.12.6\n"
         "require:\n"
-        f'  "github.com/xulang-org/packages": file:{ROOT}\n'
+        f'  "github.com/xu-language/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -170,7 +170,7 @@ class TestV114Ecosystem(unittest.TestCase):
             a2a_srv_src = r'''@main
 
 #net/http
-a2a #"github.com/xulang-org/packages/a2a"
+a2a #"github.com/xu-language/packages/a2a"
 
 fn handle_a2a_task(tid &string, text &string) string {
     << "worker[" + (*tid) + "]:" + (*text)
@@ -215,13 +215,13 @@ fn main() int {
 #math
 #os
 #strings
-openai #"github.com/xulang-org/packages/openai"
-a2a #"github.com/xulang-org/packages/a2a"
-agent #"github.com/xulang-org/packages/agent"
-synth #"github.com/xulang-org/packages/synth"
-gateway #"github.com/xulang-org/packages/gateway"
-rag #"github.com/xulang-org/packages/rag"
-eval #"github.com/xulang-org/packages/eval"
+openai #"github.com/xu-language/packages/openai"
+a2a #"github.com/xu-language/packages/a2a"
+agent #"github.com/xu-language/packages/agent"
+synth #"github.com/xu-language/packages/synth"
+gateway #"github.com/xu-language/packages/gateway"
+rag #"github.com/xu-language/packages/rag"
+eval #"github.com/xu-language/packages/eval"
 
 fn url_join(base &string, suffix string) string {
     << (*base) + suffix

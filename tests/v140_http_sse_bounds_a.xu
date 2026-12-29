@@ -5,7 +5,7 @@
 #errors
 #net
 #os
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 fn make_mtls_server_cfg(sc_txt string, sk_txt string, ca_txt string) tls.Config {
     $scfg := tls.new_config("localhost")

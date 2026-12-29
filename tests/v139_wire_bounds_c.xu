@@ -4,9 +4,9 @@
 #os
 #strings
 #time
-dns #"github.com/xulang-org/packages/dns"
-smtp #"github.com/xulang-org/packages/smtp"
-zookeeper #"github.com/xulang-org/packages/zookeeper"
+dns #"github.com/xu-language/packages/dns"
+smtp #"github.com/xu-language/packages/smtp"
+zookeeper #"github.com/xu-language/packages/zookeeper"
 
 fn read_exact_srv(fd int, need int) string {
     $out := ""

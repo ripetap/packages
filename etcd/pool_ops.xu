@@ -1,7 +1,7 @@
-@"github.com/xulang-org/packages/etcd"
+@"github.com/xu-language/packages/etcd"
 
 #errors
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub fn (p &Pool) get_prefix(prefix string, limit int) RangeResult {
     if p.secure {

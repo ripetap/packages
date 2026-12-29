@@ -1,7 +1,7 @@
-@"github.com/xulang-org/packages/voice_tts"
+@"github.com/xu-language/packages/voice_tts"
 
 #errors
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 
 struct VaeConvLayer {
     w metal.F32Matrix

@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/prometheus"
+@"github.com/xu-language/packages/prometheus"
 
 #net
 #net/http
@@ -8,7 +8,7 @@
 #os
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_PUSH_BODY_BYTES = 16777216
 

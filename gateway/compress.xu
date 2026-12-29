@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/gateway"
+@"github.com/xu-language/packages/gateway"
 
 #compress/gzip
 #compress/lz4
 #compress/zstd
 #errors
 #strings
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 pub const ENCODING_GZIP = "gzip"
 pub const ENCODING_ZSTD = "zstd"

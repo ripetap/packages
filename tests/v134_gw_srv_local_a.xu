@@ -9,13 +9,13 @@
 #strconv
 #strings
 #time
-a2a #"github.com/xulang-org/packages/a2a"
-anthropic #"github.com/xulang-org/packages/anthropic"
-gateway #"github.com/xulang-org/packages/gateway"
-gemini #"github.com/xulang-org/packages/gemini"
-mcp #"github.com/xulang-org/packages/mcp"
-openai #"github.com/xulang-org/packages/openai"
-transport #"github.com/xulang-org/packages/transport"
+a2a #"github.com/xu-language/packages/a2a"
+anthropic #"github.com/xu-language/packages/anthropic"
+gateway #"github.com/xu-language/packages/gateway"
+gemini #"github.com/xu-language/packages/gemini"
+mcp #"github.com/xu-language/packages/mcp"
+openai #"github.com/xu-language/packages/openai"
+transport #"github.com/xu-language/packages/transport"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 extern "C" fn c_fcntl_int(fn_ptr c_ptr, fd c_int, cmd c_int, arg c_int) c_int = dynamic

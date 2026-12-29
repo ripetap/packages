@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/grpc"
+@"github.com/xu-language/packages/grpc"
 
 #net
 #crypto/tls
@@ -6,7 +6,7 @@
 #errors
 #strings
 #net/url
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct Response {
     pub status int

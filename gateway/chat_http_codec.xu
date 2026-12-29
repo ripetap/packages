@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/gateway"
+@"github.com/xu-language/packages/gateway"
 
 #encoding/json
 #errors
 #math
 #time
-openai #"github.com/xulang-org/packages/openai"
-transport #"github.com/xulang-org/packages/transport"
+openai #"github.com/xu-language/packages/openai"
+transport #"github.com/xu-language/packages/transport"
 
 fn is_finite_gw_f64(v f64) bool {
     << !math.is_nan(v) && !math.is_inf(v)

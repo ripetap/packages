@@ -17,7 +17,7 @@
 ## 导入路径
 
 ```xu
-agent #github.com/xulang-org/packages/agent
+agent #github.com/xu-language/packages/agent
 ```
 
 - **`v1.48.0` 记忆库与会话/状态图检查点断电自愈及 SQLite 校验**：`Session.save_checkpoint_json` 与 `save_graph_checkpoint` 全面切换至 `transport.atomic_write_file`，新增 `load_memory_json_recoverable`、`load_session_checkpoint_recoverable` 与 `load_graph_checkpoint_recoverable`；SQLite 加载路径统一执行 `sqlite.quick_check_conn` 与向量维度/有限性校验。

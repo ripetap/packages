@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/milvus"
+@"github.com/xu-language/packages/milvus"
 
 #errors
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn clone_milvus_str_vec(items &[]string) []string {
     $out := []string{}

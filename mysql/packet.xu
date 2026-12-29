@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/mysql"
+@"github.com/xu-language/packages/mysql"
 
 #net
 #os
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const DEFAULT_MYSQL_WIRE_TIMEOUT_NS = 10000000000
 const MAX_PACKET_BYTES = 16777215

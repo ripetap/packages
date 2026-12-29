@@ -5,12 +5,12 @@
 #net
 #os
 #strings
-grpc #"github.com/xulang-org/packages/grpc"
-mysql #"github.com/xulang-org/packages/mysql"
-postgres #"github.com/xulang-org/packages/postgres"
-sqlite #"github.com/xulang-org/packages/sqlite"
-transport #"github.com/xulang-org/packages/transport"
-ws #"github.com/xulang-org/packages/websocket"
+grpc #"github.com/xu-language/packages/grpc"
+mysql #"github.com/xu-language/packages/mysql"
+postgres #"github.com/xu-language/packages/postgres"
+sqlite #"github.com/xu-language/packages/sqlite"
+transport #"github.com/xu-language/packages/transport"
+ws #"github.com/xu-language/packages/websocket"
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 fn err_has(msg string, needle string) bool { << strings.contains(&msg, needle) }
 fn assert_ok(cond bool, msg string) int {

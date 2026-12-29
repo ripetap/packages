@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/milvus"
+@"github.com/xu-language/packages/milvus"
 
 pub const MAX_REQUEST_BODY_BYTES = 16777216
 pub const MAX_VECTOR_DIM = 65536

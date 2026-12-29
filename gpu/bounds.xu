@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/gpu"
+@"github.com/xu-language/packages/gpu"
 
 #errors
 #ffi
@@ -10,7 +10,7 @@ pub const MAX_MATRIX_ELEMENTS = 536870912
 pub const MAX_GPU_BUFFER_BYTES = 2147483648
 pub const MAX_LORA_RANK = 4096
 
-const GPU_SLOT_KEY = "github.com/xulang-org/packages/gpu"
+const GPU_SLOT_KEY = "github.com/xu-language/packages/gpu"
 
 struct GpuDevState {
     id int

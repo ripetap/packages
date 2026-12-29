@@ -16,7 +16,7 @@
 ```yaml
 module: my_project
 require:
-  "github.com/xulang-org/packages": file:../packages
+  "github.com/xu-language/packages": file:../packages
 ```
 
 在源文件中使用：
@@ -24,7 +24,7 @@ require:
 ```xu
 @main
 
-memcached #github.com/xulang-org/packages/memcached
+memcached #github.com/xu-language/packages/memcached
 
 fn main() int {
     pool := memcached.new_pool("127.0.0.1:11211", 5)

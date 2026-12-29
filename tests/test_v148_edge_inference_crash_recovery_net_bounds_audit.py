@@ -137,7 +137,7 @@ class V148EdgeInferenceCrashRecoveryNetBoundsAuditTests(unittest.TestCase):
             self.assertLess(len(tf.read_text(encoding="utf-8").splitlines()), 500, f"{tf_name} >= 500 lines")
 
         imports = "\n".join(
-            f'p_{idx} #"github.com/xulang-org/packages/{pkg.name}"'
+            f'p_{idx} #"github.com/xu-language/packages/{pkg.name}"'
             for idx, pkg in enumerate(pkg_dirs)
         )
         with tempfile.TemporaryDirectory(prefix="xu_v148_all55_") as td:

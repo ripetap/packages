@@ -3,8 +3,8 @@
 #errors
 #math
 #os
-metal #"github.com/xulang-org/packages/metal"
-vtts #"github.com/xulang-org/packages/voice_tts"
+metal #"github.com/xu-language/packages/metal"
+vtts #"github.com/xu-language/packages/voice_tts"
 
 fn write_bytes_file(path string, content &string) int {
     $f := os.create(path + "") >>>

@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/neo4j"
+@"github.com/xu-language/packages/neo4j"
 
 #encoding/json
 #errors
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn copy_cypher_result(src &CypherResult) CypherResult {
     $cols := []string{}

@@ -1,13 +1,13 @@
-@"github.com/xulang-org/packages/synth"
+@"github.com/xu-language/packages/synth"
 
 #compress/lz4
 #errors
 #os
 #strings
-openai #github.com/xulang-org/packages/openai
-anthropic #github.com/xulang-org/packages/anthropic
-gemini #github.com/xulang-org/packages/gemini
-transport #github.com/xulang-org/packages/transport
+openai #github.com/xu-language/packages/openai
+anthropic #github.com/xu-language/packages/anthropic
+gemini #github.com/xu-language/packages/gemini
+transport #github.com/xu-language/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 

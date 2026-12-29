@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/graphql"
+@"github.com/xu-language/packages/graphql"
 
 #crypto/tls
 #encoding/json
@@ -6,8 +6,8 @@
 #os
 #strings
 #time
-transport #"github.com/xulang-org/packages/transport"
-ws #"github.com/xulang-org/packages/websocket"
+transport #"github.com/xu-language/packages/transport"
+ws #"github.com/xu-language/packages/websocket"
 
 pub const MAX_SUB_SKIP_FRAMES = 256
 

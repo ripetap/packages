@@ -11,7 +11,7 @@ Xu 语言原生 DNS（RFC 1035 TCP DNS 与 RFC 7858 DNS-over-TLS / DoT）解析�
 ## 快速使用
 
 ```xu
-dns #github.com/xulang-org/packages/dns
+dns #github.com/xu-language/packages/dns
 
 $p := dns.pool("127.0.0.1:5353", 5)
 ips := p.resolve_a("example.com") >>>

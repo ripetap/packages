@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/milvus"
+@"github.com/xu-language/packages/milvus"
 
 pub fn client(endpoint string) MilvusClient {
     << new_client(endpoint)

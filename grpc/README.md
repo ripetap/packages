@@ -13,7 +13,7 @@ Xu 语言gRPC 远程过程调用客户端与 HTTP/2 连接池接口。
 ## 快速使用
 
 ```xu
-grpc #github.com/xulang-org/packages/grpc
+grpc #github.com/xu-language/packages/grpc
 
 fn main() {
     $p := grpc.open_pool("127.0.0.1:9000", 5)

@@ -1,10 +1,10 @@
 @main
 
 #errors
-metal #"github.com/xulang-org/packages/metal"
-mn #"github.com/xulang-org/packages/metal_native"
-cuda #"github.com/xulang-org/packages/cuda_native"
-gpu #"github.com/xulang-org/packages/gpu"
+metal #"github.com/xu-language/packages/metal"
+mn #"github.com/xu-language/packages/metal_native"
+cuda #"github.com/xu-language/packages/cuda_native"
+gpu #"github.com/xu-language/packages/gpu"
 
 fn assert_true(cond bool, msg string) int {
     if !cond { >> errors.new("ASSERT FAILED: " + msg) }

@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/openai"
+@"github.com/xu-language/packages/openai"
 
 #encoding/json
 #errors
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct FileObject {
     pub id string

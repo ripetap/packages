@@ -13,7 +13,7 @@
 ```xu
 @main
 
-metal #github.com/xulang-org/packages/metal
+metal #github.com/xu-language/packages/metal
 
 fn main() int {
     if metal.available() {

@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/s3"
+@"github.com/xu-language/packages/s3"
 
 #crypto/md5
 #encoding/base64
 #encoding/hex
 #errors
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct ObjectInfo {
     pub key string

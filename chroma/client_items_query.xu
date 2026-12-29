@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/chroma"
+@"github.com/xu-language/packages/chroma"
 
 #encoding/json
 #errors
 #strconv
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn validate_chroma_json_array(raw &string, label string) string {
     trimmed := strings.trim_space(raw)

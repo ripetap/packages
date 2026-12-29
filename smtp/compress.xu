@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/smtp"
+@"github.com/xu-language/packages/smtp"
 
 #compress/lz4
 #encoding/base64
 #errors
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 pub const MIME_TYPE_LZ4 = "application/x-lz4"

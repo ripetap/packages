@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/elasticsearch"
+@"github.com/xu-language/packages/elasticsearch"
 
 #errors
 #encoding/json
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct SearchHit {
     pub id string

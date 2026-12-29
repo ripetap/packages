@@ -2,9 +2,9 @@
 
 #errors
 #math
-gpu #"github.com/xulang-org/packages/gpu"
-metal #"github.com/xulang-org/packages/metal"
-tts #"github.com/xulang-org/packages/voice_tts"
+gpu #"github.com/xu-language/packages/gpu"
+metal #"github.com/xu-language/packages/metal"
+tts #"github.com/xu-language/packages/voice_tts"
 
 fn assert_ok(cond bool, msg string) int {
     if !cond { >> errors.new("v146_a: " + msg) }

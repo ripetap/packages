@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 // Hybrid Memory & HLC Causal Event Bus (`packages/agent/causal_bus.xu`).
 //
 // Extends single-node `skills.wal` into a multi-agent concurrent memory substrate:

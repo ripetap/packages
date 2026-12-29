@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/mongodb"
+@"github.com/xu-language/packages/mongodb"
 
 #compress/lz4
 #compress/zstd
 #errors
 #strings
 #time
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 // MongoDB OP_MSG (2013) & OP_COMPRESSED (2012) Wire Protocol Framer
 

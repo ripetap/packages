@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/a2a"
+@"github.com/xu-language/packages/a2a"
 
 #encoding/json
 #errors
 #net/http
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn write_sse_headers(fd int, extra_headers string, timeout_ns int) int {
     raw := "HTTP/1.1 200 OK\r\n" + extra_headers +

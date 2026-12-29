@@ -150,9 +150,9 @@ class V141VoiceTtsMetalTests(unittest.TestCase):
             src = f"""@main
 
 #math
-metal #"github.com/xulang-org/packages/metal"
-llm #"github.com/xulang-org/packages/llm_metal"
-vtts #"github.com/xulang-org/packages/voice_tts"
+metal #"github.com/xu-language/packages/metal"
+llm #"github.com/xu-language/packages/llm_metal"
+vtts #"github.com/xu-language/packages/voice_tts"
 
 fn make_tone(freq f64, sr int, n int) []f32 {{
     $out := []f32{{}}

@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/postgres"
+@"github.com/xu-language/packages/postgres"
 
 #database/sql
 #database/sql/driver
 #errors
 #net
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 // PostgreSQL connection pool helpers (database/sql.DB + lock-free WirePool).
 

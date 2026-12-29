@@ -1,7 +1,7 @@
-@"github.com/xulang-org/packages/prometheus"
+@"github.com/xu-language/packages/prometheus"
 
 #net
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_REGISTRY_METRICS = 4096
 pub const DEFAULT_METRICS_TIMEOUT_NS = 5000000000

@@ -898,8 +898,8 @@ fn main() int {{
                 continue
             with self.subTest(package=package.name), tempfile.TemporaryDirectory(prefix="xu-package-import-") as path:
                 work = Path(path)
-                (work / "main.xu").write_text(f"@main\n{package.name} #github.com/xulang-org/packages/{package.name}\nfn main() {{}}\n")
-                (work / "xu.xun").write_text(f'module: packages_regression\nversion: !ver 0.1.0\nrequire:\n  "github.com/xulang-org/packages": file:{PACKAGES}\n')
+                (work / "main.xu").write_text(f"@main\n{package.name} #github.com/xu-language/packages/{package.name}\nfn main() {{}}\n")
+                (work / "xu.xun").write_text(f'module: packages_regression\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n')
                 result = subprocess.run([str(XU), "check", str(work)], cwd=REPO, env=compiler_env(work),
                                         capture_output=True, text=True, timeout=45)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -908,9 +908,9 @@ fn main() int {{
         with tempfile.TemporaryDirectory(prefix="xu-packages-regression-") as path:
             work = Path(path)
             for name in packages:
-                source = source.replace("#"+name+"\n", name+" #github.com/xulang-org/packages/"+name+"\n")
+                source = source.replace("#"+name+"\n", name+" #github.com/xu-language/packages/"+name+"\n")
             (work / "main.xu").write_text(source)
-            (work / "xu.xun").write_text(f'module: packages_regression\nversion: !ver 0.1.0\nrequire:\n  "github.com/xulang-org/packages": file:{PACKAGES}\n')
+            (work / "xu.xun").write_text(f'module: packages_regression\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n')
             built = subprocess.run([str(XU), "build", str(work), *build_flags, "-o", str(work / "probe")],
                 cwd=REPO, env=compiler_env(work), capture_output=True, text=True, timeout=90)
             self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
@@ -1541,7 +1541,7 @@ fn main() int {
         # sqlite_native is pure Xu (dlopen libsqlite3); the old xulib symbol
         # collision probe no longer applies once xu.xun drops the native map.
         source = '''@main
-sqlite_native #"github.com/xulang-org/packages/sqlite_native"
+sqlite_native #"github.com/xu-language/packages/sqlite_native"
 fn main() int {
     buf := sqlite_native.buffer_new(0)
     if buf == 0 { << 1 }

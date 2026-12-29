@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/chroma"
+@"github.com/xu-language/packages/chroma"
 
 #net/pool
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct Pool {
     pub client Client

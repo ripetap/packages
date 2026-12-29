@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/memcached"
+@"github.com/xu-language/packages/memcached"
 
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 const MC_DEFAULT_IDLE_TTL_NS = 60000000000
 

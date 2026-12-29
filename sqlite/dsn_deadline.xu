@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/sqlite"
+@"github.com/xu-language/packages/sqlite"
 
 #context
 #database/sql/driver
 #strconv
 #strings
 #time
-sqlite_native #"github.com/xulang-org/packages/sqlite_native"
+sqlite_native #"github.com/xu-language/packages/sqlite_native"
 
 pub const MAX_CACHE_SIZE_KB = 1048576
 pub const MAX_MMAP_SIZE_BYTES = 2147483648

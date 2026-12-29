@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 
-openai #github.com/xulang-org/packages/openai
-anthropic #github.com/xulang-org/packages/anthropic
-mcp #github.com/xulang-org/packages/mcp
-rag #github.com/xulang-org/packages/rag
-guardrails #github.com/xulang-org/packages/guardrails
+openai #github.com/xu-language/packages/openai
+anthropic #github.com/xu-language/packages/anthropic
+mcp #github.com/xu-language/packages/mcp
+rag #github.com/xu-language/packages/rag
+guardrails #github.com/xu-language/packages/guardrails
 
 pub const MAX_AGENT_INPUT_BYTES = 4194304
 pub const MAX_TOOL_ARGS_BYTES = 1048576

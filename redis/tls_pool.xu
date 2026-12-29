@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/redis"
+@"github.com/xu-language/packages/redis"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 struct TlsPoolMeta {
     closed bool

@@ -6,9 +6,9 @@
 #os
 #strings
 #time
-cassandra #"github.com/xulang-org/packages/cassandra"
-grpc #"github.com/xulang-org/packages/grpc"
-kafka #"github.com/xulang-org/packages/kafka"
+cassandra #"github.com/xu-language/packages/cassandra"
+grpc #"github.com/xu-language/packages/grpc"
+kafka #"github.com/xu-language/packages/kafka"
 
 fn read_exact_srv(fd int, need int) string {
     $out := ""

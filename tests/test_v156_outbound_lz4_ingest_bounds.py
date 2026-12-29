@@ -97,7 +97,7 @@ def _build_xu_0182(work: Path, name: str, source: str) -> Path:
     proj = work / name
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.18.2\nrequire:\n  "github.com/xulang-org/packages": file:{ROOT}\n',
+        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.18.2\nrequire:\n  "github.com/xu-language/packages": file:{ROOT}\n',
         encoding="utf-8",
     )
     (proj / "main.xu").write_text(source, encoding="utf-8")
@@ -161,7 +161,7 @@ class V156OutboundLz4IngestBoundsTests(unittest.TestCase):
         self.assertLess(len(tf.read_text(encoding="utf-8").splitlines()), 500, "v156_outbound_lz4_ingest_bounds.xu >= 500 lines")
 
         imports = "\n".join(
-            f'p_{idx} #"github.com/xulang-org/packages/{pkg.name}"'
+            f'p_{idx} #"github.com/xu-language/packages/{pkg.name}"'
             for idx, pkg in enumerate(pkg_dirs)
         )
         all55_src = f"@main\n{imports}\n\nfn main() int {{\n    << 0\n}}\n"

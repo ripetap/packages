@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/milvus"
+@"github.com/xu-language/packages/milvus"
 
 #net
 #net/http
@@ -9,7 +9,7 @@
 #time
 #errors
 #encoding/json
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct MilvusClient {
     pub host string

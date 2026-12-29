@@ -43,7 +43,7 @@ def run_xu(work, src_text):
     exe = work / "metal_ai_test"
     src.write_text(src_text)
     (work / "xu.xun").write_text(
-        f'module: metal_ai_test\nversion: !ver 0.1.0\nrequire:\n  "github.com/xulang-org/packages": file:{PACKAGES}\n'
+        f'module: metal_ai_test\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n'
     )
     env = xu_compiler_env(work)
     built = subprocess.run(
@@ -162,7 +162,7 @@ class TestMetalAI(unittest.TestCase):
 
         xu_src = (
             '@main\n'
-            'metal #"github.com/xulang-org/packages/metal"\n'
+            'metal #"github.com/xu-language/packages/metal"\n'
             '#errors\n\n'
             'fn expect_err(label string, ok bool) {\n'
             '    if ok { println("ERR_FAIL:" + label) } else { println("ERR_OK:" + label) }\n'
@@ -463,7 +463,7 @@ class TestMetalAI(unittest.TestCase):
             return f"    {name} := [{', '.join(str(f32_bits(v)) for v in vals)}]\n"
 
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n'
             'fn dump(t string, v &[]int) {\n'
             '    $s := t + ":"\n    for i in 0:v.len { if i > 0 { s = s + "," }\n s = s + str(v[i]) }\n    println(s)\n'
             '}\n'
@@ -564,7 +564,7 @@ class TestMetalAI(unittest.TestCase):
             return f"    {name} := [{', '.join(str(f32_bits(v)) for v in vals)}]\n"
 
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n'
             'fn dump(t string, v &[]int) {\n'
             '    $s := t + ":"\n    for i in 0:v.len { if i > 0 { s = s + "," }\n s = s + str(v[i]) }\n    println(s)\n'
             '}\n'
@@ -672,7 +672,7 @@ class TestMetalAI(unittest.TestCase):
 
         q4_byte_ints = ", ".join(str(b) for b in q4_bytes)
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n'
             'fn dump(tag string, bits &[]int) {\n'
             '    $s := tag + ":"\n    for i in 0:bits.len { if i > 0 { s = s + "," }\n s = s + str(bits[i]) }\n    println(s)\n'
             '}\n'
@@ -812,7 +812,7 @@ class TestMetalAI(unittest.TestCase):
             return f"    {name} := [{', '.join(str(f32_bits(v)) for v in vals)}]\n"
 
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n'
             'fn dump(t string, v &[]int) {\n'
             '    $s := t + ":"\n    for i in 0:v.len { if i > 0 { s = s + "," }\n s = s + str(v[i]) }\n    println(s)\n'
             '}\n'
@@ -1023,7 +1023,7 @@ class TestMetalAI(unittest.TestCase):
         f16b_ints = ", ".join(str(b) for b in f16b_raw)
 
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n'
             'fn to_bytes(vals &[]int) string {\n'
             '    $out := ""\n    for i in 0:vals.len { out.push_str(string_from_byte(vals[i] & 255)) }\n'
             '    << out\n}\n'
@@ -1216,7 +1216,7 @@ class TestMetalAI(unittest.TestCase):
             return f"    {name}_arr := [{ints}]\n    {name}_bs := to_bytes(&{name}_arr)\n"
 
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n#math\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n#math\n'
             'fn to_bytes(vals &[]int) string {\n'
             '    $out := ""\n    for i in 0:vals.len { out.push_str(string_from_byte(vals[i] & 255)) }\n'
             '    << out\n}\n'
@@ -1413,7 +1413,7 @@ class TestMetalAI(unittest.TestCase):
             return f"    {name}_a := [{', '.join(str(b) for b in bs)}]\n    {name} := to_bytes(&{name}_a)\n"
 
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n#math\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n#math\n'
             'fn to_bytes(vals &[]int) string {\n'
             '    $out := ""\n    for i in 0:vals.len { out.push_str(string_from_byte(vals[i] & 255)) }\n    << out\n}\n'
             'fn dump(tag string, bits &[]int) {\n'
@@ -1542,7 +1542,7 @@ class TestMetalAI(unittest.TestCase):
             return f"    {name} := [{', '.join(str(f32_bits(v)) for v in vals)}]\n"
 
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n#math\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n#math\n'
             'fn dump(tag string, bits &[]int) {\n'
             '    $s := tag + ":"\n    for i in 0:bits.len { if i > 0 { s = s + "," }\n s = s + str(bits[i]) }\n    println(s)\n}\n'
             'fn run_v16() int {\n'
@@ -1771,7 +1771,7 @@ class TestMetalAI(unittest.TestCase):
             return f"    {name}_a := [{ints}]\n    {name} := to_bytes(&{name}_a)\n"
 
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n'
             'fn to_bytes(vals &[]int) string {\n'
             '    $out := ""\n    for i in 0:vals.len { out.push_str(string_from_byte(vals[i] & 255)) }\n    << out\n'
             '}\n'
@@ -1997,7 +1997,7 @@ class TestMetalAI(unittest.TestCase):
             return f"    {name}_a := [{ints}]\n    {name} := to_bytes(&{name}_a)\n"
 
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n'
             'fn to_bytes(vals &[]int) string {\n'
             '    $out := ""\n    for i in 0:vals.len { out.push_str(string_from_byte(vals[i] & 255)) }\n    << out\n'
             '}\n'
@@ -2269,7 +2269,7 @@ class TestMetalAI(unittest.TestCase):
             return f"    {name}_a := [{ints}]\n    {name} := to_bytes(&{name}_a)\n"
 
         xu_src = (
-            '@main\nmetal #"github.com/xulang-org/packages/metal"\n#errors\n'
+            '@main\nmetal #"github.com/xu-language/packages/metal"\n#errors\n'
             'fn to_bytes(vals &[]int) string {\n'
             '    $out := ""\n    for i in 0:vals.len { out.push_str(string_from_byte(vals[i] & 255)) }\n    << out\n'
             '}\n'

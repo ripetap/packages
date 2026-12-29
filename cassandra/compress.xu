@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/cassandra"
+@"github.com/xu-language/packages/cassandra"
 
 #compress/lz4
 #errors
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const FLAG_COMPRESSION = 1
 pub const COMPRESSION_LZ4 = "lz4"

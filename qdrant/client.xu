@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/qdrant"
+@"github.com/xu-language/packages/qdrant"
 
 #net
 #net/http
@@ -9,7 +9,7 @@
 #os
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_REQUEST_BODY_BYTES = 16777216
 pub const MAX_VECTOR_DIM = 65536

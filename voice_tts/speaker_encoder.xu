@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/voice_tts"
+@"github.com/xu-language/packages/voice_tts"
 
 #errors
 #math
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 
 pub struct SpeakerEncoderConfig {
     pub in_mels int

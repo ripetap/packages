@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/rag"
+@"github.com/xu-language/packages/rag"
 
 #compress/lz4
 #errors
 #os
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 

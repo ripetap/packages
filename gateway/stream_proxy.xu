@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/gateway"
+@"github.com/xu-language/packages/gateway"
 
 #errors
 #time
-openai #"github.com/xulang-org/packages/openai"
-anthropic #"github.com/xulang-org/packages/anthropic"
-gemini #"github.com/xulang-org/packages/gemini"
+openai #"github.com/xu-language/packages/openai"
+anthropic #"github.com/xu-language/packages/anthropic"
+gemini #"github.com/xu-language/packages/gemini"
 
 struct GwAnthStreamOutcome {
     ok bool

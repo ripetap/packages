@@ -1,7 +1,7 @@
-@"github.com/xulang-org/packages/cohere"
+@"github.com/xu-language/packages/cohere"
 
 #errors
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub fn (c &Client) is_closed() bool {
     << c.pool.is_closed()

@@ -7,8 +7,8 @@
 #os
 #strings
 #time
-transport #"github.com/xulang-org/packages/transport"
-websocket #"github.com/xulang-org/packages/websocket"
+transport #"github.com/xu-language/packages/transport"
+websocket #"github.com/xu-language/packages/websocket"
 
 fn make_mtls_server_cfg(sc_txt string, sk_txt string, ca_txt string) tls.Config {
     $scfg := tls.new_config("localhost")

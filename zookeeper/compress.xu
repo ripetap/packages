@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/zookeeper"
+@"github.com/xu-language/packages/zookeeper"
 
 #compress/lz4
 #errors
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 pub const MAX_ZK_LZ4_NODE_BYTES = 16776192

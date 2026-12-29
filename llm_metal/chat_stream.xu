@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/llm_metal"
+@"github.com/xu-language/packages/llm_metal"
 
 pub fn format_chat_prefix(m &MetalModel, system_prompt &string) string {
     if system_prompt.len == 0 { << "" }

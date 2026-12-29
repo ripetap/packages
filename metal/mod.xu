@@ -1,6 +1,6 @@
-@"github.com/xulang-org/packages/metal"
+@"github.com/xu-language/packages/metal"
 
-metal_native #"github.com/xulang-org/packages/metal_native"
+metal_native #"github.com/xu-language/packages/metal_native"
 #errors
 
 pub const UNAVAILABLE = -1

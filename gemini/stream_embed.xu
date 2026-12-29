@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/gemini"
+@"github.com/xu-language/packages/gemini"
 
 #encoding/json
 #errors
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub fn (c &Client) embed(model string, text string) []f64 {
     mname := validate_gemini_model_segment(&model) >>>

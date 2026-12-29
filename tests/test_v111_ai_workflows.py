@@ -31,7 +31,7 @@ def build_xu(work: Path, name: str, source: str) -> Path:
         "version: !ver 0.1.0\n"
         "xu: !ver 0.12.6\n"
         "require:\n"
-        f'  "github.com/xulang-org/packages": file:{ROOT}\n'
+        f'  "github.com/xu-language/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -204,12 +204,12 @@ class V111AIWorkflowsTests(unittest.TestCase):
         base = f"http://127.0.0.1:{self.port}"
         src = f"""@main
 #encoding/json
-prompt #github.com/xulang-org/packages/prompt
-gateway #github.com/xulang-org/packages/gateway
-openai #github.com/xulang-org/packages/openai
-rag #github.com/xulang-org/packages/rag
-eval #github.com/xulang-org/packages/eval
-agent #github.com/xulang-org/packages/agent
+prompt #github.com/xu-language/packages/prompt
+gateway #github.com/xu-language/packages/gateway
+openai #github.com/xu-language/packages/openai
+rag #github.com/xu-language/packages/rag
+eval #github.com/xu-language/packages/eval
+agent #github.com/xu-language/packages/agent
 
 fn safe_handler(args &string) string {{
     << "ran_safe:" + (*args)

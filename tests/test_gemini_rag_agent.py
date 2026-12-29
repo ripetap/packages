@@ -1,4 +1,4 @@
-"""End-to-end tests for github.com/xulang-org/packages/{gemini,rag,agent} including live llm_engine /v1/messages + HTTP MCP."""
+"""End-to-end tests for github.com/xu-language/packages/{gemini,rag,agent} including live llm_engine /v1/messages + HTTP MCP."""
 import http.server
 import json
 import os
@@ -34,7 +34,7 @@ def build_xu(work, name, src_text):
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "main.xu").write_text(src_text)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nrequire:\n  "github.com/xulang-org/packages": file:{PACKAGES}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n'
     )
     exe = proj / name
     res = subprocess.run(
@@ -309,10 +309,10 @@ class TestGeminiRagAgent(unittest.TestCase):
 #errors
 #strings
 #time
-gemini #github.com/xulang-org/packages/gemini
-rag #github.com/xulang-org/packages/rag
-agent #github.com/xulang-org/packages/agent
-openai #github.com/xulang-org/packages/openai
+gemini #github.com/xu-language/packages/gemini
+rag #github.com/xu-language/packages/rag
+agent #github.com/xu-language/packages/agent
+openai #github.com/xu-language/packages/openai
 
 fn slow_a(args &string) string {{
     time.sleep(140 * time.millisecond())
@@ -462,7 +462,7 @@ fn main() int {{
                 mcp_src = """@main
 #errors
 #net/http
-mcp #github.com/xulang-org/packages/mcp
+mcp #github.com/xu-language/packages/mcp
 #encoding/json
 
 fn handle_mul(args &string) mcp.ToolResult {
@@ -510,9 +510,9 @@ fn main() int {
 
                     xu_src = f"""@main
 #errors
-anthropic #github.com/xulang-org/packages/anthropic
-mcp #github.com/xulang-org/packages/mcp
-agent #github.com/xulang-org/packages/agent
+anthropic #github.com/xu-language/packages/anthropic
+mcp #github.com/xu-language/packages/mcp
+agent #github.com/xu-language/packages/agent
 
 fn on_ev(ev agent.AgentEvent) bool {{
     println("LIVE_EV:" + ev.kind + ":" + str(ev.turn) + ":" + ev.text_delta + ":" + ev.reasoning_delta + ":" + ev.tool_name + ":" + ev.tool_output)

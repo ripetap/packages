@@ -11,7 +11,7 @@
 ## 快速使用示例
 
 ```xu
-s3 #github.com/xulang-org/packages/s3
+s3 #github.com/xu-language/packages/s3
 
 fn main() {
     $pool := s3.open_pool("http://127.0.0.1:9000", "minioadmin", "minioadmin", "us-east-1", 8)

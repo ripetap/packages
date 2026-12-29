@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/gateway"
+@"github.com/xu-language/packages/gateway"
 
 #encoding/json
 #strings
-openai #"github.com/xulang-org/packages/openai"
-anthropic #"github.com/xulang-org/packages/anthropic"
-gemini #"github.com/xulang-org/packages/gemini"
+openai #"github.com/xu-language/packages/openai"
+anthropic #"github.com/xu-language/packages/anthropic"
+gemini #"github.com/xu-language/packages/gemini"
 fn clone_gw_messages(src &[]openai.Message) []openai.Message {
     $out := []openai.Message{}
     for i in 0:src.len {

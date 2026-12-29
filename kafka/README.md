@@ -11,7 +11,7 @@
 ## 快速上手
 
 ```xu
-kafka #github.com/xulang-org/packages/kafka
+kafka #github.com/xu-language/packages/kafka
 
 fn main() {
     pool := kafka.open_pool("127.0.0.1:9092", "my-app", 5)

@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/consul"
+@"github.com/xu-language/packages/consul"
 
 #errors
 #encoding/base64
 #encoding/json
 #net/url
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_KV_KEY_BYTES = 1024
 

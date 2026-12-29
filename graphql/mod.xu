@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/graphql"
+@"github.com/xu-language/packages/graphql"
 
 #crypto/tls
 #crypto/x509
@@ -7,7 +7,7 @@
 #net/http
 #net/url
 #strings
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 pub struct Location {
     pub line int

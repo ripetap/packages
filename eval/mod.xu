@@ -1,14 +1,14 @@
-@"github.com/xulang-org/packages/eval"
+@"github.com/xu-language/packages/eval"
 
 #encoding/json
 #errors
 #math
 #strconv
 #strings
-openai #github.com/xulang-org/packages/openai
-anthropic #github.com/xulang-org/packages/anthropic
-gemini #github.com/xulang-org/packages/gemini
-transport #github.com/xulang-org/packages/transport
+openai #github.com/xu-language/packages/openai
+anthropic #github.com/xu-language/packages/anthropic
+gemini #github.com/xu-language/packages/gemini
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_EVAL_TEXT_BYTES = 4194304
 pub const MAX_EVAL_TOKENS = 32768

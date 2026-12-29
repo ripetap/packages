@@ -16,7 +16,7 @@
 ```xu
 @main
 
-gateway #github.com/xulang-org/packages/gateway
+gateway #github.com/xu-language/packages/gateway
 
 fn main() int {
     $gw := gateway.new_gateway()

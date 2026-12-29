@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 
 #encoding/json
 yaml #encoding/yaml

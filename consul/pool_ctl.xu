@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/consul"
+@"github.com/xu-language/packages/consul"
 
 #errors
 #net
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub fn (c &Client) is_closed() bool {
     << c.tls_pool.is_closed()

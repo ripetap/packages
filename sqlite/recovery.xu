@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/sqlite"
+@"github.com/xu-language/packages/sqlite"
 
 #database/sql/driver
 #errors

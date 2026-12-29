@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/memcached"
+@"github.com/xu-language/packages/memcached"
 
 #errors
 #net
 #os
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_MC_VALUE_BYTES = 16777216
 pub const MAX_MC_LINE_BYTES = 65536

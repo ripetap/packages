@@ -31,7 +31,7 @@ def build_xu(work: Path, name: str, source: str) -> Path:
         "version: !ver 0.1.0\n"
         "xu: !ver 0.12.6\n"
         "require:\n"
-        f'  "github.com/xulang-org/packages": file:{ROOT}\n'
+        f'  "github.com/xu-language/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -297,13 +297,13 @@ class TestV112AiEcosystem(unittest.TestCase):
 #os
 #strconv
 #strings
-openai #github.com/xulang-org/packages/openai
-cohere #github.com/xulang-org/packages/cohere
-anthropic #github.com/xulang-org/packages/anthropic
-gemini #github.com/xulang-org/packages/gemini
-agent #github.com/xulang-org/packages/agent
-eval #github.com/xulang-org/packages/eval
-rag #github.com/xulang-org/packages/rag
+openai #github.com/xu-language/packages/openai
+cohere #github.com/xu-language/packages/cohere
+anthropic #github.com/xu-language/packages/anthropic
+gemini #github.com/xu-language/packages/gemini
+agent #github.com/xu-language/packages/agent
+eval #github.com/xu-language/packages/eval
+rag #github.com/xu-language/packages/rag
 
 fn node_draft(st &string) string {
     << (*st) + "->draft"

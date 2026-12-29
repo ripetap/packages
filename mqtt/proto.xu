@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/mqtt"
+@"github.com/xu-language/packages/mqtt"
 
 #compress/gzip
 #compress/lz4
 #compress/zstd
 #errors
 #strings
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 pub const MAX_PACKET_BYTES = 16777216
 pub const MAX_DECOMPRESSED_BYTES = 16777216

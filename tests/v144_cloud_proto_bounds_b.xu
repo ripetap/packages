@@ -3,13 +3,13 @@
 #encoding/json
 #errors
 #strings
-a2a #"github.com/xulang-org/packages/a2a"
-agent #"github.com/xulang-org/packages/agent"
-gql #"github.com/xulang-org/packages/graphql"
-mcp #"github.com/xulang-org/packages/mcp"
-oa #"github.com/xulang-org/packages/oauth2"
-openai #"github.com/xulang-org/packages/openai"
-transport #"github.com/xulang-org/packages/transport"
+a2a #"github.com/xu-language/packages/a2a"
+agent #"github.com/xu-language/packages/agent"
+gql #"github.com/xu-language/packages/graphql"
+mcp #"github.com/xu-language/packages/mcp"
+oa #"github.com/xu-language/packages/oauth2"
+openai #"github.com/xu-language/packages/openai"
+transport #"github.com/xu-language/packages/transport"
 
 fn mk_ctrl_str() string {
     $s := "task"

@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/smtp"
+@"github.com/xu-language/packages/smtp"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 struct SmtpTlsPoolMeta {
     closed bool

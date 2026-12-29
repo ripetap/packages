@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/rag"
+@"github.com/xu-language/packages/rag"
 
 #encoding/json
 #errors
-qdrant #github.com/xulang-org/packages/qdrant
-transport #github.com/xulang-org/packages/transport
+qdrant #github.com/xu-language/packages/qdrant
+transport #github.com/xu-language/packages/transport
 
 pub struct QdrantVectorStore {
     pub client qdrant.Client

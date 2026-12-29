@@ -1,13 +1,13 @@
-@"github.com/xulang-org/packages/rag"
+@"github.com/xu-language/packages/rag"
 
 #encoding/json
 #errors
 #os
 #strings
-cohere #github.com/xulang-org/packages/cohere
-openai #github.com/xulang-org/packages/openai
-postgres #github.com/xulang-org/packages/postgres
-transport #github.com/xulang-org/packages/transport
+cohere #github.com/xu-language/packages/cohere
+openai #github.com/xu-language/packages/openai
+postgres #github.com/xu-language/packages/postgres
+transport #github.com/xu-language/packages/transport
 
 pub struct PgVectorStore {
     pub table string

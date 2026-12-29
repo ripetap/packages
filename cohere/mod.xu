@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/cohere"
+@"github.com/xu-language/packages/cohere"
 
 #crypto/tls
 #encoding/json
@@ -7,7 +7,7 @@
 #strconv
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 pub const DEFAULT_TIMEOUT_NS = 60000000000
 pub const DEFAULT_BASE_URL = "https://api.cohere.com"
 pub const MAX_REQUEST_BODY_BYTES = 16777216

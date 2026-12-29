@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/mqtt"
+@"github.com/xu-language/packages/mqtt"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 struct MqttTlsPoolMeta {
     closed bool

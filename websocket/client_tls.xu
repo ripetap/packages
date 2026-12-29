@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/websocket"
+@"github.com/xu-language/packages/websocket"
 
 #errors
 #time
 #crypto/tls
 #crypto/rand
 #encoding/base64
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const CLOSE_INVALID_PAYLOAD = 1007
 

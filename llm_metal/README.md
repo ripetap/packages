@@ -13,7 +13,7 @@
 ```xu
 @main
 
-llm #github.com/xulang-org/packages/llm_metal
+llm #github.com/xu-language/packages/llm_metal
 
 fn main() int {
     cfg := llm.default_sample_config()

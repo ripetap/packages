@@ -14,7 +14,7 @@
 ```xu
 @main
 
-guardrails #github.com/xulang-org/packages/guardrails
+guardrails #github.com/xu-language/packages/guardrails
 
 fn main() int {
     txt := "Contact ops@example.com for status."

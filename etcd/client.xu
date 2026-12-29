@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/etcd"
+@"github.com/xu-language/packages/etcd"
 
 #net
 #net/http
@@ -9,7 +9,7 @@
 #strings
 #time
 #encoding/json
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_REQUEST_BODY_BYTES = 16777216
 

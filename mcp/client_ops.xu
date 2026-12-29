@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/mcp"
+@"github.com/xu-language/packages/mcp"
 
 #encoding/json
 #errors
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn normalize_mcp_args_json(raw &string) string {
     trimmed := strings.trim_space(raw)

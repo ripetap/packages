@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/rag"
+@"github.com/xu-language/packages/rag"
 
 #database/sql/driver
 #errors
 #strconv
-postgres #github.com/xulang-org/packages/postgres
-sqlite #github.com/xulang-org/packages/sqlite
+postgres #github.com/xu-language/packages/postgres
+sqlite #github.com/xu-language/packages/sqlite
 
 struct SqliteStoreState {
     closed bool

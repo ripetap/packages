@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/influxdb"
+@"github.com/xu-language/packages/influxdb"
 
 // InfluxDB v2 Time-Series Database Driver for Xu
 //

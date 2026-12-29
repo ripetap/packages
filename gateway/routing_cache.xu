@@ -1,7 +1,7 @@
-@"github.com/xulang-org/packages/gateway"
+@"github.com/xu-language/packages/gateway"
 
 #time
-openai #"github.com/xulang-org/packages/openai"
+openai #"github.com/xu-language/packages/openai"
 #errors
 #strings
 

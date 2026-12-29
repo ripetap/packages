@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/openai"
+@"github.com/xu-language/packages/openai"
 
 #encoding/json
 #errors
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn copy_tcs(src &[]ToolCall) []ToolCall {
     $out := []ToolCall{}

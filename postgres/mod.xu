@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/postgres"
+@"github.com/xu-language/packages/postgres"
 
 #database/sql/driver
 #errors
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 // PostgreSQL database/sql driver.
 //

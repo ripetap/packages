@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/synth"
+@"github.com/xu-language/packages/synth"
 
 #encoding/json
 #errors
 #strings
-openai #"github.com/xulang-org/packages/openai"
-prompt #"github.com/xulang-org/packages/prompt"
-transport #"github.com/xulang-org/packages/transport"
+openai #"github.com/xu-language/packages/openai"
+prompt #"github.com/xu-language/packages/prompt"
+transport #"github.com/xu-language/packages/transport"
 
 pub const MAX_SYNTH_TEXT_BYTES = 4194304
 pub const MAX_SYNTH_DATASET_BYTES = 67108864

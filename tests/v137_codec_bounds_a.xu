@@ -2,11 +2,11 @@
 
 #errors
 #strings
-agent #"github.com/xulang-org/packages/agent"
-gateway #"github.com/xulang-org/packages/gateway"
-openai #"github.com/xulang-org/packages/openai"
-postgres #"github.com/xulang-org/packages/postgres"
-prompt #"github.com/xulang-org/packages/prompt"
+agent #"github.com/xu-language/packages/agent"
+gateway #"github.com/xu-language/packages/gateway"
+openai #"github.com/xu-language/packages/openai"
+postgres #"github.com/xu-language/packages/postgres"
+prompt #"github.com/xu-language/packages/prompt"
 
 fn expect_pgvec_decode_err(raw string) bool {
     _ := postgres.vector_decode(&raw) >>> (_) { << true }

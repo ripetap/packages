@@ -12,8 +12,8 @@
 ## 快速使用
 
 ```xu
-eval #github.com/xulang-org/packages/eval
-openai #github.com/xulang-org/packages/openai
+eval #github.com/xu-language/packages/eval
+openai #github.com/xu-language/packages/openai
 
 fn main() {
     $j := eval.new_openai_judge(openai.new_client("https://api.openai.com", "sk-demo"), "gpt-4o-mini", 0.8)

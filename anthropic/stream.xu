@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/anthropic"
+@"github.com/xu-language/packages/anthropic"
 
 #encoding/json
 #errors
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn try_pool_open_stream(c &Client, cache_key &string, ep &transport.Endpoint, raw_req &string, wait_ns int, err_out $&string) transport.HttpStream {
     *err_out = ""

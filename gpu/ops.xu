@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/gpu"
+@"github.com/xu-language/packages/gpu"
 
 #errors
 #math
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 
 fn is_finite_f64(x f64) bool {
     << x == x && x - x == 0.0

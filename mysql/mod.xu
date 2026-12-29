@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/mysql"
+@"github.com/xu-language/packages/mysql"
 
 #context
 #database/sql/driver
 #net
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub fn driver() driver.Driver {
     << driver.Driver(MysqlDriver{tag: 0, dsn: ""})

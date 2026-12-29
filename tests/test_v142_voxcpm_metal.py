@@ -77,9 +77,9 @@ class V142VoxCpmMetalTests(unittest.TestCase):
 #math
 #os
 #time
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 mmap #os/mmap
-vtts #"github.com/xulang-org/packages/voice_tts"
+vtts #"github.com/xu-language/packages/voice_tts"
 
 fn join_ints(a &[]int) string {{
     $s := ""
@@ -234,9 +234,9 @@ fn main() int {{
 #math
 #os
 #time
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 mmap #os/mmap
-vtts #"github.com/xulang-org/packages/voice_tts"
+vtts #"github.com/xu-language/packages/voice_tts"
 
 fn push_u32_le(dst $&string, u int) {{
     dst.push_byte(u & 255)

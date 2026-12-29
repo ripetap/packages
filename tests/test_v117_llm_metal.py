@@ -169,8 +169,8 @@ class TestV117LlmMetal(unittest.TestCase):
             py1_all, _ = py_run_request(tensors, REQUESTS[1][0], REQUESTS[1][1], cfg=CFG)
 
             src = '''@main
-#"github.com/xulang-org/packages/llm_metal" as llm_metal
-#"github.com/xulang-org/packages/metal" as metal
+#"github.com/xu-language/packages/llm_metal" as llm_metal
+#"github.com/xu-language/packages/metal" as metal
 #math
 #os
 
@@ -243,8 +243,8 @@ fn main() int {
         with tempfile.TemporaryDirectory() as td:
             work = Path(td)
             src = '''@main
-#"github.com/xulang-org/packages/llm_metal" as llm_metal
-#"github.com/xulang-org/packages/metal" as metal
+#"github.com/xu-language/packages/llm_metal" as llm_metal
+#"github.com/xu-language/packages/metal" as metal
 #math
 #os
 
@@ -361,8 +361,8 @@ fn main() int {
             write_gguf_q4_0(q4k_path, kcfg, tensors, quant_mode="q4_k")
 
             src = '''@main
-#"github.com/xulang-org/packages/llm_metal" as llm_metal
-#"github.com/xulang-org/packages/metal" as metal
+#"github.com/xu-language/packages/llm_metal" as llm_metal
+#"github.com/xu-language/packages/metal" as metal
 #os
 #strconv
 
@@ -426,8 +426,8 @@ fn main() int {
             write_fast_q4k_bench_gguf(gguf_path, bcfg)
 
             gpu_src = '''@main
-#"github.com/xulang-org/packages/llm_metal" as llm_metal
-#"github.com/xulang-org/packages/metal" as metal
+#"github.com/xu-language/packages/llm_metal" as llm_metal
+#"github.com/xu-language/packages/metal" as metal
 #os
 #time
 

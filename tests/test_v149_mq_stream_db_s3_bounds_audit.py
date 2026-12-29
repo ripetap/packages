@@ -136,7 +136,7 @@ class V149MqStreamDbS3BoundsAuditTests(unittest.TestCase):
             self.assertLess(len(tf.read_text(encoding="utf-8").splitlines()), 500, f"{tf_name} >= 500 lines")
 
         imports = "\n".join(
-            f'p_{idx} #"github.com/xulang-org/packages/{pkg.name}"'
+            f'p_{idx} #"github.com/xu-language/packages/{pkg.name}"'
             for idx, pkg in enumerate(pkg_dirs)
         )
         all55_src = f"@main\n{imports}\n\nfn main() int {{\n    << 0\n}}\n"

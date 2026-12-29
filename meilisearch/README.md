@@ -12,7 +12,7 @@ Xu 语言原生 Meilisearch 搜索引擎客户端与双模连接池驱动包。
 ## 快速使用
 
 ```xu
-meilisearch #github.com/xulang-org/packages/meilisearch
+meilisearch #github.com/xu-language/packages/meilisearch
 
 $p := meilisearch.pool("http://127.0.0.1:7700", "masterKey", 5)
 p.set_idle_ttl_ns(30000000000)

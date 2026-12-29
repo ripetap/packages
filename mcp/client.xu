@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/mcp"
+@"github.com/xu-language/packages/mcp"
 
 #crypto/tls
 #encoding/json
@@ -6,7 +6,7 @@
 #net/http
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_MCP_RPC_BYTES = 10485760
 

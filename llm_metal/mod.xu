@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/llm_metal"
+@"github.com/xu-language/packages/llm_metal"
 
 #errors
 #math
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 pub struct MetalKVCache {
     pub max_seq int
     pub pos int

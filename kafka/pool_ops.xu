@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/kafka"
+@"github.com/xu-language/packages/kafka"
 
 pub fn (p &Pool) ping() bool {
     $reused := false

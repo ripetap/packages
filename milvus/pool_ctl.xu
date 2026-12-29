@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/milvus"
+@"github.com/xu-language/packages/milvus"
 
 #errors
 #net
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub fn (c &MilvusClient) is_closed() bool {
     << c.tls_pool.is_closed()

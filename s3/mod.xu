@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/s3"
+@"github.com/xu-language/packages/s3"
 
 // S3 & MinIO Compatible Object Storage Driver for Xu
 //

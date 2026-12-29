@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/smtp"
+@"github.com/xu-language/packages/smtp"
 
 #net
 #strings
 #encoding/base64
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct Message {
     pub from string

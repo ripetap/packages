@@ -6,11 +6,11 @@
 #os
 #strings
 #time
-cron #"github.com/xulang-org/packages/cron"
-gpu #"github.com/xulang-org/packages/gpu"
-llm_metal #"github.com/xulang-org/packages/llm_metal"
-metal #"github.com/xulang-org/packages/metal"
-sqlite #"github.com/xulang-org/packages/sqlite"
+cron #"github.com/xu-language/packages/cron"
+gpu #"github.com/xu-language/packages/gpu"
+llm_metal #"github.com/xu-language/packages/llm_metal"
+metal #"github.com/xu-language/packages/metal"
+sqlite #"github.com/xu-language/packages/sqlite"
 
 fn quiet_rm_b(p string) {
     _ := os.remove(p) >>> (_) { << }

@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/zookeeper"
+@"github.com/xu-language/packages/zookeeper"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 struct ZkTlsPoolMeta {
     closed bool

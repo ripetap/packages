@@ -14,14 +14,14 @@ jwt #crypto/jwt
 #net
 #os
 #strings
-agent #"github.com/xulang-org/packages/agent"
-kafka #"github.com/xulang-org/packages/kafka"
-mongodb #"github.com/xulang-org/packages/mongodb"
-oa #"github.com/xulang-org/packages/oauth2"
-postgres #"github.com/xulang-org/packages/postgres"
-prom #"github.com/xulang-org/packages/prometheus"
-s3 #"github.com/xulang-org/packages/s3"
-transport #"github.com/xulang-org/packages/transport"
+agent #"github.com/xu-language/packages/agent"
+kafka #"github.com/xu-language/packages/kafka"
+mongodb #"github.com/xu-language/packages/mongodb"
+oa #"github.com/xu-language/packages/oauth2"
+postgres #"github.com/xu-language/packages/postgres"
+prom #"github.com/xu-language/packages/prometheus"
+s3 #"github.com/xu-language/packages/s3"
+transport #"github.com/xu-language/packages/transport"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 

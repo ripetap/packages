@@ -1,7 +1,7 @@
 @main
 
-ad #"github.com/xulang-org/packages/avatar_drive"
-vt #"github.com/xulang-org/packages/voice_tts"
+ad #"github.com/xu-language/packages/avatar_drive"
+vt #"github.com/xu-language/packages/voice_tts"
 #errors
 #math
 #os

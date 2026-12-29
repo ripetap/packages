@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/openai"
+@"github.com/xu-language/packages/openai"
 
 #encoding/json
 #errors
 #strconv
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 fn json_str_or(doc &json.ArenaDoc, obj int, key string, def string) string {
     << transport.arena_str_or(doc, obj, key, def)
 }

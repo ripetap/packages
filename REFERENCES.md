@@ -2,7 +2,7 @@
 
 > **Maintenance Rule**: This file is audited and updated before every release (and whenever new algorithms, papers, protocols, or technical standards are introduced).
 
-The official Xu ecosystem packages (`github.com/xulang-org/packages`) build on foundational research and open specifications across AI/RAG, agent systems, distributed coordination, networking, and GPU compute. Third-party vendored components retain their respective upstream notices.
+The official Xu ecosystem packages (`github.com/xu-language/packages`) build on foundational research and open specifications across AI/RAG, agent systems, distributed coordination, networking, and GPU compute. Third-party vendored components retain their respective upstream notices.
 
 ## AI, Retrieval-Augmented Generation (RAG) & Evaluation
 

@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/mongodb"
+@"github.com/xu-language/packages/mongodb"
 
 #crypto/hmac
 #crypto/pbkdf2

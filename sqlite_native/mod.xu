@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/sqlite_native"
+@"github.com/xu-language/packages/sqlite_native"
 
 #ffi
 #os
-const SLOT_KEY = "github.com/xulang-org/packages/sqlite_native"
+const SLOT_KEY = "github.com/xu-language/packages/sqlite_native"
 
 const SQLITE_OK = 0
 const SQLITE_NOMEM = 7

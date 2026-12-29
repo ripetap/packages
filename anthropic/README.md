@@ -13,7 +13,7 @@
 ```xu
 @main
 
-anthropic #github.com/xulang-org/packages/anthropic
+anthropic #github.com/xu-language/packages/anthropic
 
 fn main() int {
     $c := anthropic.new_client("YOUR_API_KEY")

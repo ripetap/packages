@@ -1,13 +1,13 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 
 #database/sql/driver
 #encoding/json
 #errors
 #os
 #time
-otel #github.com/xulang-org/packages/otel
-sqlite #github.com/xulang-org/packages/sqlite
-transport #github.com/xulang-org/packages/transport
+otel #github.com/xu-language/packages/otel
+sqlite #github.com/xu-language/packages/sqlite
+transport #github.com/xu-language/packages/transport
 
 pub fn checkpoint_from_result(res &GraphRunResult) GraphCheckpoint {
     << GraphCheckpoint{

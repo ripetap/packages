@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/voice_tts"
+@"github.com/xu-language/packages/voice_tts"
 
 #errors
 #math
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 
 fn f32_no_sub(v f64) f32 {
     if !is_finite_f64(v) { << f32(0.0) }

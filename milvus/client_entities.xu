@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/milvus"
+@"github.com/xu-language/packages/milvus"
 
 #strconv
 #strings
 #errors
 #encoding/json
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn format_str_array_milvus(items &[]string) string {
     $out := "["

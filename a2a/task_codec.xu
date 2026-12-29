@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/a2a"
+@"github.com/xu-language/packages/a2a"
 
 #encoding/json
 #net
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn copy_history(src &[]TaskMessage) []TaskMessage {
     $out := []TaskMessage{}

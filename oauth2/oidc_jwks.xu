@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/oauth2"
+@"github.com/xu-language/packages/oauth2"
 
 #crypto/ed448
 #crypto/tls
@@ -6,7 +6,7 @@
 #errors
 stdoauth #net/oauth2
 #strings
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 pub const MAX_ID_TOKEN_BYTES = 65536
 pub const MAX_JWKS_BODY_BYTES = 1048576

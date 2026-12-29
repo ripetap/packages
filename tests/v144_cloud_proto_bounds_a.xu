@@ -3,19 +3,19 @@
 #errors
 #math
 #strings
-ch #"github.com/xulang-org/packages/clickhouse"
-chroma #"github.com/xulang-org/packages/chroma"
-consul #"github.com/xulang-org/packages/consul"
-es #"github.com/xulang-org/packages/elasticsearch"
-etcd #"github.com/xulang-org/packages/etcd"
-influx #"github.com/xulang-org/packages/influxdb"
-meili #"github.com/xulang-org/packages/meilisearch"
-milvus #"github.com/xulang-org/packages/milvus"
-nacos #"github.com/xulang-org/packages/nacos"
-neo #"github.com/xulang-org/packages/neo4j"
-prom #"github.com/xulang-org/packages/prometheus"
-qd #"github.com/xulang-org/packages/qdrant"
-s3 #"github.com/xulang-org/packages/s3"
+ch #"github.com/xu-language/packages/clickhouse"
+chroma #"github.com/xu-language/packages/chroma"
+consul #"github.com/xu-language/packages/consul"
+es #"github.com/xu-language/packages/elasticsearch"
+etcd #"github.com/xu-language/packages/etcd"
+influx #"github.com/xu-language/packages/influxdb"
+meili #"github.com/xu-language/packages/meilisearch"
+milvus #"github.com/xu-language/packages/milvus"
+nacos #"github.com/xu-language/packages/nacos"
+neo #"github.com/xu-language/packages/neo4j"
+prom #"github.com/xu-language/packages/prometheus"
+qd #"github.com/xu-language/packages/qdrant"
+s3 #"github.com/xu-language/packages/s3"
 
 fn mk_trav_seg() string {
     $s := "a"

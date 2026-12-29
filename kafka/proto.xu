@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/kafka"
+@"github.com/xu-language/packages/kafka"
 
 #compress/gzip
 #compress/lz4
@@ -7,7 +7,7 @@
 #hash/crc32
 #strings
 #time
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 pub const COMPRESSION_NONE = 0
 pub const COMPRESSION_GZIP = 1

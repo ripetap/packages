@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/cassandra"
+@"github.com/xu-language/packages/cassandra"
 
 #crypto/tls
 #errors
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const OPCODE_OPTIONS = 5
 pub const OPCODE_SUPPORTED = 6

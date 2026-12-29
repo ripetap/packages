@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/kafka"
+@"github.com/xu-language/packages/kafka"
 
 #crypto/tls
 #errors
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct TlsClient {
     pub conn transport.Conn

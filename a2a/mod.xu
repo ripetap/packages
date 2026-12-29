@@ -1,12 +1,12 @@
-@"github.com/xulang-org/packages/a2a"
+@"github.com/xu-language/packages/a2a"
 
 #database/sql/driver
 #encoding/json
 #errors
 #strings
 #time
-sqlite #github.com/xulang-org/packages/sqlite
-transport #github.com/xulang-org/packages/transport
+sqlite #github.com/xu-language/packages/sqlite
+transport #github.com/xu-language/packages/transport
 
 pub const DEFAULT_MAX_TASKS = 4096
 pub const MAX_TASK_ID_BYTES = 256

@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/etcd"
+@"github.com/xu-language/packages/etcd"
 
 #net/pool
 #errors
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 // Connection Pool for etcd v3.
 // Manages reusable TCP/HTTP and HTTPS/TLS socket connections with idle TTL eviction,

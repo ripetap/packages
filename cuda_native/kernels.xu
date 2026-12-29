@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/cuda_native"
+@"github.com/xu-language/packages/cuda_native"
 
 // Embedded pure CUDA C kernels (header-free so NVRTC compiles without toolkit headers).
 pub fn llm_kernels_source() string {

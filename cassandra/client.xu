@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/cassandra"
+@"github.com/xu-language/packages/cassandra"
 
 #errors
 #net
 #os
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct Client {
     pub host string

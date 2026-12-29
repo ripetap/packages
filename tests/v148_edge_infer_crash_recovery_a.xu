@@ -4,9 +4,9 @@
 #math
 #os
 #time
-gpu #"github.com/xulang-org/packages/gpu"
-llm #"github.com/xulang-org/packages/llm_metal"
-tts #"github.com/xulang-org/packages/voice_tts"
+gpu #"github.com/xu-language/packages/gpu"
+llm #"github.com/xu-language/packages/llm_metal"
+tts #"github.com/xu-language/packages/voice_tts"
 
 fn assert_ok(cond bool, msg string) int {
     if !cond { >> errors.new("v148_a: " + msg) }

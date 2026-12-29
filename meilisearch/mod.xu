@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/meilisearch"
+@"github.com/xu-language/packages/meilisearch"
 
 pub fn client(endpoint string, api_key string) MeiliClient {
     << new_client(endpoint, api_key)

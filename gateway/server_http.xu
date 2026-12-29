@@ -1,12 +1,12 @@
-@"github.com/xulang-org/packages/gateway"
+@"github.com/xu-language/packages/gateway"
 
 #encoding/json
 #errors
 #net
 #net/http
 #strings
-openai #"github.com/xulang-org/packages/openai"
-transport #"github.com/xulang-org/packages/transport"
+openai #"github.com/xu-language/packages/openai"
+transport #"github.com/xu-language/packages/transport"
 
 pub fn (g $&Gateway) set_server_api_key(token string) {
     gw_lock(g)

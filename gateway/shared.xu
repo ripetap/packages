@@ -1,6 +1,6 @@
-@"github.com/xulang-org/packages/gateway"
+@"github.com/xu-language/packages/gateway"
 
-openai #"github.com/xulang-org/packages/openai"
+openai #"github.com/xu-language/packages/openai"
 
 pub struct SharedGateway {
     state_ch chan Gateway

@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/cuda_native"
+@"github.com/xu-language/packages/cuda_native"
 
 #ffi
 #os
 #errors
-const SLOT_KEY = "github.com/xulang-org/packages/cuda_native"
+const SLOT_KEY = "github.com/xu-language/packages/cuda_native"
 
 const OFF_CUDA_LIB = 0
 const OFF_NVRTC_LIB = 8

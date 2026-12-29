@@ -8,13 +8,13 @@
 #os
 #strings
 #time
-consul #"github.com/xulang-org/packages/consul"
-dns #"github.com/xulang-org/packages/dns"
-etcd #"github.com/xulang-org/packages/etcd"
-nacos #"github.com/xulang-org/packages/nacos"
-smtp #"github.com/xulang-org/packages/smtp"
-transport #"github.com/xulang-org/packages/transport"
-zookeeper #"github.com/xulang-org/packages/zookeeper"
+consul #"github.com/xu-language/packages/consul"
+dns #"github.com/xu-language/packages/dns"
+etcd #"github.com/xu-language/packages/etcd"
+nacos #"github.com/xu-language/packages/nacos"
+smtp #"github.com/xu-language/packages/smtp"
+transport #"github.com/xu-language/packages/transport"
+zookeeper #"github.com/xu-language/packages/zookeeper"
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 extern "C" fn c_setsockopt(fn_ptr c_ptr, fd c_int, level c_int, optname c_int, optval c_ptr, optlen u32) c_int = dynamic
 fn make_pair_buf(buf_bytes int) []int {

@@ -1,14 +1,14 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 
 #database/sql/driver
 #encoding/json
 #errors
 #strconv
 #strings
-openai #github.com/xulang-org/packages/openai
-postgres #github.com/xulang-org/packages/postgres
-rag #github.com/xulang-org/packages/rag
-sqlite #github.com/xulang-org/packages/sqlite
+openai #github.com/xu-language/packages/openai
+postgres #github.com/xu-language/packages/postgres
+rag #github.com/xu-language/packages/rag
+sqlite #github.com/xu-language/packages/sqlite
 
 fn is_finite_ag_vec(v &[]f64) bool {
     for i in 0:v.len {

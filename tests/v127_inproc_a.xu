@@ -5,8 +5,8 @@
 #os
 #strings
 #time
-mysql #"github.com/xulang-org/packages/mysql"
-postgres #"github.com/xulang-org/packages/postgres"
+mysql #"github.com/xu-language/packages/mysql"
+postgres #"github.com/xu-language/packages/postgres"
 
 fn read_exact_fd(fd int, need int) string {
     $out := ""

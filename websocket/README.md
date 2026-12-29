@@ -12,7 +12,7 @@ Xu 语言原生 WebSocket（`ws://` 与 `wss://`）客户端与无锁连接池�
 ## 快速使用
 
 ```xu
-websocket #github.com/xulang-org/packages/websocket
+websocket #github.com/xu-language/packages/websocket
 
 $p := websocket.open_pool("ws://127.0.0.1:8080/ws", 8)
 p.set_idle_ttl_ns(30000000000)

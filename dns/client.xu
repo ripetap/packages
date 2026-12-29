@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/dns"
+@"github.com/xu-language/packages/dns"
 
 #net
 #strings
 #errors
 #crypto/rand
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const DEFAULT_DNS_TIMEOUT_NS = 5000000000
 

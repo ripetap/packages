@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/oauth2"
+@"github.com/xu-language/packages/oauth2"
 
 #encoding/base64
 #encoding/json
 #errors
 #strings
 #time
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 pub fn request_device_code(cfg &Config) DeviceAuthResponse {
     $keys := []string{}

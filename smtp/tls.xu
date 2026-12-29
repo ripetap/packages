@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/smtp"
+@"github.com/xu-language/packages/smtp"
 
 #crypto/tls
 #errors
@@ -6,7 +6,7 @@
 #strings
 #encoding/base64
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct TlsClient {
     pub conn transport.Conn

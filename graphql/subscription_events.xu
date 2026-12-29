@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/graphql"
+@"github.com/xu-language/packages/graphql"
 
 #encoding/json
 #strings
-ws #"github.com/xulang-org/packages/websocket"
+ws #"github.com/xu-language/packages/websocket"
 
 fn is_graphql_ws_stale_handshake_err(msg &string) bool {
     if msg.len == 0 { << false }

@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/gpu"
+@"github.com/xu-language/packages/gpu"
 
 #errors
 #math
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 
 fn qclose_gpu_f32(m $&F32Matrix) {
     _ := m.close() >>> (_) { << }

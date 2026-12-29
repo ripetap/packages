@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 
-openai #github.com/xulang-org/packages/openai
-anthropic #github.com/xulang-org/packages/anthropic
-gemini #github.com/xulang-org/packages/gemini
+openai #github.com/xu-language/packages/openai
+anthropic #github.com/xu-language/packages/anthropic
+gemini #github.com/xu-language/packages/gemini
 
 pub fn (a &Agent) is_local() bool {
     << a.has_local_chat || a.client.is_local()

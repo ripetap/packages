@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/elasticsearch"
+@"github.com/xu-language/packages/elasticsearch"
 
 #net/pool
 #errors
 #strings
 #time
 #encoding/base64
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct Pool {
     pub host string

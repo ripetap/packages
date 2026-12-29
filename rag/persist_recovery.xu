@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/rag"
+@"github.com/xu-language/packages/rag"
 
 #encoding/json
 #errors
 #os
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn sanitize_chunk_metadata_json(meta &string) string {
     if meta.len == 0 { << "{}" }

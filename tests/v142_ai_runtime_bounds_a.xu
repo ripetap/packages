@@ -3,10 +3,10 @@
 #errors
 #math
 #strings
-eval #"github.com/xulang-org/packages/eval"
-guardrails #"github.com/xulang-org/packages/guardrails"
-prompt #"github.com/xulang-org/packages/prompt"
-rag #"github.com/xulang-org/packages/rag"
+eval #"github.com/xu-language/packages/eval"
+guardrails #"github.com/xu-language/packages/guardrails"
+prompt #"github.com/xu-language/packages/prompt"
+rag #"github.com/xu-language/packages/rag"
 
 fn make_repeated(piece string, count int) string {
     $out := ""

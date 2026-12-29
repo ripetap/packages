@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/grpc"
+@"github.com/xu-language/packages/grpc"
 
 #crypto/tls
 #errors
@@ -7,7 +7,7 @@ h2 #net/http2
 #os
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_H2_EMPTY_DATA_FRAMES = 64
 pub const MAX_H2_DATA_FRAMES = 16384

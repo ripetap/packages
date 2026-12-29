@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/websocket"
+@"github.com/xu-language/packages/websocket"
 
 #compress/lz4
 #errors
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 

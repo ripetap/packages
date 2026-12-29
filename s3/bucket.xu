@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/s3"
+@"github.com/xu-language/packages/s3"
 
 #errors
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_OBJECT_KEY_BYTES = 1024
 pub const MAX_UPLOAD_OBJECT_BYTES = 67108864

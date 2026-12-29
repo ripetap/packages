@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/elasticsearch"
+@"github.com/xu-language/packages/elasticsearch"
 
 #errors
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn es_is_prewrite_stale_err(msg &string) bool {
     if msg.len == 0 { << false }

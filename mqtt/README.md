@@ -17,7 +17,7 @@
 ```yaml
 module: my_project
 require:
-  "github.com/xulang-org/packages": file:../packages
+  "github.com/xu-language/packages": file:../packages
 ```
 
 在源文件中使用：
@@ -25,7 +25,7 @@ require:
 ```xu
 @main
 
-mqtt #github.com/xulang-org/packages/mqtt
+mqtt #github.com/xu-language/packages/mqtt
 
 fn main() int {
     $client := mqtt.open("127.0.0.1:1883", "xu_iot_node_1") >>>

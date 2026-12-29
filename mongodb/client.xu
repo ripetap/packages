@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/mongodb"
+@"github.com/xu-language/packages/mongodb"
 
 #errors
 #net
 #os
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct Client {
     pub fd int

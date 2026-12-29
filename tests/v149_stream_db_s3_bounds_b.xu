@@ -6,14 +6,14 @@
 #net
 #os
 #strings
-cassandra #"github.com/xulang-org/packages/cassandra"
-clickhouse #"github.com/xulang-org/packages/clickhouse"
-influxdb #"github.com/xulang-org/packages/influxdb"
-mongodb #"github.com/xulang-org/packages/mongodb"
-mysql #"github.com/xulang-org/packages/mysql"
-postgres #"github.com/xulang-org/packages/postgres"
-s3 #"github.com/xulang-org/packages/s3"
-transport #"github.com/xulang-org/packages/transport"
+cassandra #"github.com/xu-language/packages/cassandra"
+clickhouse #"github.com/xu-language/packages/clickhouse"
+influxdb #"github.com/xu-language/packages/influxdb"
+mongodb #"github.com/xu-language/packages/mongodb"
+mysql #"github.com/xu-language/packages/mysql"
+postgres #"github.com/xu-language/packages/postgres"
+s3 #"github.com/xu-language/packages/s3"
+transport #"github.com/xu-language/packages/transport"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 extern "C" fn c_setsockopt(fn_ptr c_ptr, fd c_int, level c_int, optname c_int, optval c_ptr, optlen u32) c_int = dynamic

@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/prompt"
+@"github.com/xu-language/packages/prompt"
 
 #encoding/json
 #errors
-openai #github.com/xulang-org/packages/openai
-anthropic #github.com/xulang-org/packages/anthropic
-gemini #github.com/xulang-org/packages/gemini
-transport #github.com/xulang-org/packages/transport
+openai #github.com/xu-language/packages/openai
+anthropic #github.com/xu-language/packages/anthropic
+gemini #github.com/xu-language/packages/gemini
+transport #github.com/xu-language/packages/transport
 
 pub const MAX_PARSE_RETRIES = 16
 pub const MAX_REQUIRED_KEYS = 256

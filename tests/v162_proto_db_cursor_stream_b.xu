@@ -5,16 +5,16 @@
 #net
 #os
 #strings
-clickhouse #"github.com/xulang-org/packages/clickhouse"
-graphql #"github.com/xulang-org/packages/graphql"
-grpc #"github.com/xulang-org/packages/grpc"
-influxdb #"github.com/xulang-org/packages/influxdb"
-mongodb #"github.com/xulang-org/packages/mongodb"
-mysql #"github.com/xulang-org/packages/mysql"
-postgres #"github.com/xulang-org/packages/postgres"
-s3 #"github.com/xulang-org/packages/s3"
-transport #"github.com/xulang-org/packages/transport"
-ws #"github.com/xulang-org/packages/websocket"
+clickhouse #"github.com/xu-language/packages/clickhouse"
+graphql #"github.com/xu-language/packages/graphql"
+grpc #"github.com/xu-language/packages/grpc"
+influxdb #"github.com/xu-language/packages/influxdb"
+mongodb #"github.com/xu-language/packages/mongodb"
+mysql #"github.com/xu-language/packages/mysql"
+postgres #"github.com/xu-language/packages/postgres"
+s3 #"github.com/xu-language/packages/s3"
+transport #"github.com/xu-language/packages/transport"
+ws #"github.com/xu-language/packages/websocket"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 

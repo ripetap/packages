@@ -1,7 +1,7 @@
-@"github.com/xulang-org/packages/openai"
+@"github.com/xu-language/packages/openai"
 
 #errors
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub fn new_deepseek_client(api_key string) Client { << new_client("https://api.deepseek.com", api_key) }
 pub fn new_openrouter_client(api_key string) Client { << new_client("https://openrouter.ai/api/v1", api_key) }

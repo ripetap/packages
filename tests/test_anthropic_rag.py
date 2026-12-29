@@ -1,4 +1,4 @@
-"""End-to-end tests for github.com/xulang-org/packages/{anthropic,rag}."""
+"""End-to-end tests for github.com/xu-language/packages/{anthropic,rag}."""
 import http.server
 import json
 import os
@@ -32,7 +32,7 @@ def build_xu(work, name, src_text):
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "main.xu").write_text(src_text)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nrequire:\n  "github.com/xulang-org/packages": file:{PACKAGES}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n'
     )
     exe = proj / name
     res = subprocess.run(
@@ -180,9 +180,9 @@ class TestAnthropicAndRAG(unittest.TestCase):
 #errors
 #math
 #strings
-anthropic #"github.com/xulang-org/packages/anthropic"
-openai #"github.com/xulang-org/packages/openai"
-rag #"github.com/xulang-org/packages/rag"
+anthropic #"github.com/xu-language/packages/anthropic"
+openai #"github.com/xu-language/packages/openai"
+rag #"github.com/xu-language/packages/rag"
 
 fn on_ev(ev anthropic.StreamEvent) bool {{
     if ev.event_type == "text_delta" || ev.event_type == "thinking_delta" {{

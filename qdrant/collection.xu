@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/qdrant"
+@"github.com/xu-language/packages/qdrant"
 
 #errors
 #encoding/json
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub fn (c $&Client) create_collection(name string, vector_size int, distance string) bool {
     $reusable := false

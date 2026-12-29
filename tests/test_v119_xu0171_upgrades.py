@@ -37,7 +37,7 @@ def _build_xu(work: Path, name: str, source: str) -> Path:
     proj = work / name
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.17.1\nrequire:\n  "github.com/xulang-org/packages": file:{ROOT}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.17.1\nrequire:\n  "github.com/xu-language/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -86,11 +86,11 @@ class Xu0171PackagesUpgradeTests(unittest.TestCase):
 #errors
 #ffi
 #strings
-agent #"github.com/xulang-org/packages/agent"
-gpu #"github.com/xulang-org/packages/gpu"
-rag #"github.com/xulang-org/packages/rag"
-sqlite #"github.com/xulang-org/packages/sqlite"
-transport #"github.com/xulang-org/packages/transport"
+agent #"github.com/xu-language/packages/agent"
+gpu #"github.com/xu-language/packages/gpu"
+rag #"github.com/xu-language/packages/rag"
+sqlite #"github.com/xu-language/packages/sqlite"
+transport #"github.com/xu-language/packages/transport"
 
 fn run() int {{
     // 1. P0: sqlite driver exec_context / query_context / last_error + FFI slot coexistence
@@ -231,11 +231,11 @@ jwt #crypto/jwt
 #encoding/json
 #errors
 #strings
-a2a #"github.com/xulang-org/packages/a2a"
-grpc #"github.com/xulang-org/packages/grpc"
-kafka #"github.com/xulang-org/packages/kafka"
-oa #"github.com/xulang-org/packages/oauth2"
-otel #"github.com/xulang-org/packages/otel"
+a2a #"github.com/xu-language/packages/a2a"
+grpc #"github.com/xu-language/packages/grpc"
+kafka #"github.com/xu-language/packages/kafka"
+oa #"github.com/xu-language/packages/oauth2"
+otel #"github.com/xu-language/packages/otel"
 
 fn build_mock_kafka_fetch_resp(batch string) string {
     $r := kafka.encode_i32(1) + kafka.encode_i32(0)
@@ -531,8 +531,8 @@ fn main() int {
 #crypto/x509
 #errors
 #os
-grpc #"github.com/xulang-org/packages/grpc"
-transport #"github.com/xulang-org/packages/transport"
+grpc #"github.com/xu-language/packages/grpc"
+transport #"github.com/xu-language/packages/transport"
 
 fn run() int {{
     hpool := transport.new_url_pool("http://127.0.0.1:{http_port}", 80, 4) >>>

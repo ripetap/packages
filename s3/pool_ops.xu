@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/s3"
+@"github.com/xu-language/packages/s3"
 
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub fn (p &Pool) list_buckets() []BucketInfo {
     if p.secure {

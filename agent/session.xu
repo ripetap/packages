@@ -1,8 +1,8 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 
 #errors
-openai #github.com/xulang-org/packages/openai
-mcp #github.com/xulang-org/packages/mcp
+openai #github.com/xu-language/packages/openai
+mcp #github.com/xu-language/packages/mcp
 
 fn new_closed_dummy_http_mcp() mcp.Client {
     c := mcp.new_http_client("http://127.0.0.1:0")

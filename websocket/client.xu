@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/websocket"
+@"github.com/xu-language/packages/websocket"
 
 #net
 #os
@@ -7,7 +7,7 @@
 #time
 #crypto/rand
 #encoding/base64
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct WsClient {
     pub host string

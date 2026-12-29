@@ -1,12 +1,12 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 
 #encoding/json
 #errors
 #strings
-openai #github.com/xulang-org/packages/openai
-mcp #github.com/xulang-org/packages/mcp
-a2a #github.com/xulang-org/packages/a2a
-transport #github.com/xulang-org/packages/transport
+openai #github.com/xu-language/packages/openai
+mcp #github.com/xu-language/packages/mcp
+a2a #github.com/xu-language/packages/a2a
+transport #github.com/xu-language/packages/transport
 
 pub fn new_local_agent(model string, handler fn(&openai.ChatRequest) openai.ChatResponse) Agent {
     inert_cli := openai.new_client("http://127.0.0.1:0", "")

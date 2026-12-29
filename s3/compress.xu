@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/s3"
+@"github.com/xu-language/packages/s3"
 
 #compress/gzip
 #compress/lz4
@@ -8,7 +8,7 @@
 #encoding/hex
 #errors
 #strings
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 pub const ENCODING_GZIP = "gzip"
 pub const ENCODING_ZSTD = "zstd"

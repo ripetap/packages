@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/rag"
+@"github.com/xu-language/packages/rag"
 
 #encoding/json
 #errors
 #strconv
 #strings
-openai #github.com/xulang-org/packages/openai
+openai #github.com/xu-language/packages/openai
 
 fn rag_doc_get_or(doc &json.ArenaDoc, obj int, key string) int {
     << doc.get(obj, &key)

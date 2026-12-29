@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/mongodb"
+@"github.com/xu-language/packages/mongodb"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct TlsClient {
     pub conn transport.Conn

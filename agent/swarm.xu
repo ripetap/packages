@@ -1,12 +1,12 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 
 #errors
 #strings
-openai #github.com/xulang-org/packages/openai
-anthropic #github.com/xulang-org/packages/anthropic
-gemini #github.com/xulang-org/packages/gemini
-mcp #github.com/xulang-org/packages/mcp
-a2a #github.com/xulang-org/packages/a2a
+openai #github.com/xu-language/packages/openai
+anthropic #github.com/xu-language/packages/anthropic
+gemini #github.com/xu-language/packages/gemini
+mcp #github.com/xu-language/packages/mcp
+a2a #github.com/xu-language/packages/a2a
 
 pub struct HandoffAgent {
     pub name string

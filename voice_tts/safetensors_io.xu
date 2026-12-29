@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/voice_tts"
+@"github.com/xu-language/packages/voice_tts"
 
 #encoding/json
 #errors
 #ffi
 #math
 mmap #os/mmap
-metal #"github.com/xulang-org/packages/metal"
+metal #"github.com/xu-language/packages/metal"
 
 pub const MAX_ST_HEADER_BYTES = 67108864
 pub const MAX_ST_TENSOR_ELEMS = 536870912

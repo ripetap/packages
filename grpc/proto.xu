@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/grpc"
+@"github.com/xu-language/packages/grpc"
 
 #compress/gzip
 #compress/lz4
 pb #encoding/protobuf
 #strings
 #errors
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 // Protocol Buffers Wire Types
 pub const WIRE_VARINT = 0

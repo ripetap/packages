@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/qdrant"
+@"github.com/xu-language/packages/qdrant"
 
 #net/pool
 #encoding/json
 #errors
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct Pool {
     pub host string

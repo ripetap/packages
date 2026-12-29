@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/metal_native"
+@"github.com/xu-language/packages/metal_native"
 // Quantized GEMV and KV-cache / causal-attention FFI bindings for libxu_metal.dylib.
 
 #ffi

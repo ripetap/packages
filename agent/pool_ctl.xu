@@ -1,6 +1,6 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 // ---------- Agent (OpenAI Chat / Local In-Memory) ----------
 

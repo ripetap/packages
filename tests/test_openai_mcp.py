@@ -1,4 +1,4 @@
-"""End-to-end tests for github.com/xulang-org/packages/{openai,mcp,agent}."""
+"""End-to-end tests for github.com/xu-language/packages/{openai,mcp,agent}."""
 import http.server
 import json
 import os
@@ -33,7 +33,7 @@ def build_xu(work, name, src_text):
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "main.xu").write_text(src_text)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nrequire:\n  "github.com/xulang-org/packages": file:{PACKAGES}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n'
     )
     exe = proj / name
     res = subprocess.run(
@@ -380,7 +380,7 @@ class MockMCPHTTPHandler(http.server.BaseHTTPRequestHandler):
 STDIO_MCP_SRV_SRC = """@main
 #encoding/json
 #errors
-mcp #"github.com/xulang-org/packages/mcp"
+mcp #"github.com/xu-language/packages/mcp"
 
 fn add_handler(args_json &string) mcp.ToolResult {
     doc := json.parse(args_json)
@@ -425,7 +425,7 @@ HTTP_MCP_SRV_SRC = """@main
 #encoding/json
 #errors
 #net/http
-mcp #"github.com/xulang-org/packages/mcp"
+mcp #"github.com/xu-language/packages/mcp"
 
 fn mul_handler(args_json &string) mcp.ToolResult {
     doc := json.parse(args_json)
@@ -480,7 +480,7 @@ class TestOpenAIAndMCP(unittest.TestCase):
             url = f"http://127.0.0.1:{port}"
             xu_src = f"""@main
 #errors
-openai #"github.com/xulang-org/packages/openai"
+openai #"github.com/xu-language/packages/openai"
 
 fn keep_streaming(d openai.StreamDelta) bool {{
     << true
@@ -634,7 +634,7 @@ fn main() int {{
             url = f"http://127.0.0.1:{port}/mcp"
             client_src = f"""@main
 #errors
-mcp #"github.com/xulang-org/packages/mcp"
+mcp #"github.com/xu-language/packages/mcp"
 
 fn run() int {{
     $c := mcp.new_http_client("{url}")
@@ -734,9 +734,9 @@ fn main() int {{
 #encoding/json
 #errors
 #strings
-openai #"github.com/xulang-org/packages/openai"
-mcp #"github.com/xulang-org/packages/mcp"
-agent #"github.com/xulang-org/packages/agent"
+openai #"github.com/xu-language/packages/openai"
+mcp #"github.com/xu-language/packages/mcp"
+agent #"github.com/xu-language/packages/agent"
 
 fn local_mul(args_json &string) string {{
     doc := json.parse(args_json)
@@ -1033,9 +1033,9 @@ fn main() int {{
 
                 live_driver_src = f"""@main
 #errors
-openai #"github.com/xulang-org/packages/openai"
-mcp #"github.com/xulang-org/packages/mcp"
-agent #"github.com/xulang-org/packages/agent"
+openai #"github.com/xu-language/packages/openai"
+mcp #"github.com/xu-language/packages/mcp"
+agent #"github.com/xu-language/packages/agent"
 
 fn run() int {{
     $hc := mcp.new_http_client("{mcp_url}")

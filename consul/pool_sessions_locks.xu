@@ -1,7 +1,7 @@
-@"github.com/xulang-org/packages/consul"
+@"github.com/xu-language/packages/consul"
 
 #errors
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn clone_str_slice_consul(src &[]string) []string {
     $out := []string{}

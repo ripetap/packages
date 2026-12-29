@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/meilisearch"
+@"github.com/xu-language/packages/meilisearch"
 
 #net
 #net/http
@@ -9,7 +9,7 @@
 #time
 #errors
 #encoding/json
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub struct MeiliClient {
     pub host string

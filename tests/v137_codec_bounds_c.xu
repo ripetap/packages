@@ -3,8 +3,8 @@
 #encoding/json
 #errors
 #strings
-otel #"github.com/xulang-org/packages/otel"
-prometheus #"github.com/xulang-org/packages/prometheus"
+otel #"github.com/xu-language/packages/otel"
+prometheus #"github.com/xu-language/packages/prometheus"
 
 fn prom_worker(reg prometheus.Registry, c prometheus.Counter, g prometheus.Gauge, wid int, done chan int) {
     $mc := c

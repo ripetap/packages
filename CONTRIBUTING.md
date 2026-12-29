@@ -1,8 +1,8 @@
 # 参与 XU packages 开发
 
-请遵守 [XU GitHub 仓库管理规范](https://github.com/xulang-org/xulang-org/blob/main/.github/REPOSITORY_RULES.md)。日常任务从 `dev` 建分支并通过 PR 合回；正式交付进入 `main`，后台设置按 [配置清单](https://github.com/xulang-org/xulang-org/blob/main/.github/GITHUB_SETTINGS.md) 另行验收。
+请遵守 [XU GitHub 仓库管理规范](https://github.com/xu-language/website/blob/main/.github/REPOSITORY_RULES.md)。日常任务从 `dev` 建分支并通过 PR 合回；正式交付进入 `main`，后台设置按 [配置清单](https://github.com/xu-language/website/blob/main/.github/GITHUB_SETTINGS.md) 另行验收。
 
-本仓库使用根模块 `github.com/xulang-org/packages`，驱动目录是内部包，不新增独立 `xu.xun`。根模块的 `version:` 与 `xu:` 分别表示模块版本和选定 SDK；修改根模块内容，包括根贡献指南或模板时，同一批交付递增一次模块版本，不修改编译器产品版本。
+本仓库使用根模块 `github.com/xu-language/packages`，驱动目录是内部包，不新增独立 `xu.xun`。根模块的 `version:` 与 `xu:` 分别表示模块版本和选定 SDK；修改根模块内容，包括根贡献指南或模板时，同一批交付递增一次模块版本，不修改编译器产品版本。
 
 ## 修改与验证
 

@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/kafka"
+@"github.com/xu-language/packages/kafka"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 struct KafkaTlsPoolMeta {
     closed bool

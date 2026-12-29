@@ -8,17 +8,17 @@
 #strconv
 #strings
 #time
-a2a #"github.com/xulang-org/packages/a2a"
-agent #"github.com/xulang-org/packages/agent"
-anthropic #"github.com/xulang-org/packages/anthropic"
-gemini #"github.com/xulang-org/packages/gemini"
-graphql #"github.com/xulang-org/packages/graphql"
-oauth2 #"github.com/xulang-org/packages/oauth2"
-openai #"github.com/xulang-org/packages/openai"
-otel #"github.com/xulang-org/packages/otel"
-rag #"github.com/xulang-org/packages/rag"
-transport #"github.com/xulang-org/packages/transport"
-websocket #"github.com/xulang-org/packages/websocket"
+a2a #"github.com/xu-language/packages/a2a"
+agent #"github.com/xu-language/packages/agent"
+anthropic #"github.com/xu-language/packages/anthropic"
+gemini #"github.com/xu-language/packages/gemini"
+graphql #"github.com/xu-language/packages/graphql"
+oauth2 #"github.com/xu-language/packages/oauth2"
+openai #"github.com/xu-language/packages/openai"
+otel #"github.com/xu-language/packages/otel"
+rag #"github.com/xu-language/packages/rag"
+transport #"github.com/xu-language/packages/transport"
+websocket #"github.com/xu-language/packages/websocket"
 
 fn make_mtls_server_cfg(sc_txt string, sk_txt string, ca_txt string) tls.Config {
     $scfg := tls.new_config("localhost")

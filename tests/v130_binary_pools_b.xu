@@ -7,19 +7,19 @@
 #os
 #strings
 #time
-cassandra #"github.com/xulang-org/packages/cassandra"
-dns #"github.com/xulang-org/packages/dns"
-grpc #"github.com/xulang-org/packages/grpc"
-kafka #"github.com/xulang-org/packages/kafka"
-memcached #"github.com/xulang-org/packages/memcached"
-mongodb #"github.com/xulang-org/packages/mongodb"
-mqtt #"github.com/xulang-org/packages/mqtt"
-nats #"github.com/xulang-org/packages/nats"
-rabbitmq #"github.com/xulang-org/packages/rabbitmq"
-redis #"github.com/xulang-org/packages/redis"
-smtp #"github.com/xulang-org/packages/smtp"
-transport #"github.com/xulang-org/packages/transport"
-zookeeper #"github.com/xulang-org/packages/zookeeper"
+cassandra #"github.com/xu-language/packages/cassandra"
+dns #"github.com/xu-language/packages/dns"
+grpc #"github.com/xu-language/packages/grpc"
+kafka #"github.com/xu-language/packages/kafka"
+memcached #"github.com/xu-language/packages/memcached"
+mongodb #"github.com/xu-language/packages/mongodb"
+mqtt #"github.com/xu-language/packages/mqtt"
+nats #"github.com/xu-language/packages/nats"
+rabbitmq #"github.com/xu-language/packages/rabbitmq"
+redis #"github.com/xu-language/packages/redis"
+smtp #"github.com/xu-language/packages/smtp"
+transport #"github.com/xu-language/packages/transport"
+zookeeper #"github.com/xu-language/packages/zookeeper"
 
 fn make_mtls_server_cfg(sc_txt string, sk_txt string, ca_txt string) tls.Config {
     $scfg := tls.new_config("localhost")

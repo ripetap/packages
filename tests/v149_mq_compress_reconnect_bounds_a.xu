@@ -5,10 +5,10 @@
 #net
 #os
 #strings
-kafka #"github.com/xulang-org/packages/kafka"
-mqtt #"github.com/xulang-org/packages/mqtt"
-nats #"github.com/xulang-org/packages/nats"
-rabbitmq #"github.com/xulang-org/packages/rabbitmq"
+kafka #"github.com/xu-language/packages/kafka"
+mqtt #"github.com/xu-language/packages/mqtt"
+nats #"github.com/xu-language/packages/nats"
+rabbitmq #"github.com/xu-language/packages/rabbitmq"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 extern "C" fn c_setsockopt(fn_ptr c_ptr, fd c_int, level c_int, optname c_int, optval c_ptr, optlen u32) c_int = dynamic

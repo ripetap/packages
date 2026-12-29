@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/gateway"
+@"github.com/xu-language/packages/gateway"
 
 #encoding/json
 #errors
 #strconv
 #time
 #tensor
-openai #"github.com/xulang-org/packages/openai"
+openai #"github.com/xu-language/packages/openai"
 
 pub const MAX_SEMANTIC_CACHE_DIM = 65536
 

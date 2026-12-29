@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/sqlite"
+@"github.com/xu-language/packages/sqlite"
 
 #database/sql/driver
 #context
 #strings
 #time
-sqlite_native #"github.com/xulang-org/packages/sqlite_native"
+sqlite_native #"github.com/xu-language/packages/sqlite_native"
 
 pub struct SqliteDriver {
     pub tag int

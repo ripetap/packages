@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/smtp"
+@"github.com/xu-language/packages/smtp"
 
 #errors
 stdsmtp #net/smtp

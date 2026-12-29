@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/neo4j"
+@"github.com/xu-language/packages/neo4j"
 
 #compress/gzip
 #compress/lz4
@@ -7,7 +7,7 @@
 #net
 #net/http
 #strings
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 pub const ENCODING_GZIP = "gzip"
 pub const ENCODING_ZSTD = "zstd"

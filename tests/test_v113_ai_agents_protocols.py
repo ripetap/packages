@@ -32,7 +32,7 @@ def build_xu(work: Path, name: str, source: str) -> Path:
         "version: !ver 0.1.0\n"
         "xu: !ver 0.12.6\n"
         "require:\n"
-        f'  "github.com/xulang-org/packages": file:{ROOT}\n'
+        f'  "github.com/xu-language/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -132,7 +132,7 @@ class TestV113Ecosystem(unittest.TestCase):
             srv_src = '''@main
 
 #net/http
-a2a #"github.com/xulang-org/packages/a2a"
+a2a #"github.com/xu-language/packages/a2a"
 
 fn handle_task(tid &string, text &string) string {
     << "handled[" + (*tid) + "]:" + (*text)
@@ -160,7 +160,7 @@ fn main() int {
 #errors
 #os
 #strings
-a2a #"github.com/xulang-org/packages/a2a"
+a2a #"github.com/xu-language/packages/a2a"
 
 fn check_missing(c &a2a.Client) bool {
     _ := c.get_task("missing-999") >>> (_) { << true }
@@ -252,12 +252,12 @@ fn main() int {
 #math
 #os
 #strings
-openai #"github.com/xulang-org/packages/openai"
-cohere #"github.com/xulang-org/packages/cohere"
-agent #"github.com/xulang-org/packages/agent"
-rag #"github.com/xulang-org/packages/rag"
-eval #"github.com/xulang-org/packages/eval"
-guardrails #"github.com/xulang-org/packages/guardrails"
+openai #"github.com/xu-language/packages/openai"
+cohere #"github.com/xu-language/packages/cohere"
+agent #"github.com/xu-language/packages/agent"
+rag #"github.com/xu-language/packages/rag"
+eval #"github.com/xu-language/packages/eval"
+guardrails #"github.com/xu-language/packages/guardrails"
 
 fn node_plan(st &string) string { << (*st) + "|planned" }
 fn node_review(st &string) string { << (*st) + "|reviewed" }

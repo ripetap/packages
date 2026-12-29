@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/a2a"
+@"github.com/xu-language/packages/a2a"
 
 #compress/gzip
 #compress/lz4
@@ -7,7 +7,7 @@
 #errors
 #strings
 #time
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 pub const ENCODING_GZIP = "gzip"
 pub const ENCODING_ZSTD = "zstd"

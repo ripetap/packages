@@ -8,15 +8,15 @@
 #os
 #strings
 #time
-anthropic #"github.com/xulang-org/packages/anthropic"
-gateway #"github.com/xulang-org/packages/gateway"
-gemini #"github.com/xulang-org/packages/gemini"
-mysql #"github.com/xulang-org/packages/mysql"
-openai #"github.com/xulang-org/packages/openai"
-postgres #"github.com/xulang-org/packages/postgres"
-redis #"github.com/xulang-org/packages/redis"
-transport #"github.com/xulang-org/packages/transport"
-websocket #"github.com/xulang-org/packages/websocket"
+anthropic #"github.com/xu-language/packages/anthropic"
+gateway #"github.com/xu-language/packages/gateway"
+gemini #"github.com/xu-language/packages/gemini"
+mysql #"github.com/xu-language/packages/mysql"
+openai #"github.com/xu-language/packages/openai"
+postgres #"github.com/xu-language/packages/postgres"
+redis #"github.com/xu-language/packages/redis"
+transport #"github.com/xu-language/packages/transport"
+websocket #"github.com/xu-language/packages/websocket"
 
 fn make_mtls_server_cfg(sc_txt string, sk_txt string, ca_txt string) tls.Config {
     $scfg := tls.new_config("localhost")

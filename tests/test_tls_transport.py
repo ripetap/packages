@@ -99,7 +99,7 @@ subjectAltName=DNS:localhost,IP:127.0.0.1
             source = td / "main.xu"
             source.write_text(
                 f'''@main
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 #crypto/tls
 #crypto/x509
 fn main() {{
@@ -166,7 +166,7 @@ fn hostname_fails(ep transport.Endpoint, cfg tls.Config, req string) bool {{
             )
             (td / "xu.xun").write_text(
                 "module: \"example/tls\"\nversion: !ver 0.1.0\nxu: !ver 0.17.1\n"
-                f"require:\n  \"github.com/xulang-org/packages\": file:{root}\n"
+                f"require:\n  \"github.com/xu-language/packages\": file:{root}\n"
             )
             env = {
                 **os.environ,

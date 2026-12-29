@@ -17,7 +17,7 @@
 
 ```xu
 @main
-sqlite #github.com/xulang-org/packages/sqlite
+sqlite #github.com/xu-language/packages/sqlite
 #database/sql/driver
 
 fn main() int {

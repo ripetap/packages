@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/neo4j"
+@"github.com/xu-language/packages/neo4j"
 
 #errors
 #net
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn (c &Neo4jClient) effective_timeout_ns() int {
     if c.timeout_ns <= 0 { << transport.DEFAULT_TIMEOUT_NS }

@@ -35,7 +35,7 @@ def _build_xu(work: Path, name: str, source: str) -> Path:
     proj = work / name
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.18.0\nrequire:\n  "github.com/xulang-org/packages": file:{ROOT}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.18.0\nrequire:\n  "github.com/xu-language/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -144,7 +144,7 @@ class V120ConnPoolEcosystemTests(unittest.TestCase):
             for xu_file in sorted(pkg.glob("*.xu")):
                 text = xu_file.read_text(encoding="utf-8")
                 self.assertTrue(
-                    text.startswith(f'@"github.com/xulang-org/packages/{pkg.name}"'),
+                    text.startswith(f'@"github.com/xu-language/packages/{pkg.name}"'),
                     f"{xu_file} missing canonical package header",
                 )
                 n_lines = len(text.splitlines())
@@ -169,20 +169,20 @@ class V120ConnPoolEcosystemTests(unittest.TestCase):
 #net
 #os
 #strings
-a2a #"github.com/xulang-org/packages/a2a"
-agent #"github.com/xulang-org/packages/agent"
-anthropic #"github.com/xulang-org/packages/anthropic"
-cohere #"github.com/xulang-org/packages/cohere"
-gemini #"github.com/xulang-org/packages/gemini"
-graphql #"github.com/xulang-org/packages/graphql"
-mcp #"github.com/xulang-org/packages/mcp"
-oa #"github.com/xulang-org/packages/oauth2"
-openai #"github.com/xulang-org/packages/openai"
-otel #"github.com/xulang-org/packages/otel"
-qdrant #"github.com/xulang-org/packages/qdrant"
-rag #"github.com/xulang-org/packages/rag"
-s3 #"github.com/xulang-org/packages/s3"
-transport #"github.com/xulang-org/packages/transport"
+a2a #"github.com/xu-language/packages/a2a"
+agent #"github.com/xu-language/packages/agent"
+anthropic #"github.com/xu-language/packages/anthropic"
+cohere #"github.com/xu-language/packages/cohere"
+gemini #"github.com/xu-language/packages/gemini"
+graphql #"github.com/xu-language/packages/graphql"
+mcp #"github.com/xu-language/packages/mcp"
+oa #"github.com/xu-language/packages/oauth2"
+openai #"github.com/xu-language/packages/openai"
+otel #"github.com/xu-language/packages/otel"
+qdrant #"github.com/xu-language/packages/qdrant"
+rag #"github.com/xu-language/packages/rag"
+s3 #"github.com/xu-language/packages/s3"
+transport #"github.com/xu-language/packages/transport"
 
 fn mtls_pipe_server(pc net.PipeConn, srv_cert string, srv_key string, ca_pem string, done chan int) {{
     $scfg := tls.new_config("localhost")
@@ -670,14 +670,14 @@ fn main() int {{
                 rf'''@main
 #errors
 #net/http
-a2a #"github.com/xulang-org/packages/a2a"
-anthropic #"github.com/xulang-org/packages/anthropic"
-cohere #"github.com/xulang-org/packages/cohere"
-gemini #"github.com/xulang-org/packages/gemini"
-mcp #"github.com/xulang-org/packages/mcp"
-oa #"github.com/xulang-org/packages/oauth2"
-openai #"github.com/xulang-org/packages/openai"
-otel #"github.com/xulang-org/packages/otel"
+a2a #"github.com/xu-language/packages/a2a"
+anthropic #"github.com/xu-language/packages/anthropic"
+cohere #"github.com/xu-language/packages/cohere"
+gemini #"github.com/xu-language/packages/gemini"
+mcp #"github.com/xu-language/packages/mcp"
+oa #"github.com/xu-language/packages/oauth2"
+openai #"github.com/xu-language/packages/openai"
+otel #"github.com/xu-language/packages/otel"
 
 fn a2a_handler(tid &string, inp &string) string {{
     << (*tid) + ":" + (*inp)
@@ -963,9 +963,9 @@ fn main() int {{
 #errors
 #os
 #strings
-graphql #"github.com/xulang-org/packages/graphql"
-qdrant #"github.com/xulang-org/packages/qdrant"
-s3 #"github.com/xulang-org/packages/s3"
+graphql #"github.com/xu-language/packages/graphql"
+qdrant #"github.com/xu-language/packages/qdrant"
+s3 #"github.com/xu-language/packages/s3"
 
 fn run() int {{
     ca_pem := os.read("{ca_crt}") >>>

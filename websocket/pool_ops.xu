@@ -1,7 +1,7 @@
-@"github.com/xulang-org/packages/websocket"
+@"github.com/xu-language/packages/websocket"
 
 #errors
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn ws_try_echo_text_fd(cli WsClient, fd int, text string, err_out $&string) string {
     *err_out = ""

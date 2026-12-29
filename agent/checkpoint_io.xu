@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/agent"
+@"github.com/xu-language/packages/agent"
 
 #database/sql/driver
 #encoding/json
@@ -6,9 +6,9 @@
 #os
 #strings
 #time
-openai #github.com/xulang-org/packages/openai
-sqlite #github.com/xulang-org/packages/sqlite
-transport #github.com/xulang-org/packages/transport
+openai #github.com/xu-language/packages/openai
+sqlite #github.com/xu-language/packages/sqlite
+transport #github.com/xu-language/packages/transport
 
 fn ck_str_or(doc &json.ArenaDoc, obj int, key string, def string) string {
     if obj < 0 || !doc.is_dict(obj) { << def }

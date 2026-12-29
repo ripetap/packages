@@ -1,12 +1,12 @@
-@"github.com/xulang-org/packages/rag"
+@"github.com/xu-language/packages/rag"
 
 #database/sql
 #errors
 #strconv
 #strings
 #time
-postgres #github.com/xulang-org/packages/postgres
-transport #github.com/xulang-org/packages/transport
+postgres #github.com/xu-language/packages/postgres
+transport #github.com/xu-language/packages/transport
 
 struct PgVectorPoolMeta {
     closed bool

@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/prompt"
+@"github.com/xu-language/packages/prompt"
 
 #encoding/json
 #errors
-openai #github.com/xulang-org/packages/openai
-transport #github.com/xulang-org/packages/transport
+openai #github.com/xu-language/packages/openai
+transport #github.com/xu-language/packages/transport
 
 struct PromptRegistryState {
     templates []PromptTemplate

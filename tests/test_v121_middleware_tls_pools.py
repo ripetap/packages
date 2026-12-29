@@ -36,7 +36,7 @@ def _build_xu(work: Path, name: str, source: str) -> Path:
     proj = work / name
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.18.0\nrequire:\n  "github.com/xulang-org/packages": file:{ROOT}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.18.0\nrequire:\n  "github.com/xu-language/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -145,7 +145,7 @@ class V121MiddlewareTlsPoolsTests(unittest.TestCase):
             for xu_file in sorted(pkg.glob("*.xu")):
                 text = xu_file.read_text(encoding="utf-8")
                 self.assertTrue(
-                    text.startswith(f'@"github.com/xulang-org/packages/{pkg.name}"'),
+                    text.startswith(f'@"github.com/xu-language/packages/{pkg.name}"'),
                     f"{xu_file} missing canonical package header",
                 )
                 n_lines = len(text.splitlines())
@@ -170,22 +170,22 @@ class V121MiddlewareTlsPoolsTests(unittest.TestCase):
 #net
 #os
 #strings
-chroma #"github.com/xulang-org/packages/chroma"
-clickhouse #"github.com/xulang-org/packages/clickhouse"
-consul #"github.com/xulang-org/packages/consul"
-elasticsearch #"github.com/xulang-org/packages/elasticsearch"
-etcd #"github.com/xulang-org/packages/etcd"
-grpc #"github.com/xulang-org/packages/grpc"
-influxdb #"github.com/xulang-org/packages/influxdb"
-meilisearch #"github.com/xulang-org/packages/meilisearch"
-metal_native #"github.com/xulang-org/packages/metal_native"
-milvus #"github.com/xulang-org/packages/milvus"
-mysql #"github.com/xulang-org/packages/mysql"
-nacos #"github.com/xulang-org/packages/nacos"
-neo4j #"github.com/xulang-org/packages/neo4j"
-postgres #"github.com/xulang-org/packages/postgres"
-prometheus #"github.com/xulang-org/packages/prometheus"
-transport #"github.com/xulang-org/packages/transport"
+chroma #"github.com/xu-language/packages/chroma"
+clickhouse #"github.com/xu-language/packages/clickhouse"
+consul #"github.com/xu-language/packages/consul"
+elasticsearch #"github.com/xu-language/packages/elasticsearch"
+etcd #"github.com/xu-language/packages/etcd"
+grpc #"github.com/xu-language/packages/grpc"
+influxdb #"github.com/xu-language/packages/influxdb"
+meilisearch #"github.com/xu-language/packages/meilisearch"
+metal_native #"github.com/xu-language/packages/metal_native"
+milvus #"github.com/xu-language/packages/milvus"
+mysql #"github.com/xu-language/packages/mysql"
+nacos #"github.com/xu-language/packages/nacos"
+neo4j #"github.com/xu-language/packages/neo4j"
+postgres #"github.com/xu-language/packages/postgres"
+prometheus #"github.com/xu-language/packages/prometheus"
+transport #"github.com/xu-language/packages/transport"
 
 fn mtls_middleware_pipe_server(pc net.PipeConn, srv_cert string, srv_key string, ca_pem string, done chan int) {{
     $scfg := tls.new_config("localhost")
@@ -549,17 +549,17 @@ fn main() int {{
                 rf'''@main
 #errors
 #os
-chroma #"github.com/xulang-org/packages/chroma"
-clickhouse #"github.com/xulang-org/packages/clickhouse"
-consul #"github.com/xulang-org/packages/consul"
-elasticsearch #"github.com/xulang-org/packages/elasticsearch"
-etcd #"github.com/xulang-org/packages/etcd"
-influxdb #"github.com/xulang-org/packages/influxdb"
-meilisearch #"github.com/xulang-org/packages/meilisearch"
-milvus #"github.com/xulang-org/packages/milvus"
-nacos #"github.com/xulang-org/packages/nacos"
-neo4j #"github.com/xulang-org/packages/neo4j"
-prometheus #"github.com/xulang-org/packages/prometheus"
+chroma #"github.com/xu-language/packages/chroma"
+clickhouse #"github.com/xu-language/packages/clickhouse"
+consul #"github.com/xu-language/packages/consul"
+elasticsearch #"github.com/xu-language/packages/elasticsearch"
+etcd #"github.com/xu-language/packages/etcd"
+influxdb #"github.com/xu-language/packages/influxdb"
+meilisearch #"github.com/xu-language/packages/meilisearch"
+milvus #"github.com/xu-language/packages/milvus"
+nacos #"github.com/xu-language/packages/nacos"
+neo4j #"github.com/xu-language/packages/neo4j"
+prometheus #"github.com/xu-language/packages/prometheus"
 
 fn run() int {{
     ca_pem := os.read("{ca_crt}") >>>

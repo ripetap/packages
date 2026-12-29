@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/nacos"
+@"github.com/xu-language/packages/nacos"
 
 #compress/gzip
 #compress/lz4
@@ -8,7 +8,7 @@
 #net/url
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub const ENCODING_GZIP = "gzip"
 pub const ENCODING_ZSTD = "zstd"

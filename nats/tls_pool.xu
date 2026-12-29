@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/nats"
+@"github.com/xu-language/packages/nats"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 struct NatsTlsPoolMeta {
     closed bool

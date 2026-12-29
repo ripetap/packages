@@ -8,14 +8,14 @@
 #os
 #strconv
 #strings
-anthropic #"github.com/xulang-org/packages/anthropic"
-cohere #"github.com/xulang-org/packages/cohere"
-gateway #"github.com/xulang-org/packages/gateway"
-gemini #"github.com/xulang-org/packages/gemini"
-llm #"github.com/xulang-org/packages/llm_metal"
-openai #"github.com/xulang-org/packages/openai"
-rag #"github.com/xulang-org/packages/rag"
-transport #"github.com/xulang-org/packages/transport"
+anthropic #"github.com/xu-language/packages/anthropic"
+cohere #"github.com/xu-language/packages/cohere"
+gateway #"github.com/xu-language/packages/gateway"
+gemini #"github.com/xu-language/packages/gemini"
+llm #"github.com/xu-language/packages/llm_metal"
+openai #"github.com/xu-language/packages/openai"
+rag #"github.com/xu-language/packages/rag"
+transport #"github.com/xu-language/packages/transport"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 

@@ -11,7 +11,7 @@
 ## 快速上手
 
 ```xu
-influxdb #github.com/xulang-org/packages/influxdb
+influxdb #github.com/xu-language/packages/influxdb
 
 fn main() {
     $pool := influxdb.open_pool(

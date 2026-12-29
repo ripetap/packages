@@ -48,7 +48,7 @@ class V164AvatarDriveTests(unittest.TestCase):
             self.assertNotIn("json.Doc", txt, f"{xf.name} uses forbidden json.Doc")
             if xf.parent == pkg_dir:
                 self.assertTrue(
-                    txt.startswith('@"github.com/xulang-org/packages/avatar_drive"'),
+                    txt.startswith('@"github.com/xu-language/packages/avatar_drive"'),
                     f"{xf.name} missing canonical package header",
                 )
                 self.assertNotIn("#ffi", txt, f"{xf.name} must remain 100% pure Xu (no #ffi)")
@@ -59,7 +59,7 @@ class V164AvatarDriveTests(unittest.TestCase):
             proj = work / "v164_avatar_drive"
             proj.mkdir(parents=True, exist_ok=True)
             (proj / "xu.xun").write_text(
-                f'module: v164_avatar_drive\nversion: !ver 0.1.0\nxu: !ver 0.20.0\nrequire:\n  "github.com/xulang-org/packages": file:{ROOT}\n',
+                f'module: v164_avatar_drive\nversion: !ver 0.1.0\nxu: !ver 0.20.0\nrequire:\n  "github.com/xu-language/packages": file:{ROOT}\n',
                 encoding="utf-8",
             )
             suite_src = (ROOT / "tests" / "v164_avatar_drive_suite.xu").read_text(encoding="utf-8")

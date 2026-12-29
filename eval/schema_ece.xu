@@ -1,9 +1,9 @@
-@"github.com/xulang-org/packages/eval"
+@"github.com/xu-language/packages/eval"
 
 #encoding/json
 #strconv
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 pub fn evaluate_json_schema_raw(output &string, schema_json &string) RawSchemaResult {
     if output.len > MAX_EVAL_TEXT_BYTES || schema_json.len > MAX_EVAL_TEXT_BYTES {

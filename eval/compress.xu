@@ -1,14 +1,14 @@
-@"github.com/xulang-org/packages/eval"
+@"github.com/xu-language/packages/eval"
 
 #compress/lz4
 #encoding/json
 #errors
 #os
 #strings
-openai #github.com/xulang-org/packages/openai
-anthropic #github.com/xulang-org/packages/anthropic
-gemini #github.com/xulang-org/packages/gemini
-transport #github.com/xulang-org/packages/transport
+openai #github.com/xu-language/packages/openai
+anthropic #github.com/xu-language/packages/anthropic
+gemini #github.com/xu-language/packages/gemini
+transport #github.com/xu-language/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 pub const MAX_EVAL_BATCH_ITEMS = 256

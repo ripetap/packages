@@ -1,11 +1,11 @@
-@"github.com/xulang-org/packages/guardrails"
+@"github.com/xu-language/packages/guardrails"
 
 #compress/lz4
 #errors
-openai #github.com/xulang-org/packages/openai
-anthropic #github.com/xulang-org/packages/anthropic
-gemini #github.com/xulang-org/packages/gemini
-transport #github.com/xulang-org/packages/transport
+openai #github.com/xu-language/packages/openai
+anthropic #github.com/xu-language/packages/anthropic
+gemini #github.com/xu-language/packages/gemini
+transport #github.com/xu-language/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 pub const MAX_GUARD_WORKERS = 32

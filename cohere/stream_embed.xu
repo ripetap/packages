@@ -1,10 +1,10 @@
-@"github.com/xulang-org/packages/cohere"
+@"github.com/xu-language/packages/cohere"
 
 #encoding/json
 #errors
 #strings
 #time
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 fn copy_cohere_tcs(src &[]ToolCall) []ToolCall {
     $out := []ToolCall{}
     for i in 0:src.len {

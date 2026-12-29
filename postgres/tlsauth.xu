@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/postgres"
+@"github.com/xu-language/packages/postgres"
 
 #crypto/md5
 #crypto/pbkdf2
@@ -9,7 +9,7 @@
 #encoding/base64
 #strconv
 #strings
-transport #github.com/xulang-org/packages/transport
+transport #github.com/xu-language/packages/transport
 
 fn md5_password_tls(user string, pass string, salt string) string {
     first := md5.sum(pass + user)

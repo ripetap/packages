@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/nats"
+@"github.com/xu-language/packages/nats"
 
 #compress/gzip
 #compress/lz4
@@ -6,7 +6,7 @@
 #encoding/json
 #errors
 #strings
-transport #"github.com/xulang-org/packages/transport"
+transport #"github.com/xu-language/packages/transport"
 
 pub const MAX_NATS_LINE_BYTES = 65536
 pub const MAX_NATS_PAYLOAD_BYTES = 16777216

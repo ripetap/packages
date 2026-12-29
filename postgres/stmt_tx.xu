@@ -1,4 +1,4 @@
-@"github.com/xulang-org/packages/postgres"
+@"github.com/xu-language/packages/postgres"
 
 #database/sql/driver
 #context
