@@ -153,7 +153,7 @@ class TestV118McpMetalHardening(unittest.TestCase):
                 "mcp_stdio_check",
                 f'''@main
 #os
-mcp #"github.com/xu-language/packages/mcp"
+mcp #"github.com/ripetap/packages/mcp"
 #strings
 
 fn echo_img_tool(args &string) mcp.ToolResult {{
@@ -214,7 +214,7 @@ fn main() int {{
                 "mcp_http_srv",
                 '''@main
 #net/http
-mcp #"github.com/xu-language/packages/mcp"
+mcp #"github.com/ripetap/packages/mcp"
 
 fn ping_tool(args &string) mcp.ToolResult {
     << mcp.text_result("pong")
@@ -333,8 +333,8 @@ fn main() int {
 
             src_text = f'''@main
 #math
-metal #"github.com/xu-language/packages/metal"
-lm #"github.com/xu-language/packages/llm_metal"
+metal #"github.com/ripetap/packages/metal"
+lm #"github.com/ripetap/packages/llm_metal"
 
 fn check_bad_float_fails(dev $&metal.Device, bad_bit int) bool {{
     $a := dev.matrix_f32(4, 4) >>> (_) {{ << false }}
@@ -643,14 +643,14 @@ fn main() int {{
                 "reg_v118",
                 f'''@main
 #strings
-openai #"github.com/xu-language/packages/openai"
-anthropic #"github.com/xu-language/packages/anthropic"
-gemini #"github.com/xu-language/packages/gemini"
-cohere #"github.com/xu-language/packages/cohere"
-gw #"github.com/xu-language/packages/gateway"
-gr #"github.com/xu-language/packages/guardrails"
-ev #"github.com/xu-language/packages/eval"
-sy #"github.com/xu-language/packages/synth"
+openai #"github.com/ripetap/packages/openai"
+anthropic #"github.com/ripetap/packages/anthropic"
+gemini #"github.com/ripetap/packages/gemini"
+cohere #"github.com/ripetap/packages/cohere"
+gw #"github.com/ripetap/packages/gateway"
+gr #"github.com/ripetap/packages/guardrails"
+ev #"github.com/ripetap/packages/eval"
+sy #"github.com/ripetap/packages/synth"
 
 fn on_oai_delta(d openai.StreamDelta) bool {{
     << true

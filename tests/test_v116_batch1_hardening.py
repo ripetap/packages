@@ -33,7 +33,7 @@ def build_xu_no_codesign(work: Path, name: str, source: str) -> Path:
     proj = work / name
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.14.0\nrequire:\n  "github.com/xu-language/packages": file:{ROOT}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.14.0\nrequire:\n  "github.com/ripetap/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -264,13 +264,13 @@ XU_CORE_BATCH1_SOURCE = '''@main
 #errors
 #os
 #strings
-agent #github.com/xu-language/packages/agent
-anthropic #github.com/xu-language/packages/anthropic
-eval #github.com/xu-language/packages/eval
-gemini #github.com/xu-language/packages/gemini
-guardrails #github.com/xu-language/packages/guardrails
-openai #github.com/xu-language/packages/openai
-rag #github.com/xu-language/packages/rag
+agent #github.com/ripetap/packages/agent
+anthropic #github.com/ripetap/packages/anthropic
+eval #github.com/ripetap/packages/eval
+gemini #github.com/ripetap/packages/gemini
+guardrails #github.com/ripetap/packages/guardrails
+openai #github.com/ripetap/packages/openai
+rag #github.com/ripetap/packages/rag
 
 fn calc_double(args &string) string {
     _ := args
@@ -420,7 +420,7 @@ XU_A2A_SERVER_SOURCE = '''@main
 #net/http
 #os
 #strings
-a2a #github.com/xu-language/packages/a2a
+a2a #github.com/ripetap/packages/a2a
 
 fn a2a_echo(tid &string, inp &string) string {
     _ := tid

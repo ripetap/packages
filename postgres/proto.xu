@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/postgres"
+@"github.com/ripetap/packages/postgres"
 
 #net
 #os
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const DEFAULT_PG_WIRE_TIMEOUT_NS = 10000000000
 const MAX_PG_PACKET_BYTES = 16777216

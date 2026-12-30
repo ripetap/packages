@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/metal_native"
+@"github.com/ripetap/packages/metal_native"
 
 #ffi
 // Host-side span helpers backed by #ffi bulk memcpy / direct slice pointers.

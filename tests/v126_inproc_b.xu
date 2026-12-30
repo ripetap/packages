@@ -3,11 +3,11 @@
 #net
 #os
 #strings
-dns #"github.com/xu-language/packages/dns"
-mqtt #"github.com/xu-language/packages/mqtt"
-nats #"github.com/xu-language/packages/nats"
-rabbitmq #"github.com/xu-language/packages/rabbitmq"
-smtp #"github.com/xu-language/packages/smtp"
+dns #"github.com/ripetap/packages/dns"
+mqtt #"github.com/ripetap/packages/mqtt"
+nats #"github.com/ripetap/packages/nats"
+rabbitmq #"github.com/ripetap/packages/rabbitmq"
+smtp #"github.com/ripetap/packages/smtp"
 
 fn read_exact_fd(fd int, need int) string {
     $out := ""

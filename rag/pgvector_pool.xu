@@ -1,12 +1,12 @@
-@"github.com/xu-language/packages/rag"
+@"github.com/ripetap/packages/rag"
 
 #database/sql
 #errors
 #strconv
 #strings
 #time
-postgres #github.com/xu-language/packages/postgres
-transport #github.com/xu-language/packages/transport
+postgres #github.com/ripetap/packages/postgres
+transport #github.com/ripetap/packages/transport
 
 struct PgVectorPoolMeta {
     closed bool

@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/s3"
+@"github.com/ripetap/packages/s3"
 
 #errors
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (p &Pool) list_buckets() []BucketInfo {
     if p.secure {

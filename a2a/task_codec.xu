@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/a2a"
+@"github.com/ripetap/packages/a2a"
 
 #encoding/json
 #net
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn copy_history(src &[]TaskMessage) []TaskMessage {
     $out := []TaskMessage{}

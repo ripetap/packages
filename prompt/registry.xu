@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/prompt"
+@"github.com/ripetap/packages/prompt"
 
 #encoding/json
 #errors
-openai #github.com/xu-language/packages/openai
-transport #github.com/xu-language/packages/transport
+openai #github.com/ripetap/packages/openai
+transport #github.com/ripetap/packages/transport
 
 struct PromptRegistryState {
     templates []PromptTemplate

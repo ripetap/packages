@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/rabbitmq"
+@"github.com/ripetap/packages/rabbitmq"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 struct RabbitTlsPoolMeta {
     closed bool

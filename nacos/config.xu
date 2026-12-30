@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/nacos"
+@"github.com/ripetap/packages/nacos"
 
 #errors
 #strings
 #net/url
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn validate_nacos_ident(s &string, label string) int {
     if s.len == 0 || s.len > transport.MAX_URL_SEGMENT_BYTES {

@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/llm_metal"
+@"github.com/ripetap/packages/llm_metal"
 
 #errors
 mmap #os/mmap
-metal #"github.com/xu-language/packages/metal"
+metal #"github.com/ripetap/packages/metal"
 fn upload_f32_mmap(dev &metal.Device, f32_mats $&[]metal.F32Matrix, mp &mmap.Mapping, start int, rows int, cols int) int {
     n := rows * cols
     $vals := []f32{}

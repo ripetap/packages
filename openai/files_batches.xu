@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/openai"
+@"github.com/ripetap/packages/openai"
 
 #encoding/json
 #errors
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct FileObject {
     pub id string

@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/redis"
+@"github.com/ripetap/packages/redis"
 
 #compress/lz4
 #errors
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 

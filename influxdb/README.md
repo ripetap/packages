@@ -11,7 +11,7 @@
 ## 快速上手
 
 ```xu
-influxdb #github.com/xu-language/packages/influxdb
+influxdb #github.com/ripetap/packages/influxdb
 
 fn main() {
     $pool := influxdb.open_pool(

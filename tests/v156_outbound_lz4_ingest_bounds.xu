@@ -10,15 +10,15 @@
 #net
 #os
 #strings
-chroma #"github.com/xu-language/packages/chroma"
-es #"github.com/xu-language/packages/elasticsearch"
-influx #"github.com/xu-language/packages/influxdb"
-meili #"github.com/xu-language/packages/meilisearch"
-milvus #"github.com/xu-language/packages/milvus"
-otel #"github.com/xu-language/packages/otel"
-qdrant #"github.com/xu-language/packages/qdrant"
-s3 #"github.com/xu-language/packages/s3"
-transport #"github.com/xu-language/packages/transport"
+chroma #"github.com/ripetap/packages/chroma"
+es #"github.com/ripetap/packages/elasticsearch"
+influx #"github.com/ripetap/packages/influxdb"
+meili #"github.com/ripetap/packages/meilisearch"
+milvus #"github.com/ripetap/packages/milvus"
+otel #"github.com/ripetap/packages/otel"
+qdrant #"github.com/ripetap/packages/qdrant"
+s3 #"github.com/ripetap/packages/s3"
+transport #"github.com/ripetap/packages/transport"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 

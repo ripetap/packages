@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/chroma"
+@"github.com/ripetap/packages/chroma"
 
 #errors
 #net
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn (c &Client) effective_timeout_ns() int {
     if c.timeout_ns <= 0 { << transport.DEFAULT_TIMEOUT_NS }

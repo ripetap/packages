@@ -11,7 +11,7 @@ Native client and dual-mode connection pool for HashiCorp Consul service mesh, d
 ## Quick Start
 
 ```xu
-consul #github.com/xu-language/packages/consul
+consul #github.com/ripetap/packages/consul
 
 fn main() {
     $pool := consul.open_pool("http://127.0.0.1:8500", "", 8)

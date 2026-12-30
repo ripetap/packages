@@ -12,7 +12,7 @@
 ## 导入路径
 
 ```xu
-synth #github.com/xu-language/packages/synth
+synth #github.com/ripetap/packages/synth
 ```
 
 - **`v1.60.0` 池化 `Generator` 出站有界 LZ4 请求与 SFT/DPO 数据集原子掉电自愈 LZ4 落盘**：新增 `synth/compress.xu`，提供 `ENCODING_LZ4 = "lz4"`、`compress_dataset_lz4`、`decompress_dataset_lz4_limit`、双独立 inode（`.tmp`/`fsync`/`.bak`）原子有界 LZ4 落盘与掉电自愈恢复接口（`save_sft_jsonl_lz4`、`load_sft_jsonl_lz4_limit`、`load_sft_jsonl_lz4_recoverable_limit`、`save_dpo_jsonl_lz4`、`load_dpo_jsonl_lz4_limit`）、`generate_sft_*_lz4`、`generate_dpo_pair_*_lz4`、`distill_dataset_*_lz4`，以及池化 `Generator` 句柄的 `generate_sft_lz4`、`generate_dpo_pair_lz4`、`distill_dataset_lz4`、`evolve_instruction_lz4` 与 `generate_rlvr_lz4`。

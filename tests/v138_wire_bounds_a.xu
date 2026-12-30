@@ -5,8 +5,8 @@
 #os
 #strings
 #time
-mysql #"github.com/xu-language/packages/mysql"
-postgres #"github.com/xu-language/packages/postgres"
+mysql #"github.com/ripetap/packages/mysql"
+postgres #"github.com/ripetap/packages/postgres"
 
 fn read_exact_srv(fd int, need int) string {
     $out := ""

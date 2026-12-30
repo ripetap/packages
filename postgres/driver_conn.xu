@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/postgres"
+@"github.com/ripetap/packages/postgres"
 
 #database/sql/driver
 #context
@@ -8,7 +8,7 @@
 #time
 #crypto/tls
 #crypto/x509
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 fn take_st(c &PgConn) PgState { << <- c.st }
 fn put_st(c &PgConn, s PgState) { c.st <- s }
 

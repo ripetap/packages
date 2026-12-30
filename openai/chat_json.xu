@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/openai"
+@"github.com/ripetap/packages/openai"
 
 #encoding/json
 #errors
 #strconv
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 fn json_str_or(doc &json.ArenaDoc, obj int, key string, def string) string {
     << transport.arena_str_or(doc, obj, key, def)
 }

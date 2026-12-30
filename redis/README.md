@@ -19,7 +19,7 @@
 ```yaml
 module: my_project
 require:
-  "github.com/xu-language/packages": file:../packages
+  "github.com/ripetap/packages": file:../packages
 ```
 
 在源文件中引入并使用：
@@ -27,7 +27,7 @@ require:
 ```xu
 @main
 
-redis #github.com/xu-language/packages/redis
+redis #github.com/ripetap/packages/redis
 
 fn main() int {
     // 1. 直连或通过 URL 连接

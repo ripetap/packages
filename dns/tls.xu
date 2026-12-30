@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/dns"
+@"github.com/ripetap/packages/dns"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct TlsClient {
     pub conn transport.Conn

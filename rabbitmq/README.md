@@ -12,7 +12,7 @@ AMQP 0-9-1 compliant native protocol driver and dual-mode connection pool for Ra
 ## Quick Start
 
 ```xu
-rabbitmq #github.com/xu-language/packages/rabbitmq
+rabbitmq #github.com/ripetap/packages/rabbitmq
 
 fn main() {
     $client := rabbitmq.open("127.0.0.1", 5672, "guest", "guest", "/") >>> (err) {

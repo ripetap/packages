@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/meilisearch"
+@"github.com/ripetap/packages/meilisearch"
 
 #errors
 #net
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (c &MeiliClient) is_closed() bool {
     << c.tls_pool.is_closed()

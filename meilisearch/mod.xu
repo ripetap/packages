@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/meilisearch"
+@"github.com/ripetap/packages/meilisearch"
 
 pub fn client(endpoint string, api_key string) MeiliClient {
     << new_client(endpoint, api_key)

@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/chroma"
+@"github.com/ripetap/packages/chroma"
 
 #errors
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (p &Pool) create_collection(name string) string {
     _ := transport.validate_url_path_segment(&name, "collection name") >>>

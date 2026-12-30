@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/cuda_native"
+@"github.com/ripetap/packages/cuda_native"
 
 #ffi
 #errors

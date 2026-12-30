@@ -13,7 +13,7 @@
 ```xu
 @main
 
-cohere #github.com/xu-language/packages/cohere
+cohere #github.com/ripetap/packages/cohere
 
 fn main() int {
     $c := cohere.new_client("YOUR_API_KEY")

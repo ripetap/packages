@@ -11,7 +11,7 @@ Xu 语言官方原生 Neo4j 图数据库客户端与双模连接池驱动，基�
 ## 快速使用
 
 ```xu
-neo4j #github.com/xu-language/packages/neo4j
+neo4j #github.com/ripetap/packages/neo4j
 
 fn main() {
     $p := neo4j.open_pool("http://127.0.0.1:7474", "neo4j", "secret123", "neo4j", 5)

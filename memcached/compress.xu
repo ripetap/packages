@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/memcached"
+@"github.com/ripetap/packages/memcached"
 
 #compress/lz4
 #errors
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const FLAG_LZ4 = 16
 pub const ENCODING_LZ4 = "lz4"

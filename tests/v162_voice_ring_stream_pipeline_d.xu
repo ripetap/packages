@@ -5,11 +5,11 @@
 #net
 #os
 #time
-gpu #"github.com/xu-language/packages/gpu"
-metal #"github.com/xu-language/packages/metal"
-transport #"github.com/xu-language/packages/transport"
-tts #"github.com/xu-language/packages/voice_tts"
-ws #"github.com/xu-language/packages/websocket"
+gpu #"github.com/ripetap/packages/gpu"
+metal #"github.com/ripetap/packages/metal"
+transport #"github.com/ripetap/packages/transport"
+tts #"github.com/ripetap/packages/voice_tts"
+ws #"github.com/ripetap/packages/websocket"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 

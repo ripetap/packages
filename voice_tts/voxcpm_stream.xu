@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/voice_tts"
+@"github.com/ripetap/packages/voice_tts"
 
 #errors
 #math
 #time
-metal #"github.com/xu-language/packages/metal"
+metal #"github.com/ripetap/packages/metal"
 
 pub struct VoxCpmStream {
     base_kv MiniCpmKvCache

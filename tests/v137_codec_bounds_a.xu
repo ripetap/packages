@@ -2,11 +2,11 @@
 
 #errors
 #strings
-agent #"github.com/xu-language/packages/agent"
-gateway #"github.com/xu-language/packages/gateway"
-openai #"github.com/xu-language/packages/openai"
-postgres #"github.com/xu-language/packages/postgres"
-prompt #"github.com/xu-language/packages/prompt"
+agent #"github.com/ripetap/packages/agent"
+gateway #"github.com/ripetap/packages/gateway"
+openai #"github.com/ripetap/packages/openai"
+postgres #"github.com/ripetap/packages/postgres"
+prompt #"github.com/ripetap/packages/prompt"
 
 fn expect_pgvec_decode_err(raw string) bool {
     _ := postgres.vector_decode(&raw) >>> (_) { << true }

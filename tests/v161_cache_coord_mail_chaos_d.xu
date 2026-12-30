@@ -4,11 +4,11 @@
 #net
 #os
 #strings
-memcached #"github.com/xu-language/packages/memcached"
-redis #"github.com/xu-language/packages/redis"
-smtp #"github.com/xu-language/packages/smtp"
-transport #"github.com/xu-language/packages/transport"
-zookeeper #"github.com/xu-language/packages/zookeeper"
+memcached #"github.com/ripetap/packages/memcached"
+redis #"github.com/ripetap/packages/redis"
+smtp #"github.com/ripetap/packages/smtp"
+transport #"github.com/ripetap/packages/transport"
+zookeeper #"github.com/ripetap/packages/zookeeper"
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 fn err_has(msg string, needle string) bool { << strings.contains(&msg, needle) }
 fn assert_ok(cond bool, msg string) int {

@@ -13,7 +13,7 @@
 ```xu
 @main
 
-gemini #github.com/xu-language/packages/gemini
+gemini #github.com/ripetap/packages/gemini
 
 fn main() int {
     $c := gemini.new_client("YOUR_API_KEY")

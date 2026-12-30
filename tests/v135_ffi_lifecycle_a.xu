@@ -1,10 +1,10 @@
 @main
 
 #errors
-metal #"github.com/xu-language/packages/metal"
-mn #"github.com/xu-language/packages/metal_native"
-cuda #"github.com/xu-language/packages/cuda_native"
-gpu #"github.com/xu-language/packages/gpu"
+metal #"github.com/ripetap/packages/metal"
+mn #"github.com/ripetap/packages/metal_native"
+cuda #"github.com/ripetap/packages/cuda_native"
+gpu #"github.com/ripetap/packages/gpu"
 
 fn assert_true(cond bool, msg string) int {
     if !cond { >> errors.new("ASSERT FAILED: " + msg) }

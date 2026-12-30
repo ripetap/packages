@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/guardrails"
+@"github.com/ripetap/packages/guardrails"
 
 pub const MAX_GUARDRAIL_TEXT_BYTES = 4194304
 pub const MAX_REDTEAM_CASES = 16384

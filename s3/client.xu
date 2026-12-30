@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/s3"
+@"github.com/ripetap/packages/s3"
 
 #net
 #net/http
@@ -8,7 +8,7 @@
 #time
 #errors
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct Response {
     pub status_code int

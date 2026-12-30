@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/memcached"
+@"github.com/ripetap/packages/memcached"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 struct MemcachedTlsPoolMeta {
     closed bool

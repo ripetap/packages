@@ -325,10 +325,10 @@ XU_BATCH2_GATEWAY_SOURCE = '''@main
 #errors
 #strings
 #time
-anthropic #"github.com/xu-language/packages/anthropic"
-gemini #"github.com/xu-language/packages/gemini"
-gateway #"github.com/xu-language/packages/gateway"
-openai #"github.com/xu-language/packages/openai"
+anthropic #"github.com/ripetap/packages/anthropic"
+gemini #"github.com/ripetap/packages/gemini"
+gateway #"github.com/ripetap/packages/gateway"
+openai #"github.com/ripetap/packages/openai"
 
 fn make_req(prompt string) openai.ChatRequest {
     msgs := [openai.message("system", "You are concise."), openai.message("user", prompt)]

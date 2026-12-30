@@ -15,13 +15,13 @@
 
 ```xun
 require:
-  "github.com/xu-language/packages": file:../../packages
+  "github.com/ripetap/packages": file:../../packages
 ```
 
 ## 快速使用
 
 ```xu
-etcd #github.com/xu-language/packages/etcd
+etcd #github.com/ripetap/packages/etcd
 
 fn main() {
     $p := etcd.open_pool("http://127.0.0.1:2379", 8)

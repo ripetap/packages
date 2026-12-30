@@ -5,12 +5,12 @@
 #net
 #os
 #strings
-openai #"github.com/xu-language/packages/openai"
-anthropic #"github.com/xu-language/packages/anthropic"
-gemini #"github.com/xu-language/packages/gemini"
-cohere #"github.com/xu-language/packages/cohere"
-ws #"github.com/xu-language/packages/websocket"
-graphql #"github.com/xu-language/packages/graphql"
+openai #"github.com/ripetap/packages/openai"
+anthropic #"github.com/ripetap/packages/anthropic"
+gemini #"github.com/ripetap/packages/gemini"
+cohere #"github.com/ripetap/packages/cohere"
+ws #"github.com/ripetap/packages/websocket"
+graphql #"github.com/ripetap/packages/graphql"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 extern "C" fn c_setsockopt(fn_ptr c_ptr, fd c_int, level c_int, optname c_int, optval c_ptr, optlen u32) c_int = dynamic

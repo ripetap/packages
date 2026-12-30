@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/cassandra"
+@"github.com/ripetap/packages/cassandra"
 
 #errors
 #net
 #os
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct Client {
     pub host string

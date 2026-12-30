@@ -4,12 +4,12 @@
 #errors
 #os
 #strings
-agent #"github.com/xu-language/packages/agent"
-gateway #"github.com/xu-language/packages/gateway"
-openai #"github.com/xu-language/packages/openai"
-rag #"github.com/xu-language/packages/rag"
-sqlite #"github.com/xu-language/packages/sqlite"
-sqlite_native #"github.com/xu-language/packages/sqlite_native"
+agent #"github.com/ripetap/packages/agent"
+gateway #"github.com/ripetap/packages/gateway"
+openai #"github.com/ripetap/packages/openai"
+rag #"github.com/ripetap/packages/rag"
+sqlite #"github.com/ripetap/packages/sqlite"
+sqlite_native #"github.com/ripetap/packages/sqlite_native"
 
 fn assert_ok(cond bool, msg string) int {
     if !cond { >> errors.new("v146_b: " + msg) }

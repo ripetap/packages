@@ -12,7 +12,7 @@ Xu 语言原生 SMTP / SMTPS 客户端与双模无锁连接池驱动。
 ## 快速使用
 
 ```xu
-smtp #github.com/xu-language/packages/smtp
+smtp #github.com/ripetap/packages/smtp
 
 $p := smtp.pool("smtp://127.0.0.1:1025", 5)
 

@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/gemini"
+@"github.com/ripetap/packages/gemini"
 
 #errors
 #net/http
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 struct GeminiLocalHook {
     mode int

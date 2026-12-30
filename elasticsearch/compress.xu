@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/elasticsearch"
+@"github.com/ripetap/packages/elasticsearch"
 
 #compress/gzip
 #compress/lz4
@@ -7,7 +7,7 @@
 #errors
 #net
 #strings
-transport #"github.com/xu-language/packages/transport"
+transport #"github.com/ripetap/packages/transport"
 
 pub const ENCODING_GZIP = "gzip"
 pub const ENCODING_ZSTD = "zstd"

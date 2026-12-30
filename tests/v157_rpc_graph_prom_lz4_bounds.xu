@@ -8,14 +8,14 @@
 #net
 #os
 #strings
-a2a #"github.com/xu-language/packages/a2a"
-gateway #"github.com/xu-language/packages/gateway"
-graphql #"github.com/xu-language/packages/graphql"
-grpc #"github.com/xu-language/packages/grpc"
-mcp #"github.com/xu-language/packages/mcp"
-neo4j #"github.com/xu-language/packages/neo4j"
-prom #"github.com/xu-language/packages/prometheus"
-transport #"github.com/xu-language/packages/transport"
+a2a #"github.com/ripetap/packages/a2a"
+gateway #"github.com/ripetap/packages/gateway"
+graphql #"github.com/ripetap/packages/graphql"
+grpc #"github.com/ripetap/packages/grpc"
+mcp #"github.com/ripetap/packages/mcp"
+neo4j #"github.com/ripetap/packages/neo4j"
+prom #"github.com/ripetap/packages/prometheus"
+transport #"github.com/ripetap/packages/transport"
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 fn err_has(msg string, needle string) bool { << strings.contains(&msg, needle) }
 fn make_pair() []int {

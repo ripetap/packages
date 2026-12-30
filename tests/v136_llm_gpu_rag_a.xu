@@ -2,8 +2,8 @@
 #errors
 #math
 #strings
-gpu #"github.com/xu-language/packages/gpu"
-metal #"github.com/xu-language/packages/metal"
+gpu #"github.com/ripetap/packages/gpu"
+metal #"github.com/ripetap/packages/metal"
 
 fn expect_f32_write_err(m $&gpu.F32Matrix, vals &[]f32, sub string) bool {
     _ := m.write_f32(vals) >>> (err) {

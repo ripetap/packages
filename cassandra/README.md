@@ -11,7 +11,7 @@ Xu 语言官方原生 Apache Cassandra 与 ScyllaDB 宽列分布式数据库驱�
 ## 快速使用
 
 ```xu
-cassandra #github.com/xu-language/packages/cassandra
+cassandra #github.com/ripetap/packages/cassandra
 
 fn main() {
     $p := cassandra.open_pool("127.0.0.1:9042", "", 5)

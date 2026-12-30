@@ -2,11 +2,11 @@
 
 #errors
 #math
-gpu #"github.com/xu-language/packages/gpu"
-cuda #"github.com/xu-language/packages/cuda_native"
-vk #"github.com/xu-language/packages/vulkan_native"
-llm_metal #"github.com/xu-language/packages/llm_metal"
-metal #"github.com/xu-language/packages/metal"
+gpu #"github.com/ripetap/packages/gpu"
+cuda #"github.com/ripetap/packages/cuda_native"
+vk #"github.com/ripetap/packages/vulkan_native"
+llm_metal #"github.com/ripetap/packages/llm_metal"
+metal #"github.com/ripetap/packages/metal"
 
 fn assert_ok(cond bool, msg string) int {
     if !cond { >> errors.new("v145_b: " + msg) }

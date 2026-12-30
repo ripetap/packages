@@ -1,13 +1,13 @@
-@"github.com/xu-language/packages/rag"
+@"github.com/ripetap/packages/rag"
 
 #encoding/json
 #errors
 #os
 #strings
-cohere #github.com/xu-language/packages/cohere
-openai #github.com/xu-language/packages/openai
-postgres #github.com/xu-language/packages/postgres
-transport #github.com/xu-language/packages/transport
+cohere #github.com/ripetap/packages/cohere
+openai #github.com/ripetap/packages/openai
+postgres #github.com/ripetap/packages/postgres
+transport #github.com/ripetap/packages/transport
 
 pub struct PgVectorStore {
     pub table string

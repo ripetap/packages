@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/prompt"
+@"github.com/ripetap/packages/prompt"
 
 #encoding/json
 #errors
 #strings
 #tensor
-openai #github.com/xu-language/packages/openai
+openai #github.com/ripetap/packages/openai
 
 pub const MAX_FEW_SHOT_DIM = 65536
 

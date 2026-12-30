@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/websocket"
+@"github.com/ripetap/packages/websocket"
 
 #net
 #os
@@ -7,7 +7,7 @@
 #time
 #crypto/rand
 #encoding/base64
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct WsClient {
     pub host string

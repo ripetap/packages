@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/sqlite"
+@"github.com/ripetap/packages/sqlite"
 
 #compress/lz4
 #database/sql
@@ -6,7 +6,7 @@
 #encoding/hex
 #errors
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 pub const MAX_SQLITE_LZ4_BYTES = 16777216

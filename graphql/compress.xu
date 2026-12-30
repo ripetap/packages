@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/graphql"
+@"github.com/ripetap/packages/graphql"
 
 #compress/gzip
 #compress/lz4
@@ -6,7 +6,7 @@
 #errors
 #net/http
 #strings
-transport #"github.com/xu-language/packages/transport"
+transport #"github.com/ripetap/packages/transport"
 
 pub const ENCODING_GZIP = "gzip"
 pub const ENCODING_ZSTD = "zstd"

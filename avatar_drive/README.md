@@ -1,6 +1,6 @@
 # avatar_drive
 
-Pure-Xu real-time parametric digital human driving package for `github.com/xu-language/packages` (zero C/FFI/`dlopen`, zero external model weights, 100% `json.ArenaDoc`).
+Pure-Xu real-time parametric digital human driving package for `github.com/ripetap/packages` (zero C/FFI/`dlopen`, zero external model weights, 100% `json.ArenaDoc`).
 
 Inspired by the spatial decoupling and internal-anatomy design principles of modern parametric head models and built directly on the Khronos OpenXR `XR_ANDROID_face_tracking` (68 facial & tongue parameters) interface, `avatar_drive` emits wire-compatible `nexus.xuhead_params` v1 JSON frames consumed natively by Nexus Engine's `XuHead` (`xuhead.studio`) subsystem.
 

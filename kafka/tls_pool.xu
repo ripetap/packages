@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/kafka"
+@"github.com/ripetap/packages/kafka"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 struct KafkaTlsPoolMeta {
     closed bool

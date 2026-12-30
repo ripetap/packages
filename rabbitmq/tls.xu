@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/rabbitmq"
+@"github.com/ripetap/packages/rabbitmq"
 
 #crypto/tls
 #errors
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct TlsClient {
     pub conn transport.Conn

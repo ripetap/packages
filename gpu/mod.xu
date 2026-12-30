@@ -1,13 +1,13 @@
-@"github.com/xu-language/packages/gpu"
+@"github.com/ripetap/packages/gpu"
 
 // Cross-platform unified GPU compute facade over Metal (macOS), CUDA (NVIDIA Linux/Windows),
 // Vulkan (cross-platform SPIR-V compute), and pure-Xu CPU reference fallback.
 
 #errors
 #ffi
-metal #"github.com/xu-language/packages/metal"
-cuda #"github.com/xu-language/packages/cuda_native"
-vulkan #"github.com/xu-language/packages/vulkan_native"
+metal #"github.com/ripetap/packages/metal"
+cuda #"github.com/ripetap/packages/cuda_native"
+vulkan #"github.com/ripetap/packages/vulkan_native"
 
 pub const BACKEND_METAL = 1
 pub const BACKEND_CUDA = 2

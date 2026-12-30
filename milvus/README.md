@@ -12,7 +12,7 @@ Xu 语言原生 Milvus 向量数据库客户端与双模连接池驱动，兼容
 ## 快速使用
 
 ```xu
-milvus #github.com/xu-language/packages/milvus
+milvus #github.com/ripetap/packages/milvus
 
 $p := milvus.open_pool_auth("http://127.0.0.1:19530", "root:Milvus", 8)
 p.set_idle_ttl_ns(30000000000)

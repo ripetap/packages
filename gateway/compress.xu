@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/gateway"
+@"github.com/ripetap/packages/gateway"
 
 #compress/gzip
 #compress/lz4
 #compress/zstd
 #errors
 #strings
-transport #"github.com/xu-language/packages/transport"
+transport #"github.com/ripetap/packages/transport"
 
 pub const ENCODING_GZIP = "gzip"
 pub const ENCODING_ZSTD = "zstd"

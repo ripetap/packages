@@ -11,7 +11,7 @@ Native Prometheus metrics collection, formatting, registry, and Pushgateway clie
 ## Quick Start
 
 ```xu
-prometheus #github.com/xu-language/packages/prometheus
+prometheus #github.com/ripetap/packages/prometheus
 
 fn main() {
     $reg := prometheus.new_registry()

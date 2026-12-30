@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/agent"
+@"github.com/ripetap/packages/agent"
 
 #encoding/json
 yaml #encoding/yaml

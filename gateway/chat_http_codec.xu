@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/gateway"
+@"github.com/ripetap/packages/gateway"
 
 #encoding/json
 #errors
 #math
 #time
-openai #"github.com/xu-language/packages/openai"
-transport #"github.com/xu-language/packages/transport"
+openai #"github.com/ripetap/packages/openai"
+transport #"github.com/ripetap/packages/transport"
 
 fn is_finite_gw_f64(v f64) bool {
     << !math.is_nan(v) && !math.is_inf(v)

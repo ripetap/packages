@@ -189,7 +189,7 @@ class V139MetalAudioOpsTests(unittest.TestCase):
         src = (
             "@main\n\n"
             "#math\n"
-            'metal #"github.com/xu-language/packages/metal"\n\n'
+            'metal #"github.com/ripetap/packages/metal"\n\n'
             'fn dump_f32(tag string, m &metal.F32Matrix) {\n'
             '    bs := m.bits() >>> (e) {\n'
             '        eprintln(e.msg())\n'

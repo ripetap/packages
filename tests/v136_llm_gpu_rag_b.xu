@@ -1,7 +1,7 @@
 @main
 #errors
-llm_metal #"github.com/xu-language/packages/llm_metal"
-metal #"github.com/xu-language/packages/metal"
+llm_metal #"github.com/ripetap/packages/llm_metal"
+metal #"github.com/ripetap/packages/metal"
 
 fn expect_load_err(path string) bool {
     _ := llm_metal.load_model_mmap(path + "", 16) >>> (_) { << true }

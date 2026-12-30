@@ -42,7 +42,7 @@ def test_invalid_release_never_writes_partial_manifest(tmp_path):
 
 def test_root_module_owns_internal_packages_without_child_manifests(tmp_path):
     subprocess.run(["git", "init", str(tmp_path)], check=True, capture_output=True)
-    (tmp_path / "xu.xun").write_text('module: "github.com/xu-language/packages"\nversion: !ver 0.1.0\nxu: !ver 0.8.2\n')
+    (tmp_path / "xu.xun").write_text('module: "github.com/ripetap/packages"\nversion: !ver 0.1.0\nxu: !ver 0.8.2\n')
     (tmp_path / "mysql").mkdir()
     source = tmp_path / "mysql/mod.xu"
     source.write_text("original")
@@ -57,13 +57,13 @@ def test_root_module_owns_internal_packages_without_child_manifests(tmp_path):
 
 def test_official_package_identity_and_single_module_root():
     root = SCRIPT.parents[1]
-    assert (root / "xu.xun").read_text().startswith('module: "github.com/xu-language/packages"\n')
+    assert (root / "xu.xun").read_text().startswith('module: "github.com/ripetap/packages"\n')
     assert not list(root.glob('*/xu.xun'))
     packages = [p for p in root.iterdir() if (p / 'mod.xu').is_file()]
     assert len(packages) == 56
     for package in packages:
         for source in package.glob('*.xu'):
-            assert source.read_text().startswith('@"github.com/xu-language/packages/'+package.name+'"')
+            assert source.read_text().startswith('@"github.com/ripetap/packages/'+package.name+'"')
 
 def test_selected_sdk_preserves_prerelease_identity():
     value = versions.version('xu: !ver 0.11.3-dev.10\n', 'xu')

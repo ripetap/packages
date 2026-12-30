@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/mysql"
+@"github.com/ripetap/packages/mysql"
 
 #crypto/tls
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn finish_caching_sha2_tls(tc $&transport.Conn, cfg &Config, p Packet) string {
     if p.payload.len >= 2 && (p.payload[1] & 255) == 3 {

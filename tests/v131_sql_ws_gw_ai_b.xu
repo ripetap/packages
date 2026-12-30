@@ -8,15 +8,15 @@
 #strconv
 #strings
 #time
-a2a #"github.com/xu-language/packages/a2a"
-anthropic #"github.com/xu-language/packages/anthropic"
-cohere #"github.com/xu-language/packages/cohere"
-gemini #"github.com/xu-language/packages/gemini"
-mcp #"github.com/xu-language/packages/mcp"
-openai #"github.com/xu-language/packages/openai"
-otel #"github.com/xu-language/packages/otel"
-transport #"github.com/xu-language/packages/transport"
-websocket #"github.com/xu-language/packages/websocket"
+a2a #"github.com/ripetap/packages/a2a"
+anthropic #"github.com/ripetap/packages/anthropic"
+cohere #"github.com/ripetap/packages/cohere"
+gemini #"github.com/ripetap/packages/gemini"
+mcp #"github.com/ripetap/packages/mcp"
+openai #"github.com/ripetap/packages/openai"
+otel #"github.com/ripetap/packages/otel"
+transport #"github.com/ripetap/packages/transport"
+websocket #"github.com/ripetap/packages/websocket"
 
 fn make_mtls_server_cfg(sc_txt string, sk_txt string, ca_txt string) tls.Config {
     $scfg := tls.new_config("localhost")

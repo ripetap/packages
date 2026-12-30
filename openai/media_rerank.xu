@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/openai"
+@"github.com/ripetap/packages/openai"
 
 #encoding/json
 #errors
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn json_f64_or(doc &json.ArenaDoc, obj int, key string, def f64) f64 {
     << transport.arena_f64_or(doc, obj, key, def)

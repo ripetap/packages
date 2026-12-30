@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/voice_tts"
+@"github.com/ripetap/packages/voice_tts"
 
 #math
-metal #"github.com/xu-language/packages/metal"
+metal #"github.com/ripetap/packages/metal"
 
 fn transpose_f32_vals(src &[]f32, rows int, cols int) []f32 {
     $out := []f32{}

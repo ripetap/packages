@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/mcp"
+@"github.com/ripetap/packages/mcp"
 
 #encoding/json
 #errors
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn normalize_mcp_args_json(raw &string) string {
     trimmed := strings.trim_space(raw)

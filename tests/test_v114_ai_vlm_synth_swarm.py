@@ -32,7 +32,7 @@ def build_xu(work: Path, name: str, source: str) -> Path:
         "version: !ver 0.1.0\n"
         "xu: !ver 0.12.6\n"
         "require:\n"
-        f'  "github.com/xu-language/packages": file:{ROOT}\n'
+        f'  "github.com/ripetap/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -170,7 +170,7 @@ class TestV114Ecosystem(unittest.TestCase):
             a2a_srv_src = r'''@main
 
 #net/http
-a2a #"github.com/xu-language/packages/a2a"
+a2a #"github.com/ripetap/packages/a2a"
 
 fn handle_a2a_task(tid &string, text &string) string {
     << "worker[" + (*tid) + "]:" + (*text)
@@ -215,13 +215,13 @@ fn main() int {
 #math
 #os
 #strings
-openai #"github.com/xu-language/packages/openai"
-a2a #"github.com/xu-language/packages/a2a"
-agent #"github.com/xu-language/packages/agent"
-synth #"github.com/xu-language/packages/synth"
-gateway #"github.com/xu-language/packages/gateway"
-rag #"github.com/xu-language/packages/rag"
-eval #"github.com/xu-language/packages/eval"
+openai #"github.com/ripetap/packages/openai"
+a2a #"github.com/ripetap/packages/a2a"
+agent #"github.com/ripetap/packages/agent"
+synth #"github.com/ripetap/packages/synth"
+gateway #"github.com/ripetap/packages/gateway"
+rag #"github.com/ripetap/packages/rag"
+eval #"github.com/ripetap/packages/eval"
 
 fn url_join(base &string, suffix string) string {
     << (*base) + suffix

@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/oauth2"
+@"github.com/ripetap/packages/oauth2"
 
 stdoauth #net/oauth2
 #net/url

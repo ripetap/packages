@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/consul"
+@"github.com/ripetap/packages/consul"
 
 #errors
 #net
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (c &Client) is_closed() bool {
     << c.tls_pool.is_closed()

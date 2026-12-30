@@ -13,7 +13,7 @@
 ```xu
 @main
 
-cuda #github.com/xu-language/packages/cuda_native
+cuda #github.com/ripetap/packages/cuda_native
 
 fn main() int {
     println("CUDA available: " + str(cuda.available()) + ", live=" + str(cuda.live_handles()))

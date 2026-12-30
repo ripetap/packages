@@ -4,9 +4,9 @@
 #math
 #strings
 #time
-cron #"github.com/xu-language/packages/cron"
-otel #"github.com/xu-language/packages/otel"
-synth #"github.com/xu-language/packages/synth"
+cron #"github.com/ripetap/packages/cron"
+otel #"github.com/ripetap/packages/otel"
+synth #"github.com/ripetap/packages/synth"
 
 fn make_repeated(piece string, count int) string {
     $out := ""

@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/zookeeper"
+@"github.com/ripetap/packages/zookeeper"
 
 #net
 #errors
 #os
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct Client {
     pub host string

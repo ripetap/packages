@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/smtp"
+@"github.com/ripetap/packages/smtp"
 
 #net
 #strings
 #encoding/base64
 #errors
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct Message {
     pub from string

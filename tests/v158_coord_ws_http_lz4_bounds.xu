@@ -8,17 +8,17 @@
 #net
 #os
 #strings
-anthropic #"github.com/xu-language/packages/anthropic"
-cohere #"github.com/xu-language/packages/cohere"
-consul #"github.com/xu-language/packages/consul"
-etcd #"github.com/xu-language/packages/etcd"
-gateway #"github.com/xu-language/packages/gateway"
-gemini #"github.com/xu-language/packages/gemini"
-nacos #"github.com/xu-language/packages/nacos"
-oauth2 #"github.com/xu-language/packages/oauth2"
-openai #"github.com/xu-language/packages/openai"
-transport #"github.com/xu-language/packages/transport"
-ws #"github.com/xu-language/packages/websocket"
+anthropic #"github.com/ripetap/packages/anthropic"
+cohere #"github.com/ripetap/packages/cohere"
+consul #"github.com/ripetap/packages/consul"
+etcd #"github.com/ripetap/packages/etcd"
+gateway #"github.com/ripetap/packages/gateway"
+gemini #"github.com/ripetap/packages/gemini"
+nacos #"github.com/ripetap/packages/nacos"
+oauth2 #"github.com/ripetap/packages/oauth2"
+openai #"github.com/ripetap/packages/openai"
+transport #"github.com/ripetap/packages/transport"
+ws #"github.com/ripetap/packages/websocket"
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 fn err_has(msg string, needle string) bool { << strings.contains(&msg, needle) }
 fn make_pair() []int {

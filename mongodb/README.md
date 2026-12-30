@@ -15,13 +15,13 @@
 
 ```xun
 require:
-  "github.com/xu-language/packages": file:../../packages
+  "github.com/ripetap/packages": file:../../packages
 ```
 
 ## 快速使用
 
 ```xu
-mongodb #github.com/xu-language/packages/mongodb
+mongodb #github.com/ripetap/packages/mongodb
 
 fn main() {
     $client := mongodb.open("127.0.0.1:27017") >>> (err) { println(err.msg())

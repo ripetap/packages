@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/elasticsearch"
+@"github.com/ripetap/packages/elasticsearch"
 
 #errors
 #net
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (c &Client) is_closed() bool {
     << c.tls_pool.is_closed()

@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/meilisearch"
+@"github.com/ripetap/packages/meilisearch"
 
 #errors
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn clone_str_vec(items &[]string) []string {
     $out := []string{}

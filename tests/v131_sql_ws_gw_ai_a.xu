@@ -8,15 +8,15 @@
 #os
 #strings
 #time
-anthropic #"github.com/xu-language/packages/anthropic"
-gateway #"github.com/xu-language/packages/gateway"
-gemini #"github.com/xu-language/packages/gemini"
-mysql #"github.com/xu-language/packages/mysql"
-openai #"github.com/xu-language/packages/openai"
-postgres #"github.com/xu-language/packages/postgres"
-redis #"github.com/xu-language/packages/redis"
-transport #"github.com/xu-language/packages/transport"
-websocket #"github.com/xu-language/packages/websocket"
+anthropic #"github.com/ripetap/packages/anthropic"
+gateway #"github.com/ripetap/packages/gateway"
+gemini #"github.com/ripetap/packages/gemini"
+mysql #"github.com/ripetap/packages/mysql"
+openai #"github.com/ripetap/packages/openai"
+postgres #"github.com/ripetap/packages/postgres"
+redis #"github.com/ripetap/packages/redis"
+transport #"github.com/ripetap/packages/transport"
+websocket #"github.com/ripetap/packages/websocket"
 
 fn make_mtls_server_cfg(sc_txt string, sk_txt string, ca_txt string) tls.Config {
     $scfg := tls.new_config("localhost")

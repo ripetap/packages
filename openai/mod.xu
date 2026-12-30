@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/openai"
+@"github.com/ripetap/packages/openai"
 
 #encoding/json
 #errors
@@ -6,7 +6,7 @@
 #strings
 #time
 #crypto/tls
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 pub const DEFAULT_TIMEOUT_NS = 60000000000
 pub const MAX_STREAM_TOOL_CALLS = 1024
 pub const MAX_REQUEST_BODY_BYTES = 16777216

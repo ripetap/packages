@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/voice_tts"
+@"github.com/ripetap/packages/voice_tts"
 
 #encoding/json
 #errors
 #math
 #strconv
-metal #"github.com/xu-language/packages/metal"
+metal #"github.com/ripetap/packages/metal"
 
 pub struct VoxCpmPromptCache {
     pub prompt_text string

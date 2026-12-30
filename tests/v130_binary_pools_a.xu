@@ -4,18 +4,18 @@
 #os
 #strings
 #time
-cassandra #"github.com/xu-language/packages/cassandra"
-dns #"github.com/xu-language/packages/dns"
-grpc #"github.com/xu-language/packages/grpc"
-kafka #"github.com/xu-language/packages/kafka"
-memcached #"github.com/xu-language/packages/memcached"
-mongodb #"github.com/xu-language/packages/mongodb"
-mqtt #"github.com/xu-language/packages/mqtt"
-nats #"github.com/xu-language/packages/nats"
-rabbitmq #"github.com/xu-language/packages/rabbitmq"
-redis #"github.com/xu-language/packages/redis"
-smtp #"github.com/xu-language/packages/smtp"
-zookeeper #"github.com/xu-language/packages/zookeeper"
+cassandra #"github.com/ripetap/packages/cassandra"
+dns #"github.com/ripetap/packages/dns"
+grpc #"github.com/ripetap/packages/grpc"
+kafka #"github.com/ripetap/packages/kafka"
+memcached #"github.com/ripetap/packages/memcached"
+mongodb #"github.com/ripetap/packages/mongodb"
+mqtt #"github.com/ripetap/packages/mqtt"
+nats #"github.com/ripetap/packages/nats"
+rabbitmq #"github.com/ripetap/packages/rabbitmq"
+redis #"github.com/ripetap/packages/redis"
+smtp #"github.com/ripetap/packages/smtp"
+zookeeper #"github.com/ripetap/packages/zookeeper"
 
 struct OsFdPair {
     r os.File

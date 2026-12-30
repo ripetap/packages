@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/clickhouse"
+@"github.com/ripetap/packages/clickhouse"
 
 #net
 #net/http
@@ -8,7 +8,7 @@
 #os
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const MAX_QUERY_BODY_BYTES = 67108864
 

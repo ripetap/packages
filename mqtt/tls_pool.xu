@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/mqtt"
+@"github.com/ripetap/packages/mqtt"
 
 #crypto/tls
 #errors
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 struct MqttTlsPoolMeta {
     closed bool

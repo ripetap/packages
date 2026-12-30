@@ -13,7 +13,7 @@
 ```xu
 @main
 
-llm #github.com/xu-language/packages/llm_metal
+llm #github.com/ripetap/packages/llm_metal
 
 fn main() int {
     cfg := llm.default_sample_config()

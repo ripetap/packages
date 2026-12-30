@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/a2a"
+@"github.com/ripetap/packages/a2a"
 
 #encoding/json
 #errors
 #net/http
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 #crypto/tls
 
 pub fn new_client(base_url string) Client {

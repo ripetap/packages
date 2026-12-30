@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/gemini"
+@"github.com/ripetap/packages/gemini"
 
 #encoding/json
 #errors
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (c &Client) embed(model string, text string) []f64 {
     mname := validate_gemini_model_segment(&model) >>>

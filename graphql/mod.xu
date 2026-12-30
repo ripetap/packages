@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/graphql"
+@"github.com/ripetap/packages/graphql"
 
 #crypto/tls
 #crypto/x509
@@ -7,7 +7,7 @@
 #net/http
 #net/url
 #strings
-transport #"github.com/xu-language/packages/transport"
+transport #"github.com/ripetap/packages/transport"
 
 pub struct Location {
     pub line int

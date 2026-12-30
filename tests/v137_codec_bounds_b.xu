@@ -8,12 +8,12 @@
 #net
 #strings
 #time
-cassandra #"github.com/xu-language/packages/cassandra"
-dns #"github.com/xu-language/packages/dns"
-grpc #"github.com/xu-language/packages/grpc"
-kafka #"github.com/xu-language/packages/kafka"
-transport #"github.com/xu-language/packages/transport"
-zookeeper #"github.com/xu-language/packages/zookeeper"
+cassandra #"github.com/ripetap/packages/cassandra"
+dns #"github.com/ripetap/packages/dns"
+grpc #"github.com/ripetap/packages/grpc"
+kafka #"github.com/ripetap/packages/kafka"
+transport #"github.com/ripetap/packages/transport"
+zookeeper #"github.com/ripetap/packages/zookeeper"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 extern "C" fn c_fcntl_int(fn_ptr c_ptr, fd c_int, cmd c_int, arg c_int) c_int = dynamic

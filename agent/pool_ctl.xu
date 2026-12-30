@@ -1,6 +1,6 @@
-@"github.com/xu-language/packages/agent"
+@"github.com/ripetap/packages/agent"
 
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 // ---------- Agent (OpenAI Chat / Local In-Memory) ----------
 

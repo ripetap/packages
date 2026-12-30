@@ -1,12 +1,12 @@
-@"github.com/xu-language/packages/voice_tts"
+@"github.com/ripetap/packages/voice_tts"
 
 #encoding/json
 #errors
 #math
 mmap #os/mmap
 #strconv
-metal #"github.com/xu-language/packages/metal"
-llm #"github.com/xu-language/packages/llm_metal"
+metal #"github.com/ripetap/packages/metal"
+llm #"github.com/ripetap/packages/llm_metal"
 
 pub const MAX_CONFIG_FILE_BYTES = 16777216
 

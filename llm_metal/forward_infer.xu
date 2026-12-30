@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/llm_metal"
+@"github.com/ripetap/packages/llm_metal"
 
 #errors
 #math
-metal #"github.com/xu-language/packages/metal"
+metal #"github.com/ripetap/packages/metal"
 
 pub const MAX_GENERATE_TOKENS = 65536
 

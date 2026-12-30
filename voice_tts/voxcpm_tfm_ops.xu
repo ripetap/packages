@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/voice_tts"
+@"github.com/ripetap/packages/voice_tts"
 
 #errors
 #math
-metal #"github.com/xu-language/packages/metal"
+metal #"github.com/ripetap/packages/metal"
 
 fn (s &MiniCpmStack) encode_qkv_mlp_tail(b $&metal.Batch, l &MiniCpmLayer, sc $&MiniCpmScratch) int {
     _ := b.f32_to_f16($&sc.q_f16, &sc.attn_out) >>>

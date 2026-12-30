@@ -43,7 +43,7 @@ class V126PlainPoolsLifecycleSub600Tests(unittest.TestCase):
             for xu_file in sorted(pkg.glob("*.xu")):
                 text = xu_file.read_text(encoding="utf-8")
                 self.assertTrue(
-                    text.startswith(f'@"github.com/xu-language/packages/{pkg.name}"'),
+                    text.startswith(f'@"github.com/ripetap/packages/{pkg.name}"'),
                     f"{xu_file} missing canonical package header",
                 )
                 n_lines = len(text.splitlines())
@@ -77,7 +77,7 @@ class V126PlainPoolsLifecycleSub600Tests(unittest.TestCase):
         work = Path(tempfile.mkdtemp(prefix="xu_v126_all54_"))
         try:
             imports = "\n".join(
-                f'p{i} #"github.com/xu-language/packages/{p.name}"'
+                f'p{i} #"github.com/ripetap/packages/{p.name}"'
                 for i, p in enumerate(packages)
             )
             _build_xu(work, "v126_all54_check", f"@main\n{imports}\n\nfn main() int {{\n    << 0\n}}\n")

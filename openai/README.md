@@ -13,7 +13,7 @@
 ```xu
 @main
 
-openai #github.com/xu-language/packages/openai
+openai #github.com/ripetap/packages/openai
 
 fn main() int {
     $c := openai.new_client("https://api.openai.com/v1", "YOUR_API_KEY")

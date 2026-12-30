@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/llm_metal"
+@"github.com/ripetap/packages/llm_metal"
 
 #errors
 mmap #os/mmap
 #strconv
-metal #"github.com/xu-language/packages/metal"
+metal #"github.com/ripetap/packages/metal"
 #encoding/json
 
 fn doc_child_idx(doc &json.ArenaDoc, obj int, key string) int {

@@ -1,9 +1,9 @@
 @main
 
 #errors
-vk #"github.com/xu-language/packages/vulkan_native"
-sqn #"github.com/xu-language/packages/sqlite_native"
-sqlite #"github.com/xu-language/packages/sqlite"
+vk #"github.com/ripetap/packages/vulkan_native"
+sqn #"github.com/ripetap/packages/sqlite_native"
+sqlite #"github.com/ripetap/packages/sqlite"
 sql #database/sql
 
 const SQ_OK = 0

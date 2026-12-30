@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/meilisearch"
+@"github.com/ripetap/packages/meilisearch"
 
 #errors
 #encoding/json
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn validate_meili_docs_json(raw &string) string {
     trimmed := strings.trim_space(raw)

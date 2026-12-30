@@ -12,7 +12,7 @@ Xu 语言官方原生 Alibaba Nacos 驱动，提供微服务动态服务注册�
 ## 快速使用
 
 ```xu
-nacos #github.com/xu-language/packages/nacos
+nacos #github.com/ripetap/packages/nacos
 
 fn main() {
     $p := nacos.open_pool("http://127.0.0.1:8848", "public", 5)

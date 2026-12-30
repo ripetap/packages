@@ -42,7 +42,7 @@ class TestPhase8AIAlignment(unittest.TestCase):
                 "oai_err_check",
                 f'''@main
 #strings
-openai #"github.com/xu-language/packages/openai"
+openai #"github.com/ripetap/packages/openai"
 
 fn main() int {{
     bad := openai.new_client("http://127.0.0.1:{port}", "wrong")
@@ -145,7 +145,7 @@ fn main() int {{
                 "a2a_p8_check",
                 f'''@main
 #strings
-a2a #"github.com/xu-language/packages/a2a"
+a2a #"github.com/ripetap/packages/a2a"
 
 fn echo_worker(tid &string, inp &string) string {{
     << "out:" + *inp
@@ -213,7 +213,7 @@ fn main() int {{
                 "prompt_p8_check",
                 r'''@main
 #strings
-prompt #"github.com/xu-language/packages/prompt"
+prompt #"github.com/ripetap/packages/prompt"
 
 fn run() int {
     tpl := "Hello {{name|World}}!{{#if show_role}} Role={{role}}.{{#if admin}} [ADMIN]{{/if}}{{/if}}"

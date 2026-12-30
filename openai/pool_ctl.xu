@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/openai"
+@"github.com/ripetap/packages/openai"
 
 #errors
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn new_deepseek_client(api_key string) Client { << new_client("https://api.deepseek.com", api_key) }
 pub fn new_openrouter_client(api_key string) Client { << new_client("https://openrouter.ai/api/v1", api_key) }

@@ -10,10 +10,10 @@ jwt #crypto/jwt
 #os
 #strings
 #time
-oauth2 #"github.com/xu-language/packages/oauth2"
-otel #"github.com/xu-language/packages/otel"
-prometheus #"github.com/xu-language/packages/prometheus"
-transport #"github.com/xu-language/packages/transport"
+oauth2 #"github.com/ripetap/packages/oauth2"
+otel #"github.com/ripetap/packages/otel"
+prometheus #"github.com/ripetap/packages/prometheus"
+transport #"github.com/ripetap/packages/transport"
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 extern "C" fn c_setsockopt(fn_ptr c_ptr, fd c_int, level c_int, optname c_int, optval c_ptr, optlen u32) c_int = dynamic
 fn make_pair_buf(buf_bytes int) []int {

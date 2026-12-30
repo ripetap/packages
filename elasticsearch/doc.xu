@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/elasticsearch"
+@"github.com/ripetap/packages/elasticsearch"
 
 #errors
 #encoding/json
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct BulkResult {
     pub errors bool

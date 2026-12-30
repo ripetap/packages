@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/websocket"
+@"github.com/ripetap/packages/websocket"
 
 #errors
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn ws_try_echo_text_fd(cli WsClient, fd int, text string, err_out $&string) string {
     *err_out = ""

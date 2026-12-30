@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/dns"
+@"github.com/ripetap/packages/dns"
 
 #net
 #strings
 #errors
 #crypto/rand
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const DEFAULT_DNS_TIMEOUT_NS = 5000000000
 

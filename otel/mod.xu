@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/otel"
+@"github.com/ripetap/packages/otel"
 
 #crypto/tls
 #errors
 #net/http
 #strings
 #time
-transport #"github.com/xu-language/packages/transport"
+transport #"github.com/ripetap/packages/transport"
 
 pub const MAX_EXPORT_PAYLOAD_BYTES = 10485760
 pub const MAX_OTEL_QUEUE_CAP = 65536

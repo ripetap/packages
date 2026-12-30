@@ -3,19 +3,19 @@
 #errors
 #math
 #strings
-ch #"github.com/xu-language/packages/clickhouse"
-chroma #"github.com/xu-language/packages/chroma"
-consul #"github.com/xu-language/packages/consul"
-es #"github.com/xu-language/packages/elasticsearch"
-etcd #"github.com/xu-language/packages/etcd"
-influx #"github.com/xu-language/packages/influxdb"
-meili #"github.com/xu-language/packages/meilisearch"
-milvus #"github.com/xu-language/packages/milvus"
-nacos #"github.com/xu-language/packages/nacos"
-neo #"github.com/xu-language/packages/neo4j"
-prom #"github.com/xu-language/packages/prometheus"
-qd #"github.com/xu-language/packages/qdrant"
-s3 #"github.com/xu-language/packages/s3"
+ch #"github.com/ripetap/packages/clickhouse"
+chroma #"github.com/ripetap/packages/chroma"
+consul #"github.com/ripetap/packages/consul"
+es #"github.com/ripetap/packages/elasticsearch"
+etcd #"github.com/ripetap/packages/etcd"
+influx #"github.com/ripetap/packages/influxdb"
+meili #"github.com/ripetap/packages/meilisearch"
+milvus #"github.com/ripetap/packages/milvus"
+nacos #"github.com/ripetap/packages/nacos"
+neo #"github.com/ripetap/packages/neo4j"
+prom #"github.com/ripetap/packages/prometheus"
+qd #"github.com/ripetap/packages/qdrant"
+s3 #"github.com/ripetap/packages/s3"
 
 fn mk_trav_seg() string {
     $s := "a"

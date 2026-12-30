@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/mcp"
+@"github.com/ripetap/packages/mcp"
 
 #encoding/json
 #net
 #os
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 pub const PROTOCOL_VERSION = "2025-03-26"
 pub const DEFAULT_MAX_HTTP_BODY_BYTES = 10485760
 pub const MAX_RPC_ID_BYTES = 1024

@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/s3"
+@"github.com/ripetap/packages/s3"
 
 #net/pool
 #errors
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 // Connection Pool for S3 & MinIO Compatible Object Storage.
 // Manages reusable TCP/HTTP and HTTPS/TLS socket connections with idle TTL eviction.

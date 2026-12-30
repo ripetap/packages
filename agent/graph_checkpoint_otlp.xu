@@ -1,13 +1,13 @@
-@"github.com/xu-language/packages/agent"
+@"github.com/ripetap/packages/agent"
 
 #database/sql/driver
 #encoding/json
 #errors
 #os
 #time
-otel #github.com/xu-language/packages/otel
-sqlite #github.com/xu-language/packages/sqlite
-transport #github.com/xu-language/packages/transport
+otel #github.com/ripetap/packages/otel
+sqlite #github.com/ripetap/packages/sqlite
+transport #github.com/ripetap/packages/transport
 
 pub fn checkpoint_from_result(res &GraphRunResult) GraphCheckpoint {
     << GraphCheckpoint{

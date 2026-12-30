@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/qdrant"
+@"github.com/ripetap/packages/qdrant"
 
 #errors
 #strings
 #encoding/json
 #strconv
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const MAX_QDRANT_BATCH_POINTS = 4096
 pub const MAX_QDRANT_SEARCH_LIMIT = 16384

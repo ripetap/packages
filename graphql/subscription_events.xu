@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/graphql"
+@"github.com/ripetap/packages/graphql"
 
 #encoding/json
 #strings
-ws #"github.com/xu-language/packages/websocket"
+ws #"github.com/ripetap/packages/websocket"
 
 fn is_graphql_ws_stale_handshake_err(msg &string) bool {
     if msg.len == 0 { << false }

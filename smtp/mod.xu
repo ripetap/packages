@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/smtp"
+@"github.com/ripetap/packages/smtp"
 
 pub fn client(endpoint string) SmtpClient {
     << new_client(endpoint)

@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/mysql"
+@"github.com/ripetap/packages/mysql"
 
 #database/sql
 #database/sql/driver
 #errors
 #net
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 // MySQL connection pool helpers (database/sql.DB + lock-free WirePool).
 

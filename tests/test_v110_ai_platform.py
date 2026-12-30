@@ -33,7 +33,7 @@ def build_xu(work: Path, name: str, source: str) -> Path:
         "version: !ver 0.1.0\n"
         "xu: !ver 0.12.6\n"
         "require:\n"
-        f'  "github.com/xu-language/packages": file:{ROOT}\n'
+        f'  "github.com/ripetap/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -175,12 +175,12 @@ class TestV110AIPlatform(unittest.TestCase):
         th.start()
         try:
             src = """@main
-openai #github.com/xu-language/packages/openai
-postgres #github.com/xu-language/packages/postgres
-rag #github.com/xu-language/packages/rag
-guardrails #github.com/xu-language/packages/guardrails
-eval #github.com/xu-language/packages/eval
-agent #github.com/xu-language/packages/agent
+openai #github.com/ripetap/packages/openai
+postgres #github.com/ripetap/packages/postgres
+rag #github.com/ripetap/packages/rag
+guardrails #github.com/ripetap/packages/guardrails
+eval #github.com/ripetap/packages/eval
+agent #github.com/ripetap/packages/agent
 #os
 
 fn note_tool(args_json &string) string {
@@ -390,7 +390,7 @@ fn main() int {
                 self.assertIsNotNone(url)
 
                 cli_src = """@main
-openai #github.com/xu-language/packages/openai
+openai #github.com/ripetap/packages/openai
 #os
 
 fn run_ol(url string) int {

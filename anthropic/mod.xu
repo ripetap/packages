@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/anthropic"
+@"github.com/ripetap/packages/anthropic"
 
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 pub const DEFAULT_TIMEOUT_NS = 60000000000
 pub const DEFAULT_VERSION = "2023-06-01"
 pub const MAX_CONTENT_BLOCKS = 1024

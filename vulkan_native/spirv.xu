@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/vulkan_native"
+@"github.com/ripetap/packages/vulkan_native"
 
 // Pure-Xu SPIR-V 1.0 binary compute shader emitter and validator.
 // Emits standard Vulkan compute shaders strictly following SPIR-V Section 2.4

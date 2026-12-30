@@ -190,7 +190,7 @@ class TestPhase9Ecosystem(unittest.TestCase):
                 "oauth2_check",
                 rf'''@main
 #strings
-oa #"github.com/xu-language/packages/oauth2"
+oa #"github.com/ripetap/packages/oauth2"
 
 fn run() int {{
     // 1. RFC 7636 PKCE test vector
@@ -360,7 +360,7 @@ fn main() int {{
                 "otel_check",
                 rf'''@main
 #strings
-otel #"github.com/xu-language/packages/otel"
+otel #"github.com/ripetap/packages/otel"
 
 fn check_bad_tp(s string) bool {{
     _ := otel.parse_traceparent(&s) >>> (_) {{ << true }}
@@ -581,7 +581,7 @@ fn main() int {{
                 "gql_check",
                 rf'''@main
 #strings
-gql #"github.com/xu-language/packages/graphql"
+gql #"github.com/ripetap/packages/graphql"
 
 fn run() int {{
     $cli := gql.new_client("http://127.0.0.1:{port}/graphql")
@@ -678,7 +678,7 @@ fn main() int {{
                 "cron_check",
                 r'''@main
 #time
-cron #"github.com/xu-language/packages/cron"
+cron #"github.com/ripetap/packages/cron"
 
 fn on_job(name &string, scheduled time.Time) {
     _ := name

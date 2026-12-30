@@ -8,13 +8,13 @@
 #os
 #strings
 #time
-chroma #"github.com/xu-language/packages/chroma"
-es #"github.com/xu-language/packages/elasticsearch"
-meili #"github.com/xu-language/packages/meilisearch"
-milvus #"github.com/xu-language/packages/milvus"
-neo4j #"github.com/xu-language/packages/neo4j"
-qdrant #"github.com/xu-language/packages/qdrant"
-transport #"github.com/xu-language/packages/transport"
+chroma #"github.com/ripetap/packages/chroma"
+es #"github.com/ripetap/packages/elasticsearch"
+meili #"github.com/ripetap/packages/meilisearch"
+milvus #"github.com/ripetap/packages/milvus"
+neo4j #"github.com/ripetap/packages/neo4j"
+qdrant #"github.com/ripetap/packages/qdrant"
+transport #"github.com/ripetap/packages/transport"
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 extern "C" fn c_setsockopt(fn_ptr c_ptr, fd c_int, level c_int, optname c_int, optval c_ptr, optlen u32) c_int = dynamic
 fn make_pair_buf(buf_bytes int) []int {

@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/prometheus"
+@"github.com/ripetap/packages/prometheus"
 
 #errors
 #net
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (p &Pusher) is_closed() bool {
     << p.tls_pool.is_closed()

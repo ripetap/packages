@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/s3"
+@"github.com/ripetap/packages/s3"
 
 #crypto/md5
 #encoding/base64
 #encoding/hex
 #errors
 #strings
-transport #"github.com/xu-language/packages/transport"
+transport #"github.com/ripetap/packages/transport"
 
 fn strip_etag_quotes(raw string) string {
     $s := strings.trim_space(&raw)

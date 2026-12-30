@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/gemini"
+@"github.com/ripetap/packages/gemini"
 
 #errors
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (c &Client) is_closed() bool {
     << c.pool.is_closed()

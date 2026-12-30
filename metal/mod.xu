@@ -1,6 +1,6 @@
-@"github.com/xu-language/packages/metal"
+@"github.com/ripetap/packages/metal"
 
-metal_native #"github.com/xu-language/packages/metal_native"
+metal_native #"github.com/ripetap/packages/metal_native"
 #errors
 
 pub const UNAVAILABLE = -1

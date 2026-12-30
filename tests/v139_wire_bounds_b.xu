@@ -6,9 +6,9 @@
 #os
 #strings
 #time
-memcached #"github.com/xu-language/packages/memcached"
-nats #"github.com/xu-language/packages/nats"
-transport #"github.com/xu-language/packages/transport"
+memcached #"github.com/ripetap/packages/memcached"
+nats #"github.com/ripetap/packages/nats"
+transport #"github.com/ripetap/packages/transport"
 
 fn read_exact_srv(fd int, need int) string {
     $out := ""

@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/smtp"
+@"github.com/ripetap/packages/smtp"
 
 #errors
 stdsmtp #net/smtp

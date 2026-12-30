@@ -1,7 +1,7 @@
 @main
 
-ad #"github.com/xu-language/packages/avatar_drive"
-vt #"github.com/xu-language/packages/voice_tts"
+ad #"github.com/ripetap/packages/avatar_drive"
+vt #"github.com/ripetap/packages/voice_tts"
 #errors
 #math
 #os

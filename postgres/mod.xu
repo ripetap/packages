@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/postgres"
+@"github.com/ripetap/packages/postgres"
 
 #database/sql/driver
 #errors
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 // PostgreSQL database/sql driver.
 //

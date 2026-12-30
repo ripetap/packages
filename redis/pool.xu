@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/redis"
+@"github.com/ripetap/packages/redis"
 
 #errors
 #net
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 const REDIS_DEFAULT_IDLE_TTL_NS = 60000000000
 

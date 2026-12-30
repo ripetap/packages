@@ -15,7 +15,7 @@
 ```xu
 @main
 
-mcp #github.com/xu-language/packages/mcp
+mcp #github.com/ripetap/packages/mcp
 
 fn main() int {
     $srv := mcp.new_server("demo-mcp", "1.0.0")

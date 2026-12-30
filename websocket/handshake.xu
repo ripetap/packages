@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/websocket"
+@"github.com/ripetap/packages/websocket"
 
 #crypto/sha1
 #encoding/hex

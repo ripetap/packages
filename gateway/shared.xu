@@ -1,6 +1,6 @@
-@"github.com/xu-language/packages/gateway"
+@"github.com/ripetap/packages/gateway"
 
-openai #"github.com/xu-language/packages/openai"
+openai #"github.com/ripetap/packages/openai"
 
 pub struct SharedGateway {
     state_ch chan Gateway

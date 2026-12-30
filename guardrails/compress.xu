@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/guardrails"
+@"github.com/ripetap/packages/guardrails"
 
 #compress/lz4
 #errors
-openai #github.com/xu-language/packages/openai
-anthropic #github.com/xu-language/packages/anthropic
-gemini #github.com/xu-language/packages/gemini
-transport #github.com/xu-language/packages/transport
+openai #github.com/ripetap/packages/openai
+anthropic #github.com/ripetap/packages/anthropic
+gemini #github.com/ripetap/packages/gemini
+transport #github.com/ripetap/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 pub const MAX_GUARD_WORKERS = 32

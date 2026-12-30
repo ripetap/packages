@@ -1,12 +1,12 @@
-@"github.com/xu-language/packages/rag"
+@"github.com/ripetap/packages/rag"
 
 #encoding/json
 #errors
 #os
 #strconv
 #strings
-openai #github.com/xu-language/packages/openai
-transport #github.com/xu-language/packages/transport
+openai #github.com/ripetap/packages/openai
+transport #github.com/ripetap/packages/transport
 
 fn utf8_floor(s &string, idx int) int {
     $k := idx

@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/nats"
+@"github.com/ripetap/packages/nats"
 
 #compress/gzip
 #compress/lz4
@@ -6,7 +6,7 @@
 #encoding/json
 #errors
 #strings
-transport #"github.com/xu-language/packages/transport"
+transport #"github.com/ripetap/packages/transport"
 
 pub const MAX_NATS_LINE_BYTES = 65536
 pub const MAX_NATS_PAYLOAD_BYTES = 16777216

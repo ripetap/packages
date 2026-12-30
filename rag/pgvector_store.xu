@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/rag"
+@"github.com/ripetap/packages/rag"
 
 #database/sql/driver
 #errors
 #strconv
 #strings
-postgres #github.com/xu-language/packages/postgres
+postgres #github.com/ripetap/packages/postgres
 
 fn strip_driver_cell(cell &string) string {
     if cell.len < 2 { << (*cell) + "" }

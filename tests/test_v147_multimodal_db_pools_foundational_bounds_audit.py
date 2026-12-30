@@ -140,13 +140,13 @@ class V147MultimodalDbPoolsFoundationalBoundsAuditTests(unittest.TestCase):
         work = Path(tempfile.mkdtemp(prefix="xu_v147_all55_"))
         try:
             imports = "\n".join(
-                f'p{i} #"github.com/xu-language/packages/{p.name}"'
+                f'p{i} #"github.com/ripetap/packages/{p.name}"'
                 for i, p in enumerate(packages)
             )
             proj = work / "v147_all55_zero_warn"
             proj.mkdir(parents=True, exist_ok=True)
             (proj / "xu.xun").write_text(
-                f'module: v147_all55_zero_warn\nversion: !ver 0.1.0\nxu: !ver 0.18.0\nrequire:\n  "github.com/xu-language/packages": file:{ROOT}\n',
+                f'module: v147_all55_zero_warn\nversion: !ver 0.1.0\nxu: !ver 0.18.0\nrequire:\n  "github.com/ripetap/packages": file:{ROOT}\n',
                 encoding="utf-8",
             )
             (proj / "main.xu").write_text(

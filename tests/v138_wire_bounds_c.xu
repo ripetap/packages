@@ -7,10 +7,10 @@
 #os
 #strings
 #time
-mqtt #"github.com/xu-language/packages/mqtt"
-rabbitmq #"github.com/xu-language/packages/rabbitmq"
-transport #"github.com/xu-language/packages/transport"
-websocket #"github.com/xu-language/packages/websocket"
+mqtt #"github.com/ripetap/packages/mqtt"
+rabbitmq #"github.com/ripetap/packages/rabbitmq"
+transport #"github.com/ripetap/packages/transport"
+websocket #"github.com/ripetap/packages/websocket"
 
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 extern "C" fn c_fcntl_int(fn_ptr c_ptr, fd c_int, cmd c_int, arg c_int) c_int = dynamic

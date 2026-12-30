@@ -3,11 +3,11 @@
 #crypto/tls
 #errors
 #math
-anthropic #"github.com/xu-language/packages/anthropic"
-cohere #"github.com/xu-language/packages/cohere"
-gemini #"github.com/xu-language/packages/gemini"
-openai #"github.com/xu-language/packages/openai"
-transport #"github.com/xu-language/packages/transport"
+anthropic #"github.com/ripetap/packages/anthropic"
+cohere #"github.com/ripetap/packages/cohere"
+gemini #"github.com/ripetap/packages/gemini"
+openai #"github.com/ripetap/packages/openai"
+transport #"github.com/ripetap/packages/transport"
 
 fn make_repeated_a(piece string, count int) string {
     $out := ""

@@ -1,13 +1,13 @@
-@"github.com/xu-language/packages/gateway"
+@"github.com/ripetap/packages/gateway"
 
 #encoding/json
 #sync
 #time
-openai #"github.com/xu-language/packages/openai"
-anthropic #"github.com/xu-language/packages/anthropic"
-gemini #"github.com/xu-language/packages/gemini"
-redis #"github.com/xu-language/packages/redis"
-transport #"github.com/xu-language/packages/transport"
+openai #"github.com/ripetap/packages/openai"
+anthropic #"github.com/ripetap/packages/anthropic"
+gemini #"github.com/ripetap/packages/gemini"
+redis #"github.com/ripetap/packages/redis"
+transport #"github.com/ripetap/packages/transport"
 
 pub const DEFAULT_MAX_HTTP_BODY_BYTES = 10485760
 pub const DEFAULT_MAX_CONCURRENT_CONNS = 256

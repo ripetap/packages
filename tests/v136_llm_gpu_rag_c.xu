@@ -1,6 +1,6 @@
 @main
 #errors
-rag #"github.com/xu-language/packages/rag"
+rag #"github.com/ripetap/packages/rag"
 
 fn expect_load_json_err(path string) bool {
     _ := rag.load_json(path + "") >>> (_) { << true }

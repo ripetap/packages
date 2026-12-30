@@ -1,12 +1,12 @@
-@"github.com/xu-language/packages/guardrails"
+@"github.com/ripetap/packages/guardrails"
 
 #encoding/json
 #errors
 #strings
-openai #github.com/xu-language/packages/openai
-anthropic #github.com/xu-language/packages/anthropic
-gemini #github.com/xu-language/packages/gemini
-transport #github.com/xu-language/packages/transport
+openai #github.com/ripetap/packages/openai
+anthropic #github.com/ripetap/packages/anthropic
+gemini #github.com/ripetap/packages/gemini
+transport #github.com/ripetap/packages/transport
 
 fn noop_guard_local_fn(txt &string) string {
     _ := txt

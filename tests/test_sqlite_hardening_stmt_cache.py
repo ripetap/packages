@@ -29,13 +29,13 @@ class SqliteHardeningStmtCacheTests(unittest.TestCase):
     def build_and_run(self, source: str, timeout: int = 30) -> str:
         with tempfile.TemporaryDirectory(prefix="xu-sqlite-sec-") as td:
             work = Path(td)
-            source = source.replace("#sqlite\n", 'sqlite #"github.com/xu-language/packages/sqlite"\n')
+            source = source.replace("#sqlite\n", 'sqlite #"github.com/ripetap/packages/sqlite"\n')
             manifest = work / "xu.xun"
             manifest.write_text(
                 f'module: sqlite_hardening_test\n'
                 f'version: !ver 0.1.0\n'
                 f'require:\n'
-                f'  "github.com/xu-language/packages": file:{PACKAGES}\n',
+                f'  "github.com/ripetap/packages": file:{PACKAGES}\n',
                 encoding="utf-8",
             )
             entry = work / "main.xu"

@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/postgres"
+@"github.com/ripetap/packages/postgres"
 
 #database/sql/driver
 #encoding/hex
 #strconv
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 pub struct PostgresDriver {
     pub tag int
     pub dsn string

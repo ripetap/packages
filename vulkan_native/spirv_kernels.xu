@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/vulkan_native"
+@"github.com/ripetap/packages/vulkan_native"
 
 fn emit_binary_ew_f32(is_mul bool) []int {
     // binding 0: dst, binding 1: a, binding 2: b; push[0] = n

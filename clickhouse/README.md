@@ -14,13 +14,13 @@
 
 ```xun
 require:
-  "github.com/xu-language/packages": file:../../packages
+  "github.com/ripetap/packages": file:../../packages
 ```
 
 ## 快速使用
 
 ```xu
-clickhouse #github.com/xu-language/packages/clickhouse
+clickhouse #github.com/ripetap/packages/clickhouse
 
 fn main() {
     $pool := clickhouse.open_pool("http://127.0.0.1:8123", "default", "", "default", 8)

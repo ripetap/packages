@@ -38,7 +38,7 @@ def build_xu(work, name, src_text):
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "main.xu").write_text(src_text)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nrequire:\n  "github.com/ripetap/packages": file:{PACKAGES}\n'
     )
     exe = proj / name
     res = subprocess.run(
@@ -282,11 +282,11 @@ class TestV18AIEcosystem(unittest.TestCase):
     def test_v18_responses_gemini_agent_sessions_budget_and_rag_mmr(self):
         base = f"http://127.0.0.1:{self.port}"
         src = f"""@main
-openai #github.com/xu-language/packages/openai
-anthropic #github.com/xu-language/packages/anthropic
-gemini #github.com/xu-language/packages/gemini
-agent #github.com/xu-language/packages/agent
-rag #github.com/xu-language/packages/rag
+openai #github.com/ripetap/packages/openai
+anthropic #github.com/ripetap/packages/anthropic
+gemini #github.com/ripetap/packages/gemini
+agent #github.com/ripetap/packages/agent
+rag #github.com/ripetap/packages/rag
 #encoding/json
 
 fn json_int_val(doc &json.Doc, r int, key string) int {{
@@ -455,7 +455,7 @@ fn main() int {{
 
     def test_mcp_annotations_templates_and_completions_http_and_stdio(self):
         srv_src = """@main
-mcp #github.com/xu-language/packages/mcp
+mcp #github.com/ripetap/packages/mcp
 #os
 
 fn echo_tool(args &string) mcp.ToolResult {
@@ -513,7 +513,7 @@ fn main() int {
             )
             try:
                 cli_src = """@main
-mcp #github.com/xu-language/packages/mcp
+mcp #github.com/ripetap/packages/mcp
 
 fn check_client_http(url string) int {
     $hc := mcp.new_http_client(url)

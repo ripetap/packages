@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/redis"
+@"github.com/ripetap/packages/redis"
 
 #errors
 #net
@@ -6,7 +6,7 @@
 #strconv
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct Client {
     pub fd int

@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/agent"
+@"github.com/ripetap/packages/agent"
 
-openai #github.com/xu-language/packages/openai
-anthropic #github.com/xu-language/packages/anthropic
-mcp #github.com/xu-language/packages/mcp
-rag #github.com/xu-language/packages/rag
-guardrails #github.com/xu-language/packages/guardrails
+openai #github.com/ripetap/packages/openai
+anthropic #github.com/ripetap/packages/anthropic
+mcp #github.com/ripetap/packages/mcp
+rag #github.com/ripetap/packages/rag
+guardrails #github.com/ripetap/packages/guardrails
 
 pub const MAX_AGENT_INPUT_BYTES = 4194304
 pub const MAX_TOOL_ARGS_BYTES = 1048576

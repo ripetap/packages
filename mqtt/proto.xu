@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/mqtt"
+@"github.com/ripetap/packages/mqtt"
 
 #compress/gzip
 #compress/lz4
 #compress/zstd
 #errors
 #strings
-transport #"github.com/xu-language/packages/transport"
+transport #"github.com/ripetap/packages/transport"
 
 pub const MAX_PACKET_BYTES = 16777216
 pub const MAX_DECOMPRESSED_BYTES = 16777216

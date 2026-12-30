@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/mcp"
+@"github.com/ripetap/packages/mcp"
 
 #encoding/json
 #errors
@@ -6,7 +6,7 @@
 #net/http
 #os
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn is_exit_doc(doc &json.ArenaDoc) bool {
     if !doc.ok() || !doc.is_dict(doc.root()) { << false }

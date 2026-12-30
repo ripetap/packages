@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/cassandra"
+@"github.com/ripetap/packages/cassandra"
 
 #crypto/tls
 #errors
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const OPCODE_OPTIONS = 5
 pub const OPCODE_SUPPORTED = 6

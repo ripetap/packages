@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/dns"
+@"github.com/ripetap/packages/dns"
 
 pub fn client(endpoint string) DnsClient {
     << new_client(endpoint)

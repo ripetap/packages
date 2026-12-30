@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/metal_native"
+@"github.com/ripetap/packages/metal_native"
 
 #ffi
 #os
-const SLOT_KEY = "github.com/xu-language/packages/metal_native"
+const SLOT_KEY = "github.com/ripetap/packages/metal_native"
 const OFF_LIBRARY = 0
 const OFF_LOADED = 8
 const OFF_SYMS = 16

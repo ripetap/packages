@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/etcd"
+@"github.com/ripetap/packages/etcd"
 
 // etcd v3 Cloud-Native Distributed Key-Value & Coordination Driver for Xu
 //

@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/elasticsearch"
+@"github.com/ripetap/packages/elasticsearch"
 
 #errors
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn es_is_prewrite_stale_err(msg &string) bool {
     if msg.len == 0 { << false }

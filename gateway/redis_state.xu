@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/gateway"
+@"github.com/ripetap/packages/gateway"
 
 #strconv
-redis #"github.com/xu-language/packages/redis"
+redis #"github.com/ripetap/packages/redis"
 
 fn gw_parse_int_or(s &string, def int) int {
     if s.len == 0 { << def }

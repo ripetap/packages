@@ -8,18 +8,18 @@
 #strconv
 #strings
 #time
-anthropic #"github.com/xu-language/packages/anthropic"
-elasticsearch #"github.com/xu-language/packages/elasticsearch"
-etcd #"github.com/xu-language/packages/etcd"
-eval #"github.com/xu-language/packages/eval"
-gemini #"github.com/xu-language/packages/gemini"
-guardrails #"github.com/xu-language/packages/guardrails"
-openai #"github.com/xu-language/packages/openai"
-prometheus #"github.com/xu-language/packages/prometheus"
-prompt #"github.com/xu-language/packages/prompt"
-s3 #"github.com/xu-language/packages/s3"
-synth #"github.com/xu-language/packages/synth"
-transport #"github.com/xu-language/packages/transport"
+anthropic #"github.com/ripetap/packages/anthropic"
+elasticsearch #"github.com/ripetap/packages/elasticsearch"
+etcd #"github.com/ripetap/packages/etcd"
+eval #"github.com/ripetap/packages/eval"
+gemini #"github.com/ripetap/packages/gemini"
+guardrails #"github.com/ripetap/packages/guardrails"
+openai #"github.com/ripetap/packages/openai"
+prometheus #"github.com/ripetap/packages/prometheus"
+prompt #"github.com/ripetap/packages/prompt"
+s3 #"github.com/ripetap/packages/s3"
+synth #"github.com/ripetap/packages/synth"
+transport #"github.com/ripetap/packages/transport"
 
 fn make_mtls_server_cfg(sc_txt string, sk_txt string, ca_txt string) tls.Config {
     $scfg := tls.new_config("localhost")

@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/openai"
+@"github.com/ripetap/packages/openai"
 
 #errors
 #net/http
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 struct OpenaiLocalHook {
     mode int

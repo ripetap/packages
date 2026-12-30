@@ -13,7 +13,7 @@
 ```xu
 @main
 
-vk #github.com/xu-language/packages/vulkan_native
+vk #github.com/ripetap/packages/vulkan_native
 
 fn main() int {
     println("Vulkan compute available: " + str(vk.available()) + ", live=" + str(vk.live_handles()))

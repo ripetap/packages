@@ -100,10 +100,10 @@ class Phase2AHardeningTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="xu-phase2a-") as path:
             work = Path(path)
             for name in packages:
-                source = source.replace(f"#{name}\n", f'{name} #"github.com/xu-language/packages/{name}"\n')
+                source = source.replace(f"#{name}\n", f'{name} #"github.com/ripetap/packages/{name}"\n')
             (work / "main.xu").write_text(source)
             (work / "xu.xun").write_text(
-                f'module: phase2a_test\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n'
+                f'module: phase2a_test\nversion: !ver 0.1.0\nrequire:\n  "github.com/ripetap/packages": file:{PACKAGES}\n'
             )
             exe = work / "probe"
             built = subprocess.run(
@@ -477,10 +477,10 @@ fn main() {
 '''
             with tempfile.TemporaryDirectory(prefix="xu-prom-p2a-") as path:
                 work = Path(path)
-                src = source.replace("#prometheus\n", f'prometheus #"github.com/xu-language/packages/prometheus"\n')
+                src = source.replace("#prometheus\n", f'prometheus #"github.com/ripetap/packages/prometheus"\n')
                 (work / "main.xu").write_text(src)
                 (work / "xu.xun").write_text(
-                    f'module: phase2a_prom\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n'
+                    f'module: phase2a_prom\nversion: !ver 0.1.0\nrequire:\n  "github.com/ripetap/packages": file:{PACKAGES}\n'
                 )
                 exe = work / "probe"
                 built = subprocess.run([str(XU), "build", str(work), "-o", str(exe)], cwd=REPO, env=compiler_env(work), capture_output=True, text=True, timeout=90)
@@ -983,8 +983,8 @@ static int vk_limit_hit = 0;
 
             src = r'''@main
 #math
-vulkan #"github.com/xu-language/packages/vulkan_native"
-cuda #"github.com/xu-language/packages/cuda_native"
+vulkan #"github.com/ripetap/packages/vulkan_native"
+cuda #"github.com/ripetap/packages/cuda_native"
 
 fn run() int {
     $vd := vulkan.open(0) >>>

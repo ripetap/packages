@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/neo4j"
+@"github.com/ripetap/packages/neo4j"
 
 #net/pool
 #errors
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct Pool {
     pub client Neo4jClient

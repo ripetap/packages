@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/rabbitmq"
+@"github.com/ripetap/packages/rabbitmq"
 
 #errors
 pub fn (c $&Client) read_non_heartbeat_frame() Frame {

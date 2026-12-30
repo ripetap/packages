@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/cassandra"
+@"github.com/ripetap/packages/cassandra"
 
 #errors
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 fn (c $&TlsClient) read_frame_stream_lz4(expected_stream int, max_body int) Frame {
     lim := eff_cql_lz4_max(max_body) >>>

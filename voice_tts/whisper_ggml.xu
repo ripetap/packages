@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/voice_tts"
+@"github.com/ripetap/packages/voice_tts"
 
 #errors
 mmap #os/mmap
-metal #"github.com/xu-language/packages/metal"
+metal #"github.com/ripetap/packages/metal"
 
 pub struct GgmlTensor {
     pub name string

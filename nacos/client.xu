@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/nacos"
+@"github.com/ripetap/packages/nacos"
 
 #net
 #net/http
@@ -10,7 +10,7 @@
 #time
 #encoding/json
 #net/url
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const MAX_CONFIG_BYTES = 16777216
 

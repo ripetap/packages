@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/sqlite"
+@"github.com/ripetap/packages/sqlite"
 
 #database/sql/driver
-sqlite_native #"github.com/xu-language/packages/sqlite_native"
+sqlite_native #"github.com/ripetap/packages/sqlite_native"
 #time
 #strings
 

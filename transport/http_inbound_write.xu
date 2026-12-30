@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/transport"
+@"github.com/ripetap/packages/transport"
 
 #compress/lz4
 #crypto/tls

@@ -44,7 +44,7 @@ def build_xu(work, name, src_text):
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "main.xu").write_text(src_text)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nrequire:\n  "github.com/xu-language/packages": file:{PACKAGES}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nrequire:\n  "github.com/ripetap/packages": file:{PACKAGES}\n'
     )
     exe = proj / name
     res = subprocess.run(
@@ -235,7 +235,7 @@ class TestV19Ecosystem(unittest.TestCase):
         th.start()
         try:
             mcp_srv_src = """@main
-mcp #github.com/xu-language/packages/mcp
+mcp #github.com/ripetap/packages/mcp
 #encoding/json
 #os
 
@@ -271,12 +271,12 @@ fn main() int {
 }
 """
             src = f"""@main
-openai #github.com/xu-language/packages/openai
-anthropic #github.com/xu-language/packages/anthropic
-gemini #github.com/xu-language/packages/gemini
-mcp #github.com/xu-language/packages/mcp
-agent #github.com/xu-language/packages/agent
-rag #github.com/xu-language/packages/rag
+openai #github.com/ripetap/packages/openai
+anthropic #github.com/ripetap/packages/anthropic
+gemini #github.com/ripetap/packages/gemini
+mcp #github.com/ripetap/packages/mcp
+agent #github.com/ripetap/packages/agent
+rag #github.com/ripetap/packages/rag
 #os
 #strconv
 
@@ -512,8 +512,8 @@ fn main() int {{
                 self.assertIsNotNone(url)
 
                 cli_src = """@main
-openai #github.com/xu-language/packages/openai
-agent #github.com/xu-language/packages/agent
+openai #github.com/ripetap/packages/openai
+agent #github.com/ripetap/packages/agent
 #os
 
 fn run_live(url string) int {

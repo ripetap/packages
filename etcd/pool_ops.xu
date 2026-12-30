@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/etcd"
+@"github.com/ripetap/packages/etcd"
 
 #errors
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (p &Pool) get_prefix(prefix string, limit int) RangeResult {
     if p.secure {

@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/etcd"
+@"github.com/ripetap/packages/etcd"
 
 #errors
 #encoding/json

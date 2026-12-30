@@ -1,12 +1,12 @@
-@"github.com/xu-language/packages/agent"
+@"github.com/ripetap/packages/agent"
 
 #encoding/json
 #errors
 #os
 #sort
 #strings
-guardrails #github.com/xu-language/packages/guardrails
-prompt #github.com/xu-language/packages/prompt
+guardrails #github.com/ripetap/packages/guardrails
+prompt #github.com/ripetap/packages/prompt
 
 pub const MAX_WORKFLOW_AGENTS = 64
 

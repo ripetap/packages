@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/clickhouse"
+@"github.com/ripetap/packages/clickhouse"
 
 // ClickHouse High-Performance Analytical Database (OLAP) Driver for Xu
 //

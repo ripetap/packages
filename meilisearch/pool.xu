@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/meilisearch"
+@"github.com/ripetap/packages/meilisearch"
 
 #net/pool
 #errors
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct MeiliPool {
     pub client MeiliClient

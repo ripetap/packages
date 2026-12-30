@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/gpu"
+@"github.com/ripetap/packages/gpu"
 
 #errors
 #math
-metal #"github.com/xu-language/packages/metal"
+metal #"github.com/ripetap/packages/metal"
 
 fn qclose_gpu_f32(m $&F32Matrix) {
     _ := m.close() >>> (_) { << }

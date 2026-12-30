@@ -6,11 +6,11 @@
 #os
 #strings
 #time
-cron #"github.com/xu-language/packages/cron"
-gpu #"github.com/xu-language/packages/gpu"
-llm_metal #"github.com/xu-language/packages/llm_metal"
-metal #"github.com/xu-language/packages/metal"
-sqlite #"github.com/xu-language/packages/sqlite"
+cron #"github.com/ripetap/packages/cron"
+gpu #"github.com/ripetap/packages/gpu"
+llm_metal #"github.com/ripetap/packages/llm_metal"
+metal #"github.com/ripetap/packages/metal"
+sqlite #"github.com/ripetap/packages/sqlite"
 
 fn quiet_rm_b(p string) {
     _ := os.remove(p) >>> (_) { << }

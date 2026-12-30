@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/agent"
+@"github.com/ripetap/packages/agent"
 
 #encoding/json
 #errors
 #strings
-mcp #github.com/xu-language/packages/mcp
-transport #github.com/xu-language/packages/transport
+mcp #github.com/ripetap/packages/mcp
+transport #github.com/ripetap/packages/transport
 
 pub fn utf8_truncate_prefix(s &string, max_bytes int) string {
     if max_bytes <= 0 || s.len == 0 { << "" }

@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/prometheus"
+@"github.com/ripetap/packages/prometheus"
 
 #net
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const MAX_REGISTRY_METRICS = 4096
 pub const DEFAULT_METRICS_TIMEOUT_NS = 5000000000

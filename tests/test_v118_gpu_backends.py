@@ -27,7 +27,7 @@ def build_xu(work: Path, name: str, source: str) -> Path:
     proj = work / name
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.12.6\nrequire:\n  "github.com/xu-language/packages": file:{ROOT}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.12.6\nrequire:\n  "github.com/ripetap/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / f"{name}_bin"
@@ -920,9 +920,9 @@ int vkResetFences(void *dev, uint32_t cnt, const uint64_t *f) { (void)dev; (void
 class GpuBackendsTests(unittest.TestCase):
     def test_unavailable_without_libraries(self):
         src = r'''@main
-cuda #"github.com/xu-language/packages/cuda_native"
-vulkan #"github.com/xu-language/packages/vulkan_native"
-gpu #"github.com/xu-language/packages/gpu"
+cuda #"github.com/ripetap/packages/cuda_native"
+vulkan #"github.com/ripetap/packages/vulkan_native"
+gpu #"github.com/ripetap/packages/gpu"
 
 fn run() int {
     if cuda.available() || vulkan.available() { <<< 1 }
@@ -969,7 +969,7 @@ fn main() {
 
     def test_gpu_metal_and_cpu_parity(self):
         src = (
-            '@main\n#math\ngpu #"github.com/xu-language/packages/gpu"\n'
+            '@main\n#math\ngpu #"github.com/ripetap/packages/gpu"\n'
             + COMMON_XU_TEST_HELPERS
             + r'''
 fn run_metal() int {
@@ -1006,7 +1006,7 @@ fn main() {
 
     def test_cuda_native_and_gpu_cuda_end_to_end_abi(self):
         src = (
-            '@main\n#math\ncuda #"github.com/xu-language/packages/cuda_native"\ngpu #"github.com/xu-language/packages/gpu"\n'
+            '@main\n#math\ncuda #"github.com/ripetap/packages/cuda_native"\ngpu #"github.com/ripetap/packages/gpu"\n'
             + COMMON_XU_TEST_HELPERS
             + r'''
 fn run_cuda() int {
@@ -1058,7 +1058,7 @@ fn main() {
 
     def test_vulkan_native_spirv_and_gpu_vulkan_end_to_end_abi(self):
         src = (
-            '@main\n#math\nvulkan #"github.com/xu-language/packages/vulkan_native"\ngpu #"github.com/xu-language/packages/gpu"\n'
+            '@main\n#math\nvulkan #"github.com/ripetap/packages/vulkan_native"\ngpu #"github.com/ripetap/packages/gpu"\n'
             + COMMON_XU_TEST_HELPERS
             + r'''
 fn run_vk() int {

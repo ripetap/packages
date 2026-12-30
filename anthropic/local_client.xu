@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/anthropic"
+@"github.com/ripetap/packages/anthropic"
 
 #errors
 #net/http
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 struct AnthropicLocalHook {
     mode int

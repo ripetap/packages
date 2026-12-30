@@ -17,7 +17,7 @@
 ```yaml
 module: my_project
 require:
-  "github.com/xu-language/packages": file:../packages
+  "github.com/ripetap/packages": file:../packages
 ```
 
 在源文件中使用：
@@ -25,7 +25,7 @@ require:
 ```xu
 @main
 
-elasticsearch #github.com/xu-language/packages/elasticsearch
+elasticsearch #github.com/ripetap/packages/elasticsearch
 
 fn main() int {
     $pool := elasticsearch.open_pool("http://127.0.0.1:9200", 8)

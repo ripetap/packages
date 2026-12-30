@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/synth"
+@"github.com/ripetap/packages/synth"
 
 #encoding/json
 #errors
 #strings
-openai #"github.com/xu-language/packages/openai"
-prompt #"github.com/xu-language/packages/prompt"
-transport #"github.com/xu-language/packages/transport"
+openai #"github.com/ripetap/packages/openai"
+prompt #"github.com/ripetap/packages/prompt"
+transport #"github.com/ripetap/packages/transport"
 
 pub const MAX_SYNTH_TEXT_BYTES = 4194304
 pub const MAX_SYNTH_DATASET_BYTES = 67108864

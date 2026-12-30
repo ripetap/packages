@@ -18,7 +18,7 @@
 ## 导入路径
 
 ```xu
-rag #github.com/xu-language/packages/rag
+rag #github.com/ripetap/packages/rag
 ```
 
 - **`v1.48.0` 向量库与知识图谱断电自愈恢复及 SQLite 完整性自检**：`MemoryStore.save_json` 与 `KnowledgeGraph.save_json` 升级为元数据 JSON 净化（`sanitize_chunk_metadata_json`）+ `transport.atomic_write_file` 原子落盘，新增 `load_json_recoverable` 与 `load_knowledge_graph_recoverable` 自动从 `.tmp`/`.bak` 恢复掉电截断文件并自愈主路径；`SqliteVectorStore` 新增启动 `quick_check_conn`、磁盘非有限向量拦截、`verify_integrity()` 与 `checkpoint_wal()`。

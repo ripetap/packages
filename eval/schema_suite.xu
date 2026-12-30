@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/eval"
+@"github.com/ripetap/packages/eval"
 
 #encoding/json
 #math
 #strings
 #regexp
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct SchemaFieldRule {
     pub name string

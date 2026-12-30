@@ -130,7 +130,7 @@ class V142AgentRagAiRuntimeBoundsAuditTests(unittest.TestCase):
         work = Path(tempfile.mkdtemp(prefix="xu_v142_all55_"))
         try:
             imports = "\n".join(
-                f'p{i} #"github.com/xu-language/packages/{p.name}"'
+                f'p{i} #"github.com/ripetap/packages/{p.name}"'
                 for i, p in enumerate(packages)
             )
             _build_xu(work, "v142_all55_zero_warn", f"@main\n{imports}\n\nfn main() int {{\n    << 0\n}}\n")

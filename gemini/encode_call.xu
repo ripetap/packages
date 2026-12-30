@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/gemini"
+@"github.com/ripetap/packages/gemini"
 
 #encoding/json
 #errors
@@ -6,7 +6,7 @@
 #strings
 #time
 #crypto/tls
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 fn gem_has_ctl_or_space(s &string) bool {
     for i in 0:s.len {
         b := (*s)[i] & 255

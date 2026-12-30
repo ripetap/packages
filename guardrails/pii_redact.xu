@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/guardrails"
+@"github.com/ripetap/packages/guardrails"
 
 fn is_b64url_char(ch int) bool {
     << is_alnum_dash(ch) || ch == 46

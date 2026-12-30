@@ -13,7 +13,7 @@
 ```xu
 @main
 
-metal #github.com/xu-language/packages/metal
+metal #github.com/ripetap/packages/metal
 
 fn main() int {
     if metal.available() {

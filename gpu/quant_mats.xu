@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/gpu"
+@"github.com/ripetap/packages/gpu"
 
 #errors
-metal #"github.com/xu-language/packages/metal"
-cuda #"github.com/xu-language/packages/cuda_native"
+metal #"github.com/ripetap/packages/metal"
+cuda #"github.com/ripetap/packages/cuda_native"
 
 fn qclose_metal_q4(x $&metal.Q4Matrix) { _ := x.close() >>> (_) { << } }
 fn qclose_metal_q5(x $&metal.Q5Matrix) { _ := x.close() >>> (_) { << } }

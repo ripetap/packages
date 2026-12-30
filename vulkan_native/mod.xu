@@ -1,9 +1,9 @@
-@"github.com/xu-language/packages/vulkan_native"
+@"github.com/ripetap/packages/vulkan_native"
 
 #ffi
 #os
 #errors
-const SLOT_KEY = "github.com/xu-language/packages/vulkan_native"
+const SLOT_KEY = "github.com/ripetap/packages/vulkan_native"
 
 const OFF_LIB = 0
 const OFF_LOADED = 8

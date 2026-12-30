@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/postgres"
+@"github.com/ripetap/packages/postgres"
 
 #compress/lz4
 #database/sql
@@ -6,7 +6,7 @@
 #encoding/hex
 #errors
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 pub const MAX_PG_LZ4_PACKET_BYTES = 16777216

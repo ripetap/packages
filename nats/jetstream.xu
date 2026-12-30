@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/nats"
+@"github.com/ripetap/packages/nats"
 
 #errors
 #encoding/json

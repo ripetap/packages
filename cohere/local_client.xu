@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/cohere"
+@"github.com/ripetap/packages/cohere"
 
 #errors
 #net/http
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 struct CohereLocalHook {
     mode int

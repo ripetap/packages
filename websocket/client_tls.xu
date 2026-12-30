@@ -1,11 +1,11 @@
-@"github.com/xu-language/packages/websocket"
+@"github.com/ripetap/packages/websocket"
 
 #errors
 #time
 #crypto/tls
 #crypto/rand
 #encoding/base64
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub const CLOSE_INVALID_PAYLOAD = 1007
 

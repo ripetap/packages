@@ -1,10 +1,10 @@
-@"github.com/xu-language/packages/clickhouse"
+@"github.com/ripetap/packages/clickhouse"
 
 #net/pool
 #errors
 #strings
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 // Connection Pool for ClickHouse.
 // Manages reusable TCP and HTTPS/TLS socket connections with idle TTL eviction.

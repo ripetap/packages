@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/elasticsearch"
+@"github.com/ripetap/packages/elasticsearch"
 
 #errors
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (c $&Client) create_index(index string, mapping_json string) bool {
     $reusable := false

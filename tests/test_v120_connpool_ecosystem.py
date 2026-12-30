@@ -35,7 +35,7 @@ def _build_xu(work: Path, name: str, source: str) -> Path:
     proj = work / name
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "xu.xun").write_text(
-        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.18.0\nrequire:\n  "github.com/xu-language/packages": file:{ROOT}\n'
+        f'module: {name}\nversion: !ver 0.1.0\nxu: !ver 0.18.0\nrequire:\n  "github.com/ripetap/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -144,7 +144,7 @@ class V120ConnPoolEcosystemTests(unittest.TestCase):
             for xu_file in sorted(pkg.glob("*.xu")):
                 text = xu_file.read_text(encoding="utf-8")
                 self.assertTrue(
-                    text.startswith(f'@"github.com/xu-language/packages/{pkg.name}"'),
+                    text.startswith(f'@"github.com/ripetap/packages/{pkg.name}"'),
                     f"{xu_file} missing canonical package header",
                 )
                 n_lines = len(text.splitlines())
@@ -169,20 +169,20 @@ class V120ConnPoolEcosystemTests(unittest.TestCase):
 #net
 #os
 #strings
-a2a #"github.com/xu-language/packages/a2a"
-agent #"github.com/xu-language/packages/agent"
-anthropic #"github.com/xu-language/packages/anthropic"
-cohere #"github.com/xu-language/packages/cohere"
-gemini #"github.com/xu-language/packages/gemini"
-graphql #"github.com/xu-language/packages/graphql"
-mcp #"github.com/xu-language/packages/mcp"
-oa #"github.com/xu-language/packages/oauth2"
-openai #"github.com/xu-language/packages/openai"
-otel #"github.com/xu-language/packages/otel"
-qdrant #"github.com/xu-language/packages/qdrant"
-rag #"github.com/xu-language/packages/rag"
-s3 #"github.com/xu-language/packages/s3"
-transport #"github.com/xu-language/packages/transport"
+a2a #"github.com/ripetap/packages/a2a"
+agent #"github.com/ripetap/packages/agent"
+anthropic #"github.com/ripetap/packages/anthropic"
+cohere #"github.com/ripetap/packages/cohere"
+gemini #"github.com/ripetap/packages/gemini"
+graphql #"github.com/ripetap/packages/graphql"
+mcp #"github.com/ripetap/packages/mcp"
+oa #"github.com/ripetap/packages/oauth2"
+openai #"github.com/ripetap/packages/openai"
+otel #"github.com/ripetap/packages/otel"
+qdrant #"github.com/ripetap/packages/qdrant"
+rag #"github.com/ripetap/packages/rag"
+s3 #"github.com/ripetap/packages/s3"
+transport #"github.com/ripetap/packages/transport"
 
 fn mtls_pipe_server(pc net.PipeConn, srv_cert string, srv_key string, ca_pem string, done chan int) {{
     $scfg := tls.new_config("localhost")
@@ -670,14 +670,14 @@ fn main() int {{
                 rf'''@main
 #errors
 #net/http
-a2a #"github.com/xu-language/packages/a2a"
-anthropic #"github.com/xu-language/packages/anthropic"
-cohere #"github.com/xu-language/packages/cohere"
-gemini #"github.com/xu-language/packages/gemini"
-mcp #"github.com/xu-language/packages/mcp"
-oa #"github.com/xu-language/packages/oauth2"
-openai #"github.com/xu-language/packages/openai"
-otel #"github.com/xu-language/packages/otel"
+a2a #"github.com/ripetap/packages/a2a"
+anthropic #"github.com/ripetap/packages/anthropic"
+cohere #"github.com/ripetap/packages/cohere"
+gemini #"github.com/ripetap/packages/gemini"
+mcp #"github.com/ripetap/packages/mcp"
+oa #"github.com/ripetap/packages/oauth2"
+openai #"github.com/ripetap/packages/openai"
+otel #"github.com/ripetap/packages/otel"
 
 fn a2a_handler(tid &string, inp &string) string {{
     << (*tid) + ":" + (*inp)
@@ -963,9 +963,9 @@ fn main() int {{
 #errors
 #os
 #strings
-graphql #"github.com/xu-language/packages/graphql"
-qdrant #"github.com/xu-language/packages/qdrant"
-s3 #"github.com/xu-language/packages/s3"
+graphql #"github.com/ripetap/packages/graphql"
+qdrant #"github.com/ripetap/packages/qdrant"
+s3 #"github.com/ripetap/packages/s3"
 
 fn run() int {{
     ca_pem := os.read("{ca_crt}") >>>

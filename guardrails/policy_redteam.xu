@@ -1,6 +1,6 @@
-@"github.com/xu-language/packages/guardrails"
+@"github.com/ripetap/packages/guardrails"
 
-openai #github.com/xu-language/packages/openai
+openai #github.com/ripetap/packages/openai
 #encoding/json
 #errors
 

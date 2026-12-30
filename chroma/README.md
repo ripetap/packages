@@ -12,7 +12,7 @@ Xu 语言官方原生 Chroma AI 向量数据库客户端与双模连接池驱动
 ## 快速使用
 
 ```xu
-chroma #github.com/xu-language/packages/chroma
+chroma #github.com/ripetap/packages/chroma
 
 fn main() {
     $p := chroma.open_pool_v2("http://127.0.0.1:8000", "default_tenant", "default_database", "", 5)

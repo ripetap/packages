@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/nacos"
+@"github.com/ripetap/packages/nacos"
 
 #errors
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub fn (p &Pool) publish_config(data_id string, group string, content string) bool {
     if content.len > MAX_CONFIG_BYTES { << false }

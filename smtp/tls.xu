@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/smtp"
+@"github.com/ripetap/packages/smtp"
 
 #crypto/tls
 #errors
@@ -6,7 +6,7 @@
 #strings
 #encoding/base64
 #time
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 
 pub struct TlsClient {
     pub conn transport.Conn

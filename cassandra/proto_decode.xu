@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/cassandra"
+@"github.com/ripetap/packages/cassandra"
 
 #errors
 #strconv

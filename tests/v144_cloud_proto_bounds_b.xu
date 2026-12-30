@@ -3,13 +3,13 @@
 #encoding/json
 #errors
 #strings
-a2a #"github.com/xu-language/packages/a2a"
-agent #"github.com/xu-language/packages/agent"
-gql #"github.com/xu-language/packages/graphql"
-mcp #"github.com/xu-language/packages/mcp"
-oa #"github.com/xu-language/packages/oauth2"
-openai #"github.com/xu-language/packages/openai"
-transport #"github.com/xu-language/packages/transport"
+a2a #"github.com/ripetap/packages/a2a"
+agent #"github.com/ripetap/packages/agent"
+gql #"github.com/ripetap/packages/graphql"
+mcp #"github.com/ripetap/packages/mcp"
+oa #"github.com/ripetap/packages/oauth2"
+openai #"github.com/ripetap/packages/openai"
+transport #"github.com/ripetap/packages/transport"
 
 fn mk_ctrl_str() string {
     $s := "task"

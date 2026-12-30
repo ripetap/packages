@@ -12,7 +12,7 @@ Native client and dual-mode connection pool for Qdrant Vector Search Engine, des
 
 ```xu
 @main
-qdrant #github.com/xu-language/packages/qdrant
+qdrant #github.com/ripetap/packages/qdrant
 
 fn main() int {
     $pool := qdrant.open_pool("http://127.0.0.1:6333", "", 8)

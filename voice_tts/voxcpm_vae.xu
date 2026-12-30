@@ -1,7 +1,7 @@
-@"github.com/xu-language/packages/voice_tts"
+@"github.com/ripetap/packages/voice_tts"
 
 #errors
-metal #"github.com/xu-language/packages/metal"
+metal #"github.com/ripetap/packages/metal"
 
 fn run_res_unit_sync(dev &metal.Device, x &metal.F32Matrix, ru &VaeResUnit) metal.F32Matrix {
     ch := ru.c0.out_ch

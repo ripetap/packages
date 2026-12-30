@@ -1,4 +1,4 @@
-@"github.com/xu-language/packages/dns"
+@"github.com/ripetap/packages/dns"
 
 stddns #net/dns
 #strings

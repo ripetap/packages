@@ -5,10 +5,10 @@
 #strconv
 #strings
 #time
-graphql #"github.com/xu-language/packages/graphql"
-qdrant #"github.com/xu-language/packages/qdrant"
-rag #"github.com/xu-language/packages/rag"
-websocket #"github.com/xu-language/packages/websocket"
+graphql #"github.com/ripetap/packages/graphql"
+qdrant #"github.com/ripetap/packages/qdrant"
+rag #"github.com/ripetap/packages/rag"
+websocket #"github.com/ripetap/packages/websocket"
 
 fn read_exact_fd(fd int, need int) string {
     $out := ""

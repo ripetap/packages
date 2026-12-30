@@ -7,13 +7,13 @@
 #net
 #os
 #strings
-agent #"github.com/xu-language/packages/agent"
-cassandra #"github.com/xu-language/packages/cassandra"
-memcached #"github.com/xu-language/packages/memcached"
-openai #"github.com/xu-language/packages/openai"
-rag #"github.com/xu-language/packages/rag"
-redis #"github.com/xu-language/packages/redis"
-transport #"github.com/xu-language/packages/transport"
+agent #"github.com/ripetap/packages/agent"
+cassandra #"github.com/ripetap/packages/cassandra"
+memcached #"github.com/ripetap/packages/memcached"
+openai #"github.com/ripetap/packages/openai"
+rag #"github.com/ripetap/packages/rag"
+redis #"github.com/ripetap/packages/redis"
+transport #"github.com/ripetap/packages/transport"
 extern "C" fn c_socketpair(fn_ptr c_ptr, domain c_int, stype c_int, proto c_int, sv c_ptr) c_int = dynamic
 fn err_has(msg string, needle string) bool { << strings.contains(&msg, needle) }
 fn assert_ok(cond bool, msg string) int {

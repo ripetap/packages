@@ -3,11 +3,11 @@
 #net
 #os
 #strings
-cassandra #"github.com/xu-language/packages/cassandra"
-kafka #"github.com/xu-language/packages/kafka"
-memcached #"github.com/xu-language/packages/memcached"
-mongodb #"github.com/xu-language/packages/mongodb"
-redis #"github.com/xu-language/packages/redis"
+cassandra #"github.com/ripetap/packages/cassandra"
+kafka #"github.com/ripetap/packages/kafka"
+memcached #"github.com/ripetap/packages/memcached"
+mongodb #"github.com/ripetap/packages/mongodb"
+redis #"github.com/ripetap/packages/redis"
 
 fn read_exact_fd(fd int, need int) string {
     $out := ""

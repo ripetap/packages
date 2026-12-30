@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/agent"
+@"github.com/ripetap/packages/agent"
 
-anthropic #github.com/xu-language/packages/anthropic
-mcp #github.com/xu-language/packages/mcp
-guardrails #github.com/xu-language/packages/guardrails
+anthropic #github.com/ripetap/packages/anthropic
+mcp #github.com/ripetap/packages/mcp
+guardrails #github.com/ripetap/packages/guardrails
 
 // ---------- AnthropicAgent ----------
 

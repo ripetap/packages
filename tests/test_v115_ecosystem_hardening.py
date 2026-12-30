@@ -33,7 +33,7 @@ def build_xu(work: Path, name: str, source: str) -> Path:
         "version: !ver 0.1.0\n"
         "xu: !ver 0.12.6\n"
         "require:\n"
-        f'  "github.com/xu-language/packages": file:{ROOT}\n'
+        f'  "github.com/ripetap/packages": file:{ROOT}\n'
     )
     (proj / "main.xu").write_text(source)
     exe = work / (name + "_bin")
@@ -448,7 +448,7 @@ class TestV115EcosystemHardening(unittest.TestCase):
 
 #net/http
 #time
-a2a #"github.com/xu-language/packages/a2a"
+a2a #"github.com/ripetap/packages/a2a"
 
 fn sync_task(tid &string, text &string) string {
     << "sync[" + (*tid) + "]:" + (*text)
@@ -500,14 +500,14 @@ fn main() int {
 #os
 #strings
 #time
-openai #"github.com/xu-language/packages/openai"
-anthropic #"github.com/xu-language/packages/anthropic"
-gemini #"github.com/xu-language/packages/gemini"
-a2a #"github.com/xu-language/packages/a2a"
-agent #"github.com/xu-language/packages/agent"
-gateway #"github.com/xu-language/packages/gateway"
-guardrails #"github.com/xu-language/packages/guardrails"
-rag #"github.com/xu-language/packages/rag"
+openai #"github.com/ripetap/packages/openai"
+anthropic #"github.com/ripetap/packages/anthropic"
+gemini #"github.com/ripetap/packages/gemini"
+a2a #"github.com/ripetap/packages/a2a"
+agent #"github.com/ripetap/packages/agent"
+gateway #"github.com/ripetap/packages/gateway"
+guardrails #"github.com/ripetap/packages/guardrails"
+rag #"github.com/ripetap/packages/rag"
 
 fn url_join(base &string, suffix string) string {
     << (*base) + suffix

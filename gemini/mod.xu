@@ -1,8 +1,8 @@
-@"github.com/xu-language/packages/gemini"
+@"github.com/ripetap/packages/gemini"
 
 #strconv
 #strings
-transport #github.com/xu-language/packages/transport
+transport #github.com/ripetap/packages/transport
 pub const DEFAULT_TIMEOUT_NS = 60000000000
 pub const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com"
 pub const MAX_REQUEST_BODY_BYTES = 16777216

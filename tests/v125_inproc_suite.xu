@@ -12,20 +12,20 @@
 #net
 #os
 #strings
-cohere #"github.com/xu-language/packages/cohere"
-cuda_native #"github.com/xu-language/packages/cuda_native"
-gateway #"github.com/xu-language/packages/gateway"
-grpc #"github.com/xu-language/packages/grpc"
-guardrails #"github.com/xu-language/packages/guardrails"
-kafka #"github.com/xu-language/packages/kafka"
-llm_metal #"github.com/xu-language/packages/llm_metal"
-mcp #"github.com/xu-language/packages/mcp"
-mongodb #"github.com/xu-language/packages/mongodb"
-openai #"github.com/xu-language/packages/openai"
-rabbitmq #"github.com/xu-language/packages/rabbitmq"
-transport #"github.com/xu-language/packages/transport"
-vulkan_native #"github.com/xu-language/packages/vulkan_native"
-zookeeper #"github.com/xu-language/packages/zookeeper"
+cohere #"github.com/ripetap/packages/cohere"
+cuda_native #"github.com/ripetap/packages/cuda_native"
+gateway #"github.com/ripetap/packages/gateway"
+grpc #"github.com/ripetap/packages/grpc"
+guardrails #"github.com/ripetap/packages/guardrails"
+kafka #"github.com/ripetap/packages/kafka"
+llm_metal #"github.com/ripetap/packages/llm_metal"
+mcp #"github.com/ripetap/packages/mcp"
+mongodb #"github.com/ripetap/packages/mongodb"
+openai #"github.com/ripetap/packages/openai"
+rabbitmq #"github.com/ripetap/packages/rabbitmq"
+transport #"github.com/ripetap/packages/transport"
+vulkan_native #"github.com/ripetap/packages/vulkan_native"
+zookeeper #"github.com/ripetap/packages/zookeeper"
 
 fn make_mtls_server_cfg(sc_txt string, sk_txt string, ca_txt string) tls.Config {
     $scfg := tls.new_config("localhost")

@@ -15,7 +15,7 @@
 ```yaml
 module: my_project
 require:
-  "github.com/xu-language/packages": file:../packages
+  "github.com/ripetap/packages": file:../packages
 ```
 
 在源文件中使用：
@@ -23,7 +23,7 @@ require:
 ```xu
 @main
 
-nats #github.com/xu-language/packages/nats
+nats #github.com/ripetap/packages/nats
 
 fn main() int {
     $nc := nats.connect("127.0.0.1:4222") >>>

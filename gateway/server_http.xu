@@ -1,12 +1,12 @@
-@"github.com/xu-language/packages/gateway"
+@"github.com/ripetap/packages/gateway"
 
 #encoding/json
 #errors
 #net
 #net/http
 #strings
-openai #"github.com/xu-language/packages/openai"
-transport #"github.com/xu-language/packages/transport"
+openai #"github.com/ripetap/packages/openai"
+transport #"github.com/ripetap/packages/transport"
 
 pub fn (g $&Gateway) set_server_api_key(token string) {
     gw_lock(g)

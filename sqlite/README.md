@@ -17,7 +17,7 @@
 
 ```xu
 @main
-sqlite #github.com/xu-language/packages/sqlite
+sqlite #github.com/ripetap/packages/sqlite
 #database/sql/driver
 
 fn main() int {

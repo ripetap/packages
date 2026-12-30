@@ -1,12 +1,12 @@
-@"github.com/xu-language/packages/agent"
+@"github.com/ripetap/packages/agent"
 
 #compress/lz4
 #errors
 #os
 #strings
-openai #github.com/xu-language/packages/openai
-rag #github.com/xu-language/packages/rag
-transport #github.com/xu-language/packages/transport
+openai #github.com/ripetap/packages/openai
+rag #github.com/ripetap/packages/rag
+transport #github.com/ripetap/packages/transport
 
 pub const ENCODING_LZ4 = "lz4"
 

@@ -13,9 +13,9 @@
 ## 导入路径
 
 ```xu
-gpu #github.com/xu-language/packages/gpu
+gpu #github.com/ripetap/packages/gpu
 ```
 
 - **`v1.48.0` 设备飞行中引用计数并发关闭屏障、跨协程共享句柄与有限值矩阵校验**：为 `Device` 增加 `pin`/`unpin`/`inflight_count`/`lease` 引用计数与并发 `close()` 排空等待机制，并新增无拷贝跨协程安全句柄 `DeviceLease` 与 `SharedDevice`（`share_device`），确保多协程并发分配、算子执行与多协程并发 `close()` 排空后再销毁底层原生句柄；新增 `check_finite_f32_values`、`check_finite_f32_bits`、`F32Matrix.write_f32_checked` 与 `F32Matrix.validate_finite`。
 
-- **`v1.62.0` 进程槽位无锁原子设备 ID、无上限并发 `close()` 唤醒队列与零装箱矩阵行回读**：将 `next_gpu_dev_id()` 由 `time.now()` 忙等自旋升级为独立 FFI 进程槽位（`github.com/xu-language/packages/gpu`）上的无锁 CAS 递增；将 `Device.close()` 固定 `cap: 256` 排空通知通道替换为逐等待者 `close_waiters` 唤醒列表，彻底消除超 `256` 个并发 `close()` 调用方的潜在死锁；将 `F32Matrix.validate_finite()` 由 64 位装箱 `bits()` 切换为零装箱 `to_f32()`，并新增零分配单行回读方法 `F32Matrix.copy_row_f32(row int, out $&[]f32) int`。
+- **`v1.62.0` 进程槽位无锁原子设备 ID、无上限并发 `close()` 唤醒队列与零装箱矩阵行回读**：将 `next_gpu_dev_id()` 由 `time.now()` 忙等自旋升级为独立 FFI 进程槽位（`github.com/ripetap/packages/gpu`）上的无锁 CAS 递增；将 `Device.close()` 固定 `cap: 256` 排空通知通道替换为逐等待者 `close_waiters` 唤醒列表，彻底消除超 `256` 个并发 `close()` 调用方的潜在死锁；将 `F32Matrix.validate_finite()` 由 64 位装箱 `bits()` 切换为零装箱 `to_f32()`，并新增零分配单行回读方法 `F32Matrix.copy_row_f32(row int, out $&[]f32) int`。
